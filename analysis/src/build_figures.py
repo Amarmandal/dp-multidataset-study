@@ -368,7 +368,7 @@ def build_rq_figures() -> None:
 
     # ---- RQ1c: utility paid vs protection gained --------------------------
     for key, col in (("rq1c_utility_vs_protection_exported", "ACL_exported"),):
-        sub = d.dropna(subset=[col])
+        sub = d.dropna(subset=[col]).copy()
         if len(sub) < len(d):
             gap(f"{key}: {len(d) - len(sub)} of {len(d)} pairs have no "
                 f"{col} and are absent from this figure: "
@@ -380,12 +380,13 @@ def build_rq_figures() -> None:
                 f"measure_exported_accuracy.py); if this gap has reappeared, "
                 f"consolidated_data.csv has been regenerated without that step.")
         rho, n, p, p_method = stats(key, sub, col, "tpr1_dp")
+        sub[f"{col}_pct"] = sub[col] * 100.0
         fig, ax = plt.subplots(figsize=(5.6, 4.2))
-        scatter_by_family(ax, sub, col, "tpr1_dp")
+        scatter_by_family(ax, sub, f"{col}_pct", "tpr1_dp")
         ax.axhline(C.RANDOM_FPR, color="#333333", linestyle="--", linewidth=1.2,
                    zorder=10, label=f"chance ({C.RANDOM_FPR:g})")
         label = C.UTILITY_LABEL if col == "ACL" else f"{C.UTILITY_LABEL} (exported)"
-        ax.set_xlabel(f"{label} at $\\varepsilon={C.EPS_TARGET:g}$ (utility paid)")
+        ax.set_xlabel(f"{label} (%) at $\\varepsilon={C.EPS_TARGET:g}$ (utility paid)")
         ax.set_ylabel(f"DP residual leakage, LiRA TPR@1% at "
                       f"$\\varepsilon={C.EPS_TARGET:g}$")
         ax.grid(True, alpha=0.25, color="#cccccc")
