@@ -261,7 +261,7 @@ def fig_residual_floor_ci() -> None:
                 elinewidth=0.8, capsize=2, zorder=3)
     scatter_by_family(ax, t, "tpr1_base", "lira_tpr_at_1pct")
     ax.axhline(floor, color="#117733", linestyle="--", linewidth=1.3, zorder=10,
-               label=f"DP floor (median) = {floor:.4f}")
+               label=f"median observed residual TPR = {floor:.4f}")
     ax.axhspan(q1, q3, color="#117733", alpha=0.10, zorder=1,
                label=f"IQR [{q1:.4f}, {q3:.4f}]")
     ax.axhline(C.RANDOM_FPR, color="#333333", linestyle=":", linewidth=1.1,
