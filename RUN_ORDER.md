@@ -276,7 +276,12 @@ Cautions:
    used.
 3. Correct the "export is always run 0" sentence for the standard DNN (see
    CHANGES §3).
-4. Commit the regenerated results. Archive the gitignored score files
+4. Release: `CITATION.cff` and `pyproject.toml` are already set to **v1.1.0**
+   (title = manuscript title; software authors unchanged). If the release date
+   differs from 2026-12-07, update `date-released` in `CITATION.cff` first, then
+   publish the new Zenodo version and cite its DOI in the manuscript's
+   Reproducibility and Data Availability sections (they cite v1.0.0 today).
+5. Commit the regenerated results. Archive the gitignored score files
    (`Attack/LiRA/results/*/scores/`, `replication/results/*/scores/`) with the
    release (e.g. Zenodo), since they make the chance-level analysis
    reproducible without rerunning LiRA.
