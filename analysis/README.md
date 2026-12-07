@@ -25,6 +25,12 @@ analysis/
 
 ---
 
+> **December 2026 update.** `chance_adjusted_lira.py` re-states the principal
+> ε = 1 comparison on the raw and tie-conditional chance-adjusted (excess) LiRA
+> scale, with the declared sensitivity subsets. It needs LiRA results produced
+> by the revised `run_lira.py` (permutation-null columns). `verify.py` checks
+> its table. See `CHANGES.md` and `RUN_ORDER.md` at the repository root.
+
 ## Preconditions — read this before running
 
 **Nothing here generates its own inputs.** Every script fails, or silently
@@ -92,6 +98,7 @@ uv run python input_audit.py                # provenance + repetition audit, no 
 uv run python within_pair_correlations.py   # -> ../stats/within_pair/
 uv run python correlation_statistics.py     # -> ../stats/correlation_stats/
 uv run python rq_figures.py                 # -> ../stats/rq/
+uv run python chance_adjusted_lira.py       # -> ../stats/correlation_stats/, ../tables/csv/  (Dec 2026)
 
 # --- 2. artifacts -> tables/, figures/ ---
 uv run python build_tables.py               # -> ../tables/csv/*.csv

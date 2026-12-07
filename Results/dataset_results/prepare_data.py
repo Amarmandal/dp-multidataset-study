@@ -119,7 +119,7 @@ METRIC_COLUMNS = [
     # list, or "measured from exported artifact" for the DP-DNN rows of BCP,
     # CANCER_RISK, DIABETES and GALLSTONE, whose reports predate that line and
     # whose run-0 accuracy was instead recovered by scoring the exported .pt /
-    # .pkl itself (see measure_exported_accuracy.py). Lets a referee separate
+    # .pkl itself (see measure_exported_accuracy.py). Lets a reader separate
     # what was logged at run time from what was read back off the artifact.
     "exported_model_accuracy_source",
 ]

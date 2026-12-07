@@ -64,8 +64,24 @@ DP-SVM shadows come from the same `common_svm` module the notebooks train with,
 at the same budget and with the same `normalize=True` / intercept settings, so a
 shadow is distributed like the target it calibrates.
 
-The DNN shadows are **non-private even when the target is a DP-DNN** (Opacus
-shadow training is prohibitively expensive); treat DNN rows accordingly.
+**Revised December 2026.** DP-DNN targets now get **DP-SGD shadows** (Opacus,
+same ε, δ = 1e-5, clipping norm 1.0, epoch count and batch rule as the DP_DNN
+notebooks; the epoch count is read from `dp_dnn_report.json`). Pass
+`--dnn-shadow nonprivate` to reproduce the original non-private DNN shadows.
+
+### Shadow training-set size (revised December 2026)
+
+Shokri et al. train each shadow on as many records as the target was trained
+on. The original driver used a fixed synthetic pool of 200 records per class
+and trained every shadow on half of it (200 records for binary tasks), whatever
+the target's size (255 for Gallstone up to 56,553 for Diabetes).
+`--shadow-size match` (now the default) sets the shadow training size to the
+target's training-set size, capped at `--shadow-size-cap` (default 10,000; it
+binds only for DIABETES and LUNG_CANCER). The synthetic pool is grown to twice
+that size, and the number of hill-climbing chains scales with it.
+`--shadow-size legacy` restores the original behaviour. The sizes actually used
+are written to the results CSV (`shadow_size_mode`, `target_train_size`,
+`shadow_train_size`, `synth_pool_size`).
 
 ---
 
@@ -110,4 +126,8 @@ python run_mia.py --quick          # fast smoke test
 | `--dp-runs` | `3` | seeds per DP target (DP is stochastic) |
 | `--n-per-class` | `200` | synthetic records per class for the shadow pool |
 | `--n-shadow` | `5` | number of shadow models |
+| `--shadow-size` | `match` | shadow training size = target training size (`legacy` = 200/class pool) |
+| `--shadow-size-cap` | `10000` | upper limit for the matched size |
+| `--dnn-shadow` | `dp` | DP-SGD shadows for DP-DNN targets (`nonprivate` = original) |
+| `--out-dir` | `results/` | write somewhere else, e.g. to keep a legacy-design run |
 | `--conf-min` | `0.4` | Algorithm 1 acceptance confidence |

@@ -29,7 +29,14 @@ Three things make a saved target usable by ``shokri_mia``:
 The module also exposes ``make_shadow`` factories that build *fresh* estimators
 of the same kind as the target (shadow models are always trained from scratch,
 which is inherent to the shadow-model attack).
+
+Update (Dec 2026): DP-DNN targets now get **DP-SGD shadows** by default
+(``_TorchShadowDPDNN``, Opacus, same epsilon / delta / clipping norm / epochs /
+batch rule as the DP_DNN notebooks). Pass ``dp_dnn_shadow=False`` to
+``make_shadow_factory`` to restore the original non-private DNN shadows.
 """
+
+import json
 
 import os
 import pickle
@@ -124,6 +131,32 @@ def _torch_dnn():
     return DNNClassifier, DPDNNClassifier
 
 
+# Module-level MLP used by the *shadow* DNNs. The classes returned by
+# ``_torch_dnn`` are defined inside a function (so they can be registered under
+# the notebook names for unpickling) and therefore cannot be pickled or
+# deep-copied by reference -- which Opacus needs when it wraps a module. The
+# architecture is identical (Linear -> ReLU -> Dropout blocks, then Linear).
+try:
+    import torch.nn as _nn
+
+    class ShadowMLP(_nn.Module):
+        def __init__(self, input_size, hidden_sizes=(64, 32), num_classes=2,
+                     dropout=0.3):
+            super().__init__()
+            layers = []
+            prev = input_size
+            for h in hidden_sizes:
+                layers += [_nn.Linear(prev, h), _nn.ReLU(), _nn.Dropout(dropout)]
+                prev = h
+            layers.append(_nn.Linear(prev, num_classes))
+            self.network = _nn.Sequential(*layers)
+
+        def forward(self, x):
+            return self.network(x)
+except Exception:  # torch missing -> DNN shadows unavailable
+    ShadowMLP = None
+
+
 # Register custom classes into __main__ so pickle/torch.load can resolve the
 # qualified names they were saved under (notebook __main__).
 def _register_for_unpickling():
@@ -204,9 +237,9 @@ class _TorchShadowDNN:
     (``lira.py``) fits them on real random halves of the dataset. Either way the
     shadow mirrors the target's architecture and optimisation -- hidden sizes,
     dropout, epoch count, and the target's minibatch rule -- so its IN/OUT
-    confidence spread describes the target being calibrated. It stays
-    non-private even against DP-DNN targets, whose flat posteriors are what the
-    attack actually probes.
+    confidence spread describes the target being calibrated. It is used for
+    standard DNN targets, and for DP-DNN targets only when
+    ``dp_dnn_shadow=False`` (legacy design); otherwise ``_TorchShadowDPDNN``.
     """
 
     def __init__(
@@ -239,8 +272,7 @@ class _TorchShadowDNN:
         from torch.utils.data import DataLoader, TensorDataset
 
         torch.manual_seed(self.seed)
-        DNNClassifier, _ = _torch_dnn()
-        net = DNNClassifier(
+        net = ShadowMLP(
             self.n_features, list(self.hidden), self.n_classes, self.dropout
         )
         Xt = torch.tensor(np.asarray(X), dtype=torch.float32)
@@ -271,6 +303,85 @@ class _TorchShadowDNN:
 
     def predict(self, X):
         return self.predict_proba(X).argmax(1)
+
+
+class _TorchShadowDPDNN(_TorchShadowDNN):
+    """A DP-SGD (Opacus) DNN shadow that mirrors a DP_DNN notebook target.
+
+    The original audit calibrated DP-DNN targets with *non-private* shadows, so
+    the IN/OUT confidence distributions came from models far more overfit than
+    the target. This shadow repeats the notebook recipe exactly:
+
+      * ``ModuleValidator.fix`` on the same MLP, Adam (lr 1e-3),
+        CrossEntropyLoss;
+      * ``PrivacyEngine().make_private_with_epsilon`` with the target's
+        ``target_epsilon``, ``target_delta`` (1e-5), ``max_grad_norm`` (1.0)
+        and epoch count, Poisson sampling (Opacus default);
+      * the DP notebooks' batch rule ``min(256, max(16, n // 8))`` evaluated on
+        the *shadow's* training-set size. With LiRA's ``shadow_frac="match"``
+        that size equals the target's, so the sampling rate -- and therefore the
+        calibrated noise multiplier -- is the same as the target's.
+    """
+
+    def __init__(self, n_features, n_classes, *, epsilon, delta=1e-5,
+                 max_grad_norm=1.0, **kwargs):
+        kwargs["batch_size"] = None          # always the DP batch rule
+        super().__init__(n_features, n_classes, **kwargs)
+        self.epsilon = float(epsilon)
+        self.delta = float(delta)
+        self.max_grad_norm = float(max_grad_norm)
+        self.noise_multiplier_ = None
+
+    def fit(self, X, y):
+        import warnings as _warnings
+
+        import torch
+        import torch.nn as nn
+        from opacus import PrivacyEngine
+        from opacus.validators import ModuleValidator
+        from torch.utils.data import DataLoader, TensorDataset
+
+        torch.manual_seed(self.seed)
+        np.random.seed(self.seed % (2**32 - 1))
+        net = ShadowMLP(
+            self.n_features, list(self.hidden), self.n_classes, self.dropout
+        )
+        net = ModuleValidator.fix(net)
+        Xt = torch.tensor(np.asarray(X), dtype=torch.float32)
+        yt = torch.tensor(np.asarray(y), dtype=torch.long)
+        n = Xt.shape[0]
+        batch = max(1, min(min(256, max(16, n // 8)), n))
+        loader = DataLoader(TensorDataset(Xt, yt), batch_size=batch, shuffle=True)
+        opt = torch.optim.Adam(net.parameters(), lr=self.lr)
+        loss_fn = nn.CrossEntropyLoss()
+        with _warnings.catch_warnings():
+            _warnings.simplefilter("ignore")
+            engine = PrivacyEngine()
+            net, opt, loader = engine.make_private_with_epsilon(
+                module=net,
+                optimizer=opt,
+                data_loader=loader,
+                target_epsilon=self.epsilon,
+                target_delta=self.delta,
+                epochs=self.epochs,
+                max_grad_norm=self.max_grad_norm,
+            )
+            if isinstance(opt.noise_multiplier, list):
+                opt.noise_multiplier = opt.noise_multiplier[0]
+            self.noise_multiplier_ = float(opt.noise_multiplier)
+            net.train()
+            for _ in range(self.epochs):
+                for xb, yb in loader:
+                    if len(xb) == 0:      # Poisson sampling can draw an empty batch
+                        continue
+                    opt.zero_grad()
+                    loss = loss_fn(net(xb), yb)
+                    loss.backward()
+                    opt.step()
+        net.eval()
+        # Drop the GradSampleModule hooks; inference only needs the plain MLP.
+        self._net = getattr(net, "_module", net)
+        return self
 
 
 # --------------------------------------------------------------------------- #
@@ -383,6 +494,9 @@ _DNN_CONFIGS = {
         "hidden": (128, 64),
         "lr": 1e-3,
         "standard": {"dropout": 0.3, "epochs": 50, "batch": 256},
+        # Legacy DP_DNN notebook used 30 epochs; the revised notebook uses 50 to
+        # match STD_DNN and records it in dp_dnn_report.json["parameters"],
+        # which ``_dnn_shadow_kwargs`` reads in preference to this fallback.
         "dp": {"dropout": 0.3, "epochs": 30, "batch": "rule"},
     },
     "DIABETES": {
@@ -401,17 +515,46 @@ _DNN_CONFIG_DEFAULT = {
 }
 
 
+def _dp_dnn_report_params(dataset):
+    """``parameters`` block of <dataset>/DNN/output/dp_dnn_report.json, or {}.
+
+    The exported DP-DNN targets were produced by the run that wrote this report,
+    so its epoch count / delta / clipping norm are the authoritative values the
+    shadows must copy (this is how the Lung Cancer 30 -> 50 epoch change is
+    picked up without editing this file again).
+    """
+    if not dataset:
+        return {}
+    path = os.path.join(_REPO_ROOT, dataset, "DNN", "output", "dp_dnn_report.json")
+    try:
+        with open(path) as f:
+            return dict(json.load(f).get("parameters") or {})
+    except (OSError, ValueError):
+        return {}
+
+
 def _dnn_shadow_kwargs(dataset, variant):
     """Resolve the ``_TorchShadowDNN`` kwargs for a (dataset, variant) target."""
     cfg = _DNN_CONFIGS.get(dataset, _DNN_CONFIG_DEFAULT)
     v = cfg["standard"] if variant == "standard" else cfg["dp"]
     batch = v["batch"]
+    epochs = v["epochs"]
+    if variant != "standard":
+        epochs = int(_dp_dnn_report_params(dataset).get("epochs", epochs))
     return dict(
         hidden=cfg["hidden"],
         lr=cfg["lr"],
         dropout=v["dropout"],
-        epochs=v["epochs"],
+        epochs=epochs,
         batch_size=(None if batch == "rule" else batch),
+    )
+
+
+def _dp_dnn_privacy_kwargs(dataset):
+    params = _dp_dnn_report_params(dataset)
+    return dict(
+        delta=float(params.get("delta", 1e-5)),
+        max_grad_norm=float(params.get("max_grad_norm", 1.0)),
     )
 
 
@@ -419,9 +562,22 @@ def _dnn_shadow_kwargs(dataset, variant):
 # Shadow factories (fresh estimators of the same kind as the target)
 # --------------------------------------------------------------------------- #
 def make_shadow_factory(
-    family, variant, *, epsilon, bounds, n_features, n_classes, base_seed, dataset=None
+    family,
+    variant,
+    *,
+    epsilon,
+    bounds,
+    n_features,
+    n_classes,
+    base_seed,
+    dataset=None,
+    dp_dnn_shadow=True,
 ):
-    """Return a zero-arg callable producing a fresh shadow estimator."""
+    """Return a zero-arg callable producing a fresh shadow estimator.
+
+    ``dp_dnn_shadow`` (default True): DP-DNN targets get Opacus DP-SGD shadows
+    at the target's epsilon. False restores the original non-private shadows.
+    """
     counter = {"n": 0}
 
     def factory():
@@ -437,16 +593,20 @@ def make_shadow_factory(
             )
 
         if family == "RF":
+            # n_jobs=1: tree seeds are drawn from random_state before the
+            # parallel loop, so the fitted forest is identical for any n_jobs.
+            # A thread pool per 20-tree shadow made RF the slowest LiRA family
+            # (~25 min per dataset) purely from pool start-up overhead.
             if variant == "standard":
                 # Match the capacity-matched STD_RF target (20 trees, depth 4).
                 return SkRandomForest(
-                    n_estimators=20, max_depth=4, random_state=seed, n_jobs=-1
+                    n_estimators=20, max_depth=4, random_state=seed, n_jobs=1
                 )
             return DPRandomForest(
                 n_estimators=20,
                 epsilon=epsilon,
                 random_state=seed,
-                n_jobs=-1,
+                n_jobs=1,
                 max_depth=4,
                 bounds=bounds,
             )
@@ -495,9 +655,17 @@ def make_shadow_factory(
             return _FittableSVMProba(dp, n_classes)
 
         if family == "DNN":
-            # Architecture is per-dataset and per-variant (see _DNN_CONFIGS);
-            # the shadow stays non-private regardless of variant.
+            # Architecture is per-dataset and per-variant (see _DNN_CONFIGS).
             kw = _dnn_shadow_kwargs(dataset, variant)
+            if variant != "standard" and dp_dnn_shadow:
+                return _TorchShadowDPDNN(
+                    n_features,
+                    n_classes,
+                    seed=seed,
+                    epsilon=epsilon,
+                    **_dp_dnn_privacy_kwargs(dataset),
+                    **kw,
+                )
             return _TorchShadowDNN(n_features, n_classes, seed=seed, **kw)
 
         raise ValueError(family)

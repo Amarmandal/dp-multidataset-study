@@ -581,17 +581,16 @@ def v_config_inventory() -> None:
 def v_n_runs() -> None:
     u = L.load_utility()
     dp = u[u["variant"] == "dp"]
+    # Invariant: every DP row records n_runs == 30 or (older DP-DNN reports)
+    # no n_runs at all. The count of recorded rows is not fixed: re-running a
+    # DP_DNN notebook (e.g. Lung Cancer at 50 epochs, Dec 2026 update) turns
+    # blank rows into recorded ones, which must not fail the gate.
     ok = dp[dp["n_runs"] == 30]
-    if len(ok) != 378:
-        fail(f"global | n_runs | expected 378 DP rows with n_runs==30, found {len(ok)} "
-             f"of {len(dp)} DP rows | Results/dataset_results/consolidated_data.csv")
-    else:
-        log("global", "all DP utility rows", "n_runs == 30", 378,
-            "Results/dataset_results/consolidated_data.csv", "variant=dp")
-
     blank = dp[dp["n_runs"].isna()]
-    if len(blank) != len(dp) - 378:
-        fail(f"global | n_runs | {len(dp) - 378 - len(blank)} DP rows have an "
+    log("global", "DP utility rows", "n_runs == 30", len(ok),
+        "Results/dataset_results/consolidated_data.csv", "variant=dp")
+    if len(ok) + len(blank) != len(dp):
+        fail(f"global | n_runs | {len(dp) - len(ok) - len(blank)} DP rows have an "
              f"n_runs that is neither 30 nor blank")
     if len(blank):
         where = sorted({f"{a}/{b}" for a, b in
@@ -706,6 +705,36 @@ def v_consolidated_vs_per_dataset() -> None:
 # Driver
 # ==========================================================================
 
+def v_chance_adjusted_residual_eps1() -> None:
+    """Dec 2026 update table: raw / chance / excess LiRA cells vs source CSVs.
+
+    Skipped (with a note) until chance_adjusted_lira.py has been run on LiRA
+    results that carry the permutation-null columns.
+    """
+    path = C.TABLES_CSV / "chance_adjusted_residual_eps1.csv"
+    if not path.exists():
+        _notes.append("chance_adjusted_residual_eps1 | not generated yet "
+                      "(run analysis/src/chance_adjusted_lira.py after the LiRA rerun)")
+        return
+    t = pd.read_csv(path)
+    pairs = (("tpr_at_1pct", "tpr_at_1pct"),
+             ("tpr_at_1pct_null_mean", "tpr_at_1pct_null_mean"),
+             ("tpr_at_1pct_excess", "tpr_at_1pct_excess"))
+    for r in t.itertuples():
+        for tag, variant, eps in (("baseline", "standard", None),
+                                  ("residual", "dp", float(C.EPS_TARGET))):
+            a = att("lira", r.dataset_dir, r.model_key, variant, eps)
+            src, filt = att_src("lira", r.dataset_dir, r.model_key, variant, eps)
+            if a is None:
+                fail(f"chance_adjusted_residual_eps1 | {r.dataset_dir}/{r.model_key} | "
+                     f"{tag} | no source row | {src} | {filt}")
+                continue
+            for tcol, acol in pairs:
+                check("chance_adjusted_residual_eps1", f"{r.dataset_dir}/{r.model_key}",
+                      f"{tag}_{tcol}", getattr(r, f"{tag}_{tcol}"),
+                      getattr(a, acol, float("nan")), src, filt)
+
+
 VERIFIERS = [
     ("dataset_characteristics", v_dataset_characteristics),
     ("baseline_accuracy_matrix", v_baseline_accuracy_matrix),
@@ -719,6 +748,7 @@ VERIFIERS = [
     ("global: n_runs", v_n_runs),
     ("global: RQ-figure correlations", v_rq_correlations),
     ("global: consolidated vs per-dataset", v_consolidated_vs_per_dataset),
+    ("chance_adjusted_residual_eps1", v_chance_adjusted_residual_eps1),
 ]
 
 

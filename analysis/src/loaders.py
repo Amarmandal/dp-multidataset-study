@@ -38,7 +38,7 @@ DIR_TO_DISPLAY = {
 }
 DISPLAY_TO_DIR = {v: k for k, v in DIR_TO_DISPLAY.items()}
 
-# Longer names used in tables where the referee asked for the published title.
+# Longer names used in tables that show the published title.
 DIR_TO_LONG = {
     "GALLSTONE": "Gallstone Status",
     "BCP": "Breast Cancer Wisconsin (Diagnostic)",

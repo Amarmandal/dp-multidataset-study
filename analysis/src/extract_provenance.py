@@ -57,7 +57,7 @@ SOFTWARE_VERSIONS = {
 # the corresponding notebook, read as source -- no notebook is executed.  They
 # are used ONLY where the report JSON carries nothing, never to override a
 # recorded value, and every row that uses one is marked in the
-# ``*_hyperparameters_source`` column so a referee can tell the two apart.
+# ``*_hyperparameters_source`` column so a reader can tell the two apart.
 #
 # Each entry is (params_string, notebook_path).  Where a constructor was called
 # bare or relied on a library default, that is stated as a default rather than

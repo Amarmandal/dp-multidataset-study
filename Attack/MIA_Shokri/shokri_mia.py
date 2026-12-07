@@ -297,17 +297,24 @@ def evaluate_attack(attack_models, target, X_train, X_test, y_train, y_test, n_c
 def run_shokri_attack(
     target, make_shadow, data, n_classes, low, high, *,
     n_per_class=200, n_shadow=5, conf_min=0.4, shadow_train_size=None, seed=0,
+    n_chains=64, max_total_iters=8000,
 ):
     """Full attack against an already-fitted ``target``. Returns metrics dict.
 
     ``data`` is a dict with X_train/X_test/y_train/y_test (the target's real
     split). ``make_shadow`` builds fresh shadow estimators of the target's kind.
+
+    ``shadow_train_size`` is how many synthetic records each shadow trains on
+    (Shokri et al. train shadows on a set the size of the target's training
+    set). The synthetic pool must hold at least twice that many records, so the
+    caller sizes ``n_per_class`` accordingly (see run_mia.py --shadow-size).
     """
     rng = np.random.default_rng(seed)
 
     X_pool, y_pool = synthesize_pool(
         target, n_classes, low, high,
         n_per_class=n_per_class, conf_min=conf_min, rng=rng,
+        n_chains=n_chains, max_total_iters=max_total_iters,
     )
 
     attack_data = train_shadow_attack_data(
@@ -327,6 +334,8 @@ def run_shokri_attack(
         n_classes,
     )
     metrics["synth_pool_size"] = int(len(y_pool))
+    metrics["shadow_train_size"] = int(min(shadow_train_size or len(y_pool) // 2,
+                                           len(y_pool) // 2))
     metrics["n_shadow_used"] = int(len(np.unique(attack_data[2])) and n_shadow)
     metrics["n_attack_models"] = int(len(attack_models))
     return metrics

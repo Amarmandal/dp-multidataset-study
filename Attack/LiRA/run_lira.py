@@ -15,12 +15,26 @@ only randomness in a run is the reseeding of the 32 shadow models, so the run-to
 spread reported in ``*_std`` is purely shadow-calibration noise around one fixed
 target.
 
-Outputs (under Attack/LiRA/results/):
+Outputs (under Attack/LiRA/results/, or --out-dir):
   * results/<dataset>/<dataset>_lira_results.csv   configuration summaries
   * results/<dataset>/<dataset>_lira_runs.csv      one row per attack run
   * results/<dataset>/<dataset>_lira_roc.csv.gz    reconstructible ROC curves
   * results/<dataset>/<dataset>_lira_runtimes.csv  wall time per model family
+  * results/<dataset>/scores/*.npz                 per-record LiRA scores
+                                                   (--save-scores first|all)
   No JSON is written.
+
+Audit design (updated Dec 2026, see CHANGES.md):
+  * --shadow-frac match (default): every shadow trains on a stratified sample
+    the same size as the target's training set (80 %), not a random half.
+    --shadow-frac 0.5 reproduces the original design bit-for-bit.
+  * --n-shadow 64 (default, was 32): with 80 % inclusion a record is OUT for
+    only ~20 % of shadows, so 64 shadows keep ~13 OUT models per record.
+  * --dnn-shadow dp (default): DP-DNN targets are calibrated with DP-SGD
+    (Opacus) shadows at the target's epsilon; --dnn-shadow nonprivate restores
+    the original non-private DNN shadows.
+  * --null-perms 200 (default): tie-conditional label-permutation chance level
+    for every low-FPR operating point, plus the excess TPR over it.
 
 Usage:
     python run_lira.py --datasets KIDNEY_STONE
@@ -30,6 +44,8 @@ Usage:
     python run_lira.py --runs 30 --skip-dnn            # SVM stays capped at its default 5 runs
     python run_lira.py --datasets DIABETES --models SVM --workers 3
     python run_lira.py --quick                       # fast smoke test
+    python run_lira.py --shadow-frac 0.5 --n-shadow 32 --dnn-shadow nonprivate \
+        --null-perms 0 --out-dir Attack/LiRA/results_legacy   # original design
 """
 
 import argparse
@@ -119,9 +135,35 @@ AGG_KEYS = [
     "sd_in",
     "sd_out",
     "test_acc",
+    # Tie-conditional chance reference (--null-perms > 0) and excess over it.
+    "tpr_at_10pct_null_mean",
+    "tpr_at_1pct_null_mean",
+    "tpr_at_0p1pct_null_mean",
+    "tpr_at_10pct_excess",
+    "tpr_at_1pct_excess",
+    "tpr_at_0p1pct_excess",
+    "tpr_at_1pct_null_p",
+    # Selected operating point at 1 % FPR (selected FP and achieved FPR).
+    "op_1pct_fp",
+    "op_1pct_fpr",
+    # How well each record's IN / OUT distributions were populated.
+    "min_out_shadows",
+    "median_out_shadows",
 ]
 # Constant across seeds; taken from the first successful run.
-PASS_KEYS = ["n_members", "n_nonmembers", "n_shadow_trained", "online", "balanced"]
+PASS_KEYS = [
+    "n_members",
+    "n_nonmembers",
+    "n_shadow_trained",
+    "online",
+    "balanced",
+    "shadow_frac",
+    "shadow_design",
+    "shadow_train_size_mean",
+    "target_train_size",
+    "dnn_shadow",
+    "null_n_perm",
+]
 
 
 def aggregate(runs, family, variant, epsilon):
@@ -132,7 +174,7 @@ def aggregate(runs, family, variant, epsilon):
         row["error"] = runs[0].get("error", "unknown")
         return row
     for k in AGG_KEYS:
-        vals = [r[k] for r in ok if k in r]
+        vals = [r[k] for r in ok if k in r and r[k] is not None]
         row[k] = float(np.mean(vals)) if vals else None
         row[f"{k}_std"] = float(np.std(vals)) if vals else None
     for k in PASS_KEYS:
@@ -143,6 +185,56 @@ def aggregate(runs, family, variant, epsilon):
         if k in ok[0]:
             row[k] = ok[0][k]
     return row
+
+
+def _parse_shadow_frac(value):
+    if value is None or str(value).lower() == "match":
+        return "match"
+    return float(value)
+
+
+def lira_options(args):
+    """Audit-design options, with defaults when a caller's Namespace omits them.
+
+    The parallel-conformance test builds a minimal Namespace; missing fields fall
+    back to the read-only defaults (no score files written, no permutation null).
+    """
+    return {
+        "shadow_frac": _parse_shadow_frac(getattr(args, "shadow_frac", "match")),
+        "null_perms": int(getattr(args, "null_perms", 0) or 0),
+        "save_scores": getattr(args, "save_scores", "none"),
+        "dnn_shadow": getattr(args, "dnn_shadow", "dp"),
+        "out_dir": getattr(args, "out_dir", None) or OUT_DIR,
+    }
+
+
+def should_save_scores(opts, seed, seeds):
+    mode = opts["save_scores"]
+    if mode == "all":
+        return True
+    if mode == "first":
+        return seed == tuple(seeds)[0]
+    return False
+
+
+def _eps_label(variant, epsilon):
+    return "std" if variant == "standard" else f"eps{float(epsilon):g}"
+
+
+def save_scores(out_root, ds, fam, variant, epsilon, seed, scores):
+    """Persist per-record LiRA outputs for one run as a compressed .npz.
+
+    Enables the tie-conditional permutation null, record-level plots and any
+    re-thresholding later without re-training 32-64 shadows per target.
+    Returns the path relative to ``out_root`` (written into the runs CSV).
+    """
+    rel = os.path.join(
+        ds, "scores", f"{ds}_{fam}_{_eps_label(variant, epsilon)}_seed{int(seed)}.npz"
+    )
+    path = os.path.join(out_root, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    np.savez_compressed(path, **scores)
+    return rel
 
 
 def attack_target(
@@ -179,6 +271,7 @@ def attack_target(
         row["dataset"] = ds
         return (row, failed) if include_runs else row
 
+    opts = lira_options(args)
     runs = []
     for seed in tuple(seeds):
         try:
@@ -191,6 +284,7 @@ def attack_target(
                 n_classes=n_classes,
                 base_seed=seed,
                 dataset=ds,
+                dp_dnn_shadow=opts["dnn_shadow"] == "dp",
             )
             m = run_lira(
                 target,
@@ -201,9 +295,22 @@ def attack_target(
                 online=not args.offline,
                 seed=seed,
                 balance=args.balance,
+                shadow_frac=opts["shadow_frac"],
+                null_perms=opts["null_perms"],
+                return_scores=should_save_scores(opts, seed, seeds),
             )
             if "error" not in m:
                 m["test_acc"] = target_test_acc(target, view)
+                m["dnn_shadow"] = (
+                    ("dp" if opts["dnn_shadow"] == "dp" and variant != "standard"
+                     else "nonprivate")
+                    if fam == "DNN" else "not_applicable"
+                )
+            scores = m.pop("_scores", None)
+            if scores is not None:
+                m["scores_file"] = save_scores(
+                    opts["out_dir"], ds, fam, variant, epsilon, seed, scores
+                )
         except Exception as exc:  # a single bad seed shouldn't sink the run
             m = {"error": str(exc)}
         m.update({
@@ -412,12 +519,16 @@ def run_dataset(ds, args):
             "model": fam,
             "n_runs": len(seeds),
             "n_shadow": args.n_shadow,
+            "shadow_frac": str(lira_options(args)["shadow_frac"]),
+            "dnn_shadow": lira_options(args)["dnn_shadow"] if fam == "DNN" else "not_applicable",
             "workers": args.workers if ds == "DIABETES" and fam == "SVM" else 1,
             "seconds": round(elapsed, 3),
         })
         print(f"  [{fam}] done in {elapsed:.1f}s", flush=True)
 
-    write_results(ds, results, run_records, runtime_records)
+    write_results(
+        ds, results, run_records, runtime_records, out_root=lira_options(args)["out_dir"]
+    )
 
 
 def _print_row(fam, tag, m):
@@ -485,8 +596,8 @@ def _representative_roc_rows(run_records):
     return rows
 
 
-def write_results(ds, summaries, run_records, runtime_records):
-    out = os.path.join(OUT_DIR, ds)
+def write_results(ds, summaries, run_records, runtime_records, out_root=None):
+    out = os.path.join(out_root or OUT_DIR, ds)
     os.makedirs(out, exist_ok=True)
     pd.DataFrame([_without_roc_arrays(row) for row in summaries]).to_csv(
         os.path.join(out, f"{ds}_lira_results.csv"), index=False
@@ -513,7 +624,44 @@ def main():
     ap.add_argument("--datasets", nargs="+", default=DATASETS)
     ap.add_argument("--models", nargs="+", default=em.MODEL_FAMILIES)
     ap.add_argument("--epsilons", nargs="+", type=float, default=DEFAULT_EPSILONS)
-    ap.add_argument("--n-shadow", type=int, default=32, help="shadow models per target")
+    ap.add_argument(
+        "--n-shadow",
+        type=int,
+        default=64,
+        help="shadow models per target (default 64; the original design used 32)",
+    )
+    ap.add_argument(
+        "--shadow-frac",
+        default="match",
+        help="'match' (default): shadows train on a stratified sample the size of "
+        "the target's training set (80%%); 0.5: original random-half design",
+    )
+    ap.add_argument(
+        "--dnn-shadow",
+        choices=["dp", "nonprivate"],
+        default="dp",
+        help="DP-DNN targets: 'dp' (default) trains Opacus DP-SGD shadows at the "
+        "target's epsilon; 'nonprivate' restores the original shadows",
+    )
+    ap.add_argument(
+        "--null-perms",
+        type=int,
+        default=200,
+        help="label permutations for the tie-conditional chance level (0 = off)",
+    )
+    ap.add_argument(
+        "--save-scores",
+        choices=["none", "first", "all"],
+        default="first",
+        help="persist per-record LiRA scores: for the first seed of every target "
+        "(default), for every run, or not at all",
+    )
+    ap.add_argument(
+        "--out-dir",
+        default=None,
+        help="results root (default Attack/LiRA/results). Use a separate folder to "
+        "keep a legacy-design run alongside the matched-design run",
+    )
     ap.add_argument(
         "--offline", action="store_true", help="offline LiRA (OUT-only, no IN models)"
     )
@@ -571,8 +719,18 @@ def main():
         args.runs = min(args.runs, 3)
         args.dnn_runs = min(args.dnn_runs, 2)
         args.svm_runs = min(args.svm_runs, 3)
+        args.null_perms = min(args.null_perms, 20)
 
-    os.makedirs(OUT_DIR, exist_ok=True)
+    args.shadow_frac = _parse_shadow_frac(args.shadow_frac)
+    if args.out_dir:
+        args.out_dir = os.path.abspath(args.out_dir)
+    os.makedirs(lira_options(args)["out_dir"], exist_ok=True)
+    print(
+        f"LiRA design: shadow_frac={args.shadow_frac}  n_shadow={args.n_shadow}  "
+        f"dnn_shadow={args.dnn_shadow}  null_perms={args.null_perms}  "
+        f"save_scores={args.save_scores}  out={lira_options(args)['out_dir']}",
+        flush=True,
+    )
     for ds in args.datasets:
         run_dataset(ds, args)
 

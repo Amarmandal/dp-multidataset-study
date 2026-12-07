@@ -22,6 +22,14 @@ assuming it does.
 1. What is the relationship between accuracy loss and privacy leakage under different privacy budgets?
 2. Does the privacy leakage of the non-private model predict or relate to the reduction in privacy leakage achieved by applying DP?
 
+> **December 2026 update.** The audit design changed:
+> LiRA shadows are now sized to the target's training set (64 per run), DP-DNN
+> targets get DP-SGD shadows, every LiRA run reports a tie-conditional chance
+> level and stores per-record scores, Shokri shadows match the target size, and
+> new `replication/` and `controls/` folders address retraining stability and
+> implementation cost. **What changed and why:** [CHANGES.md](CHANGES.md).
+> **How to regenerate everything, in order:** [RUN_ORDER.md](RUN_ORDER.md).
+
 ---
 
 ## Setup
@@ -145,7 +153,9 @@ notebook reads the baseline accuracy to compute ACL.
 
 **The exported model is the run-0 draw.** Every DP notebook calls `export_model()`
 inside `if run == 0:`, so `dp_<fam>_model_eps_<ε>.pkl` is the seed-42 model while
-`accuracy_mean` averages all 30 runs. This matters in Step 3: the attacks target
+`accuracy_mean` averages all 30 runs. (Exception on the *standard* side: the
+STD_DNN notebooks export after their run loop, so `std_dnn_model.pt` is the last
+run -- seed 332 for 30-run datasets, 132 for 10-run datasets.) This matters in Step 3: the attacks target
 the exported artifact, so leakage must be paired with `ACL_exported`, not `ACL`.
 
 ### Step 2 — Run the attacks

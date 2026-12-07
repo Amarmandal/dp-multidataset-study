@@ -17,9 +17,16 @@ already in the study:
     privacy claim.
 
 Key differences from the Shokri module in this repo:
-  * Shadows are trained on **real data splits** (random halves of X_train ∪ X_test),
-    not on synthetic records hill-climbed from the target. This removes the
+  * Shadows are trained on **real data splits** of X_train ∪ X_test, not on
+    synthetic records hill-climbed from the target. This removes the
     synthetic-pool distribution shift that handicaps the Shokri variant.
+  * Shadow training-set size. Carlini et al. use random halves. In this study
+    the target is trained on a stratified 80 % split, so by default
+    (``shadow_frac="match"``) every shadow is trained on a stratified sample of
+    exactly the target's training-set size. That keeps the shadows' overfitting
+    level and -- for DP shadows -- the noise calibration (which depends on n,
+    and for DP-SGD on the batch size / sampling rate) identical to the target's.
+    ``shadow_frac=0.5`` reproduces the original half-split design exactly.
   * The headline metric is **TPR at a low fixed FPR** (0.1 % / 1 %), reported on a
     log-log ROC, exactly as Carlini et al. argue MIAs should be evaluated.
 
@@ -176,10 +183,98 @@ def balance_members(member, score, seed=0):
 
 
 # --------------------------------------------------------------------------- #
+# Shadow training-set sampling
+# --------------------------------------------------------------------------- #
+def resolve_shadow_frac(shadow_frac, n_train, n_total):
+    """Turn the ``shadow_frac`` option into a number in (0, 1).
+
+    "match" (or None) means "the same fraction the target was trained on",
+    i.e. n_train / (n_train + n_test) -- 0.8 for every dataset in this study.
+    """
+    if shadow_frac is None or (isinstance(shadow_frac, str) and shadow_frac == "match"):
+        return float(n_train) / float(n_total)
+    frac = float(shadow_frac)
+    if not 0.0 < frac < 1.0:
+        raise ValueError(f"shadow_frac must be in (0, 1) or 'match', got {shadow_frac!r}")
+    return frac
+
+
+def stratified_mask(y, frac, rng):
+    """Boolean mask selecting a stratified sample of round(frac * n_c) per class.
+
+    Mirrors ``train_test_split(..., stratify=y)``: every shadow sees the same
+    class proportions and the same total size as the target's training set,
+    instead of a size that fluctuates around n/2.
+    """
+    y = np.asarray(y)
+    mask = np.zeros(len(y), dtype=bool)
+    for c in np.unique(y):
+        idx = np.flatnonzero(y == c)
+        k = int(round(frac * len(idx)))
+        k = min(max(k, 1), len(idx) - 1) if len(idx) > 1 else len(idx)
+        mask[rng.choice(idx, size=k, replace=False)] = True
+    return mask
+
+
+# --------------------------------------------------------------------------- #
+# Tie-conditional chance reference for the low-FPR operating points
+# --------------------------------------------------------------------------- #
+def _operating_tpr(member, score, target_fpr):
+    fpr, tpr, thresholds = roc_curve(member, score)
+    return empirical_operating_point(
+        member, score, fpr, tpr, thresholds, target_fpr
+    )
+
+
+def permutation_null(member, score, *, n_perm=1000, seed=0, fpr_points=None):
+    """Chance-level TPR for the empirical low-FPR rule, conditional on the scores.
+
+    The scores are held fixed (so every tie stays exactly as observed) and the
+    member labels are permuted, preserving the member / non-member counts. The
+    same "max TPR with empirical FPR <= target" rule is then re-applied. The
+    mean of the permuted TPRs is the dataset-specific chance reference: for
+    example, with 64 non-members a 1 % FPR limit allows
+    zero false positives, and with heavy score ties the attainable operating
+    points are coarse, so chance is *not* equal to the nominal FPR.
+
+    Returns ``tpr_at_<label>_null_mean``, ``_null_q95`` and ``_null_p`` (the
+    one-sided permutation p-value of the observed TPR) for each low-FPR point.
+    """
+    member = np.asarray(member, int)
+    score = np.asarray(score, float)
+    ok = np.isfinite(score)
+    member, score = member[ok], score[ok]
+    points = fpr_points or LOW_FPR_POINTS
+    rng = np.random.default_rng(10_000 + int(seed))
+
+    observed = {
+        label: _operating_tpr(member, score, t)["tpr"] for label, t in points.items()
+    }
+    draws = {label: np.empty(n_perm) for label in points}
+    for b in range(n_perm):
+        perm = rng.permutation(member)
+        fpr, tpr, thresholds = roc_curve(perm, score)
+        for label, t in points.items():
+            draws[label][b] = empirical_operating_point(
+                perm, score, fpr, tpr, thresholds, t
+            )["tpr"]
+
+    out = {"null_n_perm": int(n_perm)}
+    for label, d in draws.items():
+        out[f"tpr_at_{label}_null_mean"] = float(np.mean(d))
+        out[f"tpr_at_{label}_null_q95"] = float(np.quantile(d, 0.95))
+        out[f"tpr_at_{label}_null_p"] = float(
+            (1 + np.sum(d >= observed[label] - 1e-15)) / (n_perm + 1)
+        )
+    return out
+
+
+# --------------------------------------------------------------------------- #
 # LiRA
 # --------------------------------------------------------------------------- #
 def run_lira(target, make_shadow, view, n_classes, *,
-             n_shadow=32, online=True, seed=0, balance=False):
+             n_shadow=32, online=True, seed=0, balance=False,
+             shadow_frac=0.5, null_perms=0, return_scores=False):
     """Run LiRA against ``target`` using shadows from ``make_shadow``.
 
     ``view`` holds the target's real split (X_train/X_test/y_train/y_test) in the
@@ -194,6 +289,19 @@ def run_lira(target, make_shadow, view, n_classes, *,
     balance=True subsamples members down to the non-member count before scoring,
     so metrics are reported on a 1:1 member/non-member set (see ``balance_members``).
 
+    shadow_frac: fraction of the pooled records each shadow trains on.
+        0.5      -> original Carlini half split (independent coin flips; the exact
+                    legacy code path, so old results reproduce bit-for-bit).
+        "match"  -> the target's own training fraction n_train / n (0.8 here),
+                    drawn as a stratified sample of exactly that size.
+        float    -> any other fraction, stratified.
+    null_perms: if > 0, also compute the tie-conditional label-permutation null
+        for the low-FPR operating points (see ``permutation_null``) and report the
+        excess TPR over it.
+    return_scores: if True, the returned dict carries ``_scores`` -- per-record
+        arrays (record index, member, true label, phi_target, LR score) for the
+        *evaluated* set, so the analysis can be redone without rerunning LiRA.
+
     Returns a metrics dict (see ``attack_metrics``) plus diagnostics.
     """
     rng = np.random.default_rng(seed)
@@ -205,12 +313,20 @@ def run_lira(target, make_shadow, view, n_classes, *,
     ]).astype(int)
     n = len(y)
 
-    # ----- train shadows on real random halves; record confidences & membership
+    frac = resolve_shadow_frac(shadow_frac, len(view["y_train"]), n)
+    legacy_half = isinstance(shadow_frac, (int, float)) and float(shadow_frac) == 0.5
+
+    # ----- train shadows on real data splits; record confidences & membership
     phi = np.full((n_shadow, n), np.nan)        # phi[i, j] = shadow i's logit conf on j
     incl = np.zeros((n_shadow, n), dtype=bool)  # incl[i, j] = j was in shadow i's train set
     n_ok = 0
     for i in range(n_shadow):
-        mask = rng.random(n) < 0.5
+        if legacy_half:
+            # Original design, kept bit-for-bit so earlier results reproduce:
+            # independent coin flips, ~n/2 records per shadow.
+            mask = rng.random(n) < 0.5
+        else:
+            mask = stratified_mask(y, frac, rng)
         if len(np.unique(y[mask])) < 2:         # degenerate split — guarantee 2 classes
             for c in np.unique(y):
                 mask[rng.choice(np.where(y == c)[0])] = True
@@ -262,8 +378,20 @@ def run_lira(target, make_shadow, view, n_classes, *,
     # any remaining non-finite (e.g. record in *every* shadow) -> neutral score
     score[~np.isfinite(score)] = np.nanmedian(score[np.isfinite(score)])
 
+    # ----- diagnostics on how well each record's IN/OUT distributions are populated
+    ok_rows = np.isfinite(phi).all(axis=1)
+    n_in = incl[ok_rows].sum(axis=0)
+    n_out = (~incl[ok_rows]).sum(axis=0)
+    shadow_sizes = incl[ok_rows].sum(axis=1)
+
+    record_index = np.arange(n)
+    phi_eval = phi_t
+    y_eval = y
     if balance:
-        member, score = balance_members(member, score, seed=seed)
+        sel = balance_members(member, record_index.astype(float), seed=seed)[1]
+        sel = sel.astype(int)
+        member, score = member[sel], score[sel]
+        record_index, phi_eval, y_eval = record_index[sel], phi_t[sel], y[sel]
 
     metrics = attack_metrics(member, score)
     metrics.update({
@@ -272,5 +400,29 @@ def run_lira(target, make_shadow, view, n_classes, *,
         "balanced": bool(balance),
         "sd_in": sd_in,
         "sd_out": sd_out,
+        "shadow_frac": float(frac),
+        "shadow_design": "legacy_half_coinflip" if legacy_half else "stratified_fixed_size",
+        "shadow_train_size_mean": float(np.mean(shadow_sizes)),
+        "target_train_size": int(len(view["y_train"])),
+        "min_in_shadows": int(n_in.min()),
+        "min_out_shadows": int(n_out.min()),
+        "median_out_shadows": float(np.median(n_out)),
+        "n_records_no_in": int((n_in == 0).sum()),
+        "n_records_no_out": int((n_out == 0).sum()),
     })
+    if null_perms and "error" not in metrics:
+        null = permutation_null(member, score, n_perm=null_perms, seed=seed)
+        metrics.update(null)
+        for label in LOW_FPR_POINTS:
+            metrics[f"tpr_at_{label}_excess"] = (
+                metrics[f"tpr_at_{label}"] - null[f"tpr_at_{label}_null_mean"]
+            )
+    if return_scores:
+        metrics["_scores"] = {
+            "record_index": record_index.astype(np.int32),
+            "member": member.astype(np.int8),
+            "y": y_eval.astype(np.int16),
+            "phi_target": phi_eval.astype(np.float32),
+            "score": score.astype(np.float32),
+        }
     return metrics

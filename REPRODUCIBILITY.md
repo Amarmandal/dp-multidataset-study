@@ -25,6 +25,24 @@ or reported results.
 - The standalone classical-model utility landscape additionally includes
   `{0.6, 1.2, 1.4, 1.6, 1.8, 6.0}`.
 
+## Membership-inference audit design (updated December 2026)
+
+- LiRA: 64 shadows per run (previously 32); each shadow is trained on a
+  stratified sample of the same size as the target's training set (80 % of the
+  pooled records; previously a random half).
+- LiRA and Shokri: DP-DNN targets are calibrated with DP-SGD (Opacus) shadows
+  at the target's ε, δ = 1e-5, clipping norm 1.0, epoch count and batch rule
+  (previously non-private shadows).
+- Shokri: each shadow is trained on as many synthetic records as the target's
+  training set, capped at 10,000 (previously 200 records for binary tasks).
+- LiRA reports a tie-conditional label-permutation chance level (200
+  permutations per run) and the excess TPR over it, and stores per-record
+  scores for the first run of each target.
+- Lung Cancer DP-DNN is trained for 50 epochs (previously 30), matching its
+  non-private baseline.
+- Replication: four pre-specified cases × 3 stratified splits × 3 target seeds
+  at ε = 1 and the matched baseline (`replication/`).
+
 ## Software environment
 
 - Python 3.13
