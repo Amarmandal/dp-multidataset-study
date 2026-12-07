@@ -180,7 +180,7 @@ def main():
     fig, ax = plt.subplots(figsize=(5.2, 4.0))
     _scatter(ax, d, "tpr1_base", "tpr1_dp")
     ax.axhline(floor, color="#117733", linestyle="--", linewidth=1.2, zorder=10,
-               label=f"DP floor (median) = {floor:.3f}")
+               label=f"median observed residual TPR = {floor:.3f}")
     ax.set_xscale("log")
     ax.set_xlabel("Baseline leakage TPR@1% (log)")
     ax.set_ylabel("DP residual leakage TPR@1%")
