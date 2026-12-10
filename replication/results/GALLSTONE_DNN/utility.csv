@@ -1,0 +1,10 @@
+dataset,model,split_seed,target_seed,epsilon,n_train,n_test,acc_std,train_seconds_std,model_file_std,acc_dp,train_seconds_dp,model_file_dp,ACL
+GALLSTONE,DNN,42,42,1.0,255,64,0.75,0.5630769729614258,replication/artifacts/GALLSTONE_DNN/split42/std_seed42.pkl,0.5,0.6354670524597168,replication/artifacts/GALLSTONE_DNN/split42/dp_eps1_seed42.pkl,0.33333333333333337
+GALLSTONE,DNN,42,52,1.0,255,64,0.75,0.11237883567810059,replication/artifacts/GALLSTONE_DNN/split42/std_seed52.pkl,0.59375,0.5099728107452393,replication/artifacts/GALLSTONE_DNN/split42/dp_eps1_seed52.pkl,0.20833333333333337
+GALLSTONE,DNN,42,62,1.0,255,64,0.78125,0.10565876960754395,replication/artifacts/GALLSTONE_DNN/split42/std_seed62.pkl,0.5,0.5116539001464844,replication/artifacts/GALLSTONE_DNN/split42/dp_eps1_seed62.pkl,0.36
+GALLSTONE,DNN,43,42,1.0,255,64,0.859375,0.11466407775878906,replication/artifacts/GALLSTONE_DNN/split43/std_seed42.pkl,0.484375,0.5174179077148438,replication/artifacts/GALLSTONE_DNN/split43/dp_eps1_seed42.pkl,0.4363636363636364
+GALLSTONE,DNN,43,52,1.0,255,64,0.859375,0.11445808410644531,replication/artifacts/GALLSTONE_DNN/split43/std_seed52.pkl,0.625,0.5165159702301025,replication/artifacts/GALLSTONE_DNN/split43/dp_eps1_seed52.pkl,0.2727272727272727
+GALLSTONE,DNN,43,62,1.0,255,64,0.84375,0.11579084396362305,replication/artifacts/GALLSTONE_DNN/split43/std_seed62.pkl,0.5,0.5139949321746826,replication/artifacts/GALLSTONE_DNN/split43/dp_eps1_seed62.pkl,0.40740740740740744
+GALLSTONE,DNN,44,42,1.0,255,64,0.8125,0.11410307884216309,replication/artifacts/GALLSTONE_DNN/split44/std_seed42.pkl,0.5,0.5178549289703369,replication/artifacts/GALLSTONE_DNN/split44/dp_eps1_seed42.pkl,0.3846153846153846
+GALLSTONE,DNN,44,52,1.0,255,64,0.796875,0.11379408836364746,replication/artifacts/GALLSTONE_DNN/split44/std_seed52.pkl,0.671875,0.5147409439086914,replication/artifacts/GALLSTONE_DNN/split44/dp_eps1_seed52.pkl,0.1568627450980392
+GALLSTONE,DNN,44,62,1.0,255,64,0.765625,0.11364197731018066,replication/artifacts/GALLSTONE_DNN/split44/std_seed62.pkl,0.5,0.5111300945281982,replication/artifacts/GALLSTONE_DNN/split44/dp_eps1_seed62.pkl,0.34693877551020413

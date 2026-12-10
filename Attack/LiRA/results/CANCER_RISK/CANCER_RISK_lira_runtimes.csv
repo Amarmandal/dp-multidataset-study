@@ -1,6 +1,6 @@
-dataset,model,n_runs,n_shadow,workers,seconds
-CANCER_RISK,LR,30,32,1,9.513
-CANCER_RISK,RF,30,32,1,1416.055
-CANCER_RISK,GNB,30,32,1,20.192
-CANCER_RISK,SVM,30,32,1,21.654
-CANCER_RISK,DNN,5,32,1,249.047
+dataset,model,n_runs,n_shadow,shadow_frac,dnn_shadow,workers,seconds
+CANCER_RISK,LR,30,64,match,not_applicable,3,13.292
+CANCER_RISK,RF,30,64,match,not_applicable,3,254.742
+CANCER_RISK,GNB,30,64,match,not_applicable,3,20.056
+CANCER_RISK,SVM,30,64,match,not_applicable,3,25.894
+CANCER_RISK,DNN,5,64,match,dp,3,845.098

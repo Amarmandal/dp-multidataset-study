@@ -1,6 +1,6 @@
-# Gaps: what this revision package could not produce without re-running experiments
+# Gaps: what this analysis package could not produce without re-running experiments
 
-Every item below is something the referee asked for, or something a generated
+Every item below is a required output, or something a generated
 artifact would ordinarily contain, that is **not derivable from the data on
 disk**. Each entry states what is missing, why, and what it would take to fix.
 Nothing here was estimated, interpolated, or filled with a plausible value:
@@ -123,7 +123,7 @@ model at baseline capacity — a new arm of experiments. The existing design
 instead capacity-matches the non-private baselines to their DP counterparts
 (e.g. RF at `n_estimators=20`, `max_depth=4` in both variants), so the reported
 ACL already excludes the capacity term by construction. That is a design answer,
-not a measurement, and it is worth saying so explicitly in the response letter.
+not a measurement, and it is worth saying so explicitly in the manuscript.
 
 ---
 
@@ -154,7 +154,7 @@ the interpreter used. All six values still describe the *current*
 repository's pinned environment, not a captured record of the exact
 environment each experiment ran in; if the pins were ever bumped after the
 experiments completed, the library versions would be wrong. Written into
-`config_inventory` by `revision/src/extract_provenance.py::SOFTWARE_VERSIONS`.
+`config_inventory` by `analysis/src/extract_provenance.py::SOFTWARE_VERSIONS`.
 
 ### 2.2 Non-private hyperparameters  [9]
 
@@ -166,11 +166,11 @@ files carry metrics but no `parameters` block.
 The values were recovered by **reading the corresponding `STD_*.ipynb` as
 source** — transcribing the model constructor call. No notebook was executed,
 so the no-compute constraint still holds. Recorded in
-`revision/src/extract_provenance.py::NOTEBOOK_PARAMS` and consulted only where
+`analysis/src/extract_provenance.py::NOTEBOOK_PARAMS` and consulted only where
 the report JSON has nothing; the report always wins where it has a value.
 
 Every cell now carries a `nonprivate_hyperparameters_source` column reading
-either `report JSON` or `notebook source (<path>)`, so a referee can separate
+either `report JSON` or `notebook source (<path>)`, so a reader can separate
 what was recorded at run time from what was read back off the code. Current
 split: 19 from report JSON, 11 from notebook source, 0 missing.
 
@@ -238,7 +238,7 @@ inferred from the source URL (a UCI or Kaggle URL alone establishes neither):
 Kidney Stone Risk is recorded as `Unknown` on both columns because the authors
 themselves do not know its provenance — that is their answer, not a residual
 gap in this pipeline. Written into `dataset_characteristics` by
-`revision/src/loaders.py::DATASET_PROVENANCE`, consumed in
+`analysis/src/loaders.py::DATASET_PROVENANCE`, consumed in
 `build_tables.py::t_dataset_characteristics`.
 
 ---
@@ -289,7 +289,7 @@ write its CSV if any control disagrees. `prepare_data.py` consults the measured
 CSV **only** where the report JSON has nothing; the report always wins where it
 has a value, and every cell now carries an `exported_model_accuracy_source`
 column reading either `report JSON (per_run_accuracies[0])` or `measured from
-exported artifact`, so a referee can separate the two.
+exported artifact`, so a reader can separate the two.
 
 **Consequence for the figures:** `rq1c_utility_vs_protection_exported` now
 carries **30 of 30** pairs, up from 26. Re-running `analysis/d16_rq_figures.py`
@@ -297,7 +297,7 @@ moves that correlation from ρ=0.538 (n=26, p=0.0045) to **ρ=0.470 (n=30,
 p=0.0088)** — still significant, and still distinct from the `ACL` variant's
 ρ=0.557, since the two columns remain non-interchangeable.
 
-The `revision/` package was rebuilt on 2026-08-16 (`build_tables.py` →
+The `analysis/` package was rebuilt on 2026-08-16 (`build_tables.py` →
 `verify.py` → `build_figures.py` → `make_manifest.py`). All nine tables came out
 **byte-identical**, so no table in this package depended on the recovered column.
 Exactly one figure changed — `rq1c_utility_vs_protection_exported`, now 30

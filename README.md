@@ -1,9 +1,10 @@
-# Privacy-Preserving Health Informatics: A Multi-Dataset Study of Differential Privacy Trade-offs
+# Does Accuracy Loss Measure Privacy? A Membership Inference Audit of Differentially Private Classifiers on Health Data
 
-Code and results for the **journal extension** of _"An Empirical Study of the
-Privacy-Utility Trade-off in Differentially Private Classifiers"_ (CIIT 2026).
+Code and research artifacts for the manuscript above, a journal extension of
+_"An Empirical Study of the Privacy-Utility Trade-off in Differentially Private
+Classifiers"_ (CIIT 2026).
 
-The study trains **5 model families** on **6 medical datasets** across a sweep of
+The study trains **5 model families** on **6 health-related tabular datasets** across a sweep of
 **privacy budgets**, then attacks every resulting model with **3 membership inference attacks**
 to measure whether Differential Privacy actually reduces leakage — rather than
 assuming it does.
@@ -19,8 +20,16 @@ assuming it does.
 
 **Research questions**
 
-1. What is the relationship between accuracy loss and privacy leakage under different privacy budgets?
-2. Does the privacy leakage of the non-private model predict or relate to the reduction in privacy leakage achieved by applying DP?
+1. **RQ1:** Does higher accuracy loss under DP consistently correspond to lower residual membership leakage across configurations and privacy budgets?
+2. **RQ2:** How much measured membership leakage remains at ε = 1.0 across the benchmark, and how do paired reductions relate to non-private baseline leakage?
+
+> **December 2026 update.** The audit design changed:
+> LiRA shadows are now sized to the target's training set (64 per run), DP-DNN
+> targets get DP-SGD shadows, every LiRA run reports a tie-conditional chance
+> level and stores per-record scores, Shokri shadows match the target size, and
+> new `replication/` and `controls/` folders address retraining stability and
+> implementation cost. **What changed and why:** [CHANGES.md](CHANGES.md).
+> **How to regenerate everything, in order:** [RUN_ORDER.md](RUN_ORDER.md).
 
 ---
 
@@ -145,7 +154,9 @@ notebook reads the baseline accuracy to compute ACL.
 
 **The exported model is the run-0 draw.** Every DP notebook calls `export_model()`
 inside `if run == 0:`, so `dp_<fam>_model_eps_<ε>.pkl` is the seed-42 model while
-`accuracy_mean` averages all 30 runs. This matters in Step 3: the attacks target
+`accuracy_mean` averages all 30 runs. (Exception on the *standard* side: the
+STD_DNN notebooks export after their run loop, so `std_dnn_model.pt` is the last
+run -- seed 332 for 30-run datasets, 132 for 10-run datasets.) This matters in Step 3: the attacks target
 the exported artifact, so leakage must be paired with `ACL_exported`, not `ACL`.
 
 ### Step 2 — Run the attacks
@@ -274,11 +285,15 @@ Software and research-artifact authors: Amar Kumar Mandal and S M Dedar Alam.
 Machine-readable citation metadata is available in
 [CITATION.cff](CITATION.cff).
 
-This repository accompanies the journal extension of the CIIT 2026 conference
-paper. Manuscript authors: Amar Kumar Mandal, S M Dedar Alam, Bimbo Lawrence
-Damitan, Bisola Favour Adediji (Kadir Has University, Istanbul); Zivko
-Atanaskoski, Zorica Karapancheva, Mila Dodevska, Vesna Dimitrova (Ss. Cyril and
-Methodius University, Skopje).
+This repository accompanies the manuscript _"Does Accuracy Loss Measure Privacy? A Membership Inference Audit of Differentially Private Classifiers on Health Data"_, the journal
+extension of the CIIT 2026 conference paper. Manuscript authors: Amar Kumar
+Mandal¹˒², S M Dedar Alam¹˒², Zhivko Atanaskoski², Zorica Karapancheva², Mila
+Dodevska², Dimitar Mileski², Emil Stankov², Hristina Mihajloska Trpcheska²,
+Aleksandra Popovska-Mitrovikj² and Vesna Dimitrova².
+
+¹ Kadir Has University, Department of Administrative Sciences, Istanbul, Türkiye  
+² Ss. Cyril and Methodius University in Skopje, Faculty of Computer Science and
+Engineering, North Macedonia
 
 ---
 

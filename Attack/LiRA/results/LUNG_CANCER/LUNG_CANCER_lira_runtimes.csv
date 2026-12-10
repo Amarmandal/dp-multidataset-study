@@ -1,6 +1,6 @@
-dataset,model,n_runs,n_shadow,workers,seconds
-LUNG_CANCER,LR,30,32,1,466.449
-LUNG_CANCER,RF,30,32,1,1702.911
-LUNG_CANCER,GNB,30,32,1,208.144
-LUNG_CANCER,SVM,30,32,1,601.083
-LUNG_CANCER,DNN,5,32,1,3420.356
+dataset,model,n_runs,n_shadow,shadow_frac,dnn_shadow,workers,seconds
+LUNG_CANCER,LR,30,64,match,not_applicable,3,660.871
+LUNG_CANCER,RF,30,64,match,not_applicable,3,632.654
+LUNG_CANCER,GNB,30,64,match,not_applicable,3,219.415
+LUNG_CANCER,SVM,30,64,match,not_applicable,3,807.199
+LUNG_CANCER,DNN,5,64,match,dp,3,32928.028

@@ -18,6 +18,14 @@ Outputs (under Attack/MIA_Shokri/results/):
   * results/<dataset>/<dataset>_results.csv   authoritative per-dataset data
   No JSON is written.
 
+Shadow size (updated Dec 2026, see CHANGES.md):
+  --shadow-size match (default) trains every shadow on as many synthetic records
+  as the target's training set (capped at --shadow-size-cap, default 10000, for
+  DIABETES and LUNG_CANCER), and grows the synthetic pool to twice that size.
+  --shadow-size legacy restores the original 200-records-per-class pool with
+  half of it (200 records for binary tasks) per shadow.
+  --dnn-shadow dp (default) uses DP-SGD shadows for DP-DNN targets.
+
 Usage:
     python run_mia.py                         # all datasets, default config
     python run_mia.py --datasets GALLSTONE    # subset
@@ -27,6 +35,7 @@ Usage:
 """
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import os
 import pickle
 import sys
@@ -83,6 +92,23 @@ def family_runs(fam, args):
     return args.dnn_runs if fam == "DNN" else args.dp_runs
 
 
+def shadow_plan(n_train, n_classes, args):
+    """Return (n_per_class, shadow_train_size, n_chains) for one dataset.
+
+    legacy: the original fixed pool (``--n-per-class``, half of it per shadow).
+    match:  shadow_train_size = min(n_train, cap); the class-balanced synthetic
+            pool holds 2 x that, so each shadow gets disjoint train/test halves of
+            the target's training-set size. Synthesis chains scale with the pool
+            so the hill-climbing budget is not the bottleneck.
+    """
+    if args.shadow_size == "legacy":
+        return args.n_per_class, None, 64
+    size = int(min(n_train, args.shadow_size_cap))
+    n_per_class = int(np.ceil(2 * size / n_classes))
+    n_chains = int(np.clip((n_per_class * n_classes) // 16, 64, 1024))
+    return n_per_class, size, n_chains
+
+
 def target_utility(model, data):
     def acc(X, y):
         return float((model.predict(X) == y).mean())
@@ -115,6 +141,9 @@ def attack_disk(
     """
     view, lo, hi = em.family_dataview(family, data, low, high)
     n_features = view["X_train"].shape[1]
+    n_per_class, shadow_size, n_chains = shadow_plan(
+        len(view["y_train"]), n_classes, args
+    )
     target = em.load_target(repo, dataset, family, variant, epsilon, n_classes)
     util = target_utility(target, view)
 
@@ -129,6 +158,7 @@ def attack_disk(
             n_classes=n_classes,
             base_seed=seed,
             dataset=dataset,
+            dp_dnn_shadow=args.dnn_shadow == "dp",
         )
         metrics = run_shokri_attack(
             target,
@@ -137,10 +167,18 @@ def attack_disk(
             n_classes,
             lo,
             hi,
-            n_per_class=args.n_per_class,
+            n_per_class=n_per_class,
             n_shadow=args.n_shadow,
             conf_min=args.conf_min,
+            shadow_train_size=shadow_size,
+            n_chains=n_chains,
             seed=seed * 7 + 1,
+        )
+        metrics["shadow_size_mode"] = args.shadow_size
+        metrics["target_train_size"] = int(len(view["y_train"]))
+        metrics["dnn_shadow"] = (
+            ("dp" if args.dnn_shadow == "dp" and variant != "standard" else "nonprivate")
+            if family == "DNN" else "not_applicable"
         )
         metrics.update(util)
         runs.append(metrics)
@@ -169,7 +207,85 @@ def aggregate(runs, family, variant, epsilon):
         vals = [r[k] for r in ok if k in r]
         row[f"{k}_mean"] = float(np.mean(vals)) if vals else None
         row[f"{k}_std"] = float(np.std(vals)) if vals else None
+    # Audit-design metadata (constant across seeds).
+    for k in ("shadow_size_mode", "target_train_size", "shadow_train_size",
+              "synth_pool_size", "dnn_shadow"):
+        if k in ok[0]:
+            row[k] = ok[0][k]
     return row
+
+
+def _attack_disk_worker(ds, family, variant, epsilon, args, seeds):
+    """Attack one exported target in a child process (``--workers`` > 1).
+
+    Every target is loaded from disk and every random draw is seeded from
+    ``seeds`` alone, so the row is identical to the sequential path; only the
+    scheduling changes. Rows are put back in canonical order by the caller.
+    """
+    data, n_classes, low, high = load_dataset(ds)
+    return attack_disk(
+        family, variant, data, n_classes, low, high, args, REPO, ds,
+        epsilon=epsilon, seeds=seeds,
+    )
+
+
+def _print_shokri_row(fam, variant, eps, row):
+    if variant == "standard":
+        print(
+            f"  [{fam}] STD       adv={row.get('advantage_mean'):.3f} "
+            f"auc={row.get('attack_auc_mean'):.3f} "
+            f"gap={row.get('gen_gap_mean'):.3f}"
+        )
+    elif "error" in row:
+        print(f"  [{fam}] DP eps={eps:<5} ERROR: {row['error']}")
+    else:
+        print(
+            f"  [{fam}] DP eps={eps:<5} adv={row['advantage_mean']:.3f} "
+            f"auc={row['attack_auc_mean']:.3f} "
+            f"gap={row['gen_gap_mean']:.3f}"
+        )
+
+
+def _run_dataset_parallel(ds, args):
+    """All (family, variant, epsilon) targets of one dataset on a process pool.
+
+    Rows are returned in the same order as the sequential loop: families in
+    ``args.models`` order, standard first, then epsilons in ``args.epsilons``
+    order.
+    """
+    jobs = []
+    for fam in args.models:
+        if fam not in em.MODEL_FAMILIES:
+            print(f"  [{fam}] skipped (unknown family)")
+            continue
+        if not em.model_exists(REPO, ds, fam, "standard"):
+            print(f"  [{fam}] skipped (no exported model for this dataset)")
+            continue
+        fam_seeds = tuple(range(family_runs(fam, args)))
+        print(
+            f"  [{fam}] {len(fam_seeds)} run(s), shadow seeds "
+            f"{fam_seeds[0]}..{fam_seeds[-1]}"
+        )
+        jobs.append((fam, "standard", None, fam_seeds))
+        for eps in args.epsilons:
+            if not em.model_exists(REPO, ds, fam, "dp", eps):
+                print(f"  [{fam}] DP eps={eps:<5} skipped (not exported)")
+                continue
+            jobs.append((fam, "dp", eps, fam_seeds))
+    print(f"  {len(jobs)} targets on {args.workers} workers", flush=True)
+    t0 = time.time()
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        futures = [
+            pool.submit(_attack_disk_worker, ds, fam, variant, eps, args, seeds)
+            for fam, variant, eps, seeds in jobs
+        ]
+        rows = []
+        for (fam, variant, eps, _), future in zip(jobs, futures):
+            row = future.result()
+            _print_shokri_row(fam, variant, eps, row)
+            rows.append({"dataset": ds, **row})
+    print(f"  all families done in {time.time() - t0:.1f}s")
+    return rows
 
 
 def run_dataset_disk(ds, args):
@@ -180,6 +296,10 @@ def run_dataset_disk(ds, args):
         f"\n{'=' * 72}\n{ds}  (classes={n_classes}, n_train={len(data['y_train'])}, "
         f"n_features={data['X_train'].shape[1]})  [exported targets]\n{'=' * 72}"
     )
+    if getattr(args, "workers", 1) > 1:
+        ds_rows = _run_dataset_parallel(ds, args)
+        _write_dataset_csv(ds, args, ds_rows)
+        return
     ds_rows = []
 
     for fam in args.models:
@@ -250,7 +370,11 @@ def run_dataset_disk(ds, args):
                 )
         print(f"  [{fam}] done in {time.time() - t0:.1f}s")
 
-    out_dir = os.path.join(OUT_DIR, ds)
+    _write_dataset_csv(ds, args, ds_rows)
+
+
+def _write_dataset_csv(ds, args, ds_rows):
+    out_dir = os.path.join(args.out_dir or OUT_DIR, ds)
     os.makedirs(out_dir, exist_ok=True)
     csv_path = os.path.join(out_dir, f"{ds}_results.csv")
     pd.DataFrame(ds_rows).to_csv(csv_path, index=False)
@@ -283,12 +407,45 @@ def main():
         "--n-per-class", type=int, default=200, help="synthetic records/class"
     )
     ap.add_argument("--n-shadow", type=int, default=5)
+    ap.add_argument(
+        "--shadow-size",
+        choices=["match", "legacy"],
+        default="match",
+        help="match (default): each shadow trains on as many synthetic records as "
+        "the target's training set (capped); legacy: original 200/class pool",
+    )
+    ap.add_argument(
+        "--shadow-size-cap",
+        type=int,
+        default=10000,
+        help="upper limit on the matched shadow training size (DIABETES, LUNG)",
+    )
+    ap.add_argument(
+        "--dnn-shadow",
+        choices=["dp", "nonprivate"],
+        default="dp",
+        help="DP-DNN targets: DP-SGD shadows (default) or original non-private",
+    )
+    ap.add_argument(
+        "--out-dir",
+        default=None,
+        help="results root (default Attack/MIA_Shokri/results)",
+    )
     ap.add_argument("--conf-min", type=float, default=0.4)
+    ap.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="attack independent targets (family x variant x epsilon) of a "
+        "dataset in parallel processes; rows are identical (default: 1)",
+    )
     ap.add_argument("--quick", action="store_true", help="tiny config for smoke test")
     args = ap.parse_args()
 
     if args.dp_runs < 1 or args.dnn_runs < 1:
         ap.error("--dp-runs and --dnn-runs must each be at least 1")
+    if args.workers < 1:
+        ap.error("--workers must be at least 1")
 
     if args.models is None:
         args.models = em.MODEL_FAMILIES
@@ -299,8 +456,17 @@ def main():
         args.dnn_runs = 2
         args.n_per_class = 60
         args.n_shadow = 3
+        args.shadow_size_cap = min(args.shadow_size_cap, 300)
 
-    os.makedirs(OUT_DIR, exist_ok=True)
+    if args.out_dir:
+        args.out_dir = os.path.abspath(args.out_dir)
+    os.makedirs(args.out_dir or OUT_DIR, exist_ok=True)
+    print(
+        f"Shokri design: shadow_size={args.shadow_size} "
+        f"(cap {args.shadow_size_cap})  n_shadow={args.n_shadow}  "
+        f"dnn_shadow={args.dnn_shadow}",
+        flush=True,
+    )
     for ds in args.datasets:
         run_dataset_disk(ds, args)
 

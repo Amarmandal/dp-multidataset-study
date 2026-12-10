@@ -1,6 +1,6 @@
-dataset,model,n_runs,n_shadow,workers,seconds
-GALLSTONE,LR,30,32,1,8.031
-GALLSTONE,RF,30,32,1,1511.985
-GALLSTONE,GNB,30,32,1,85.159
-GALLSTONE,SVM,30,32,1,6.517
-GALLSTONE,DNN,5,32,1,195.933
+dataset,model,n_runs,n_shadow,shadow_frac,dnn_shadow,workers,seconds
+GALLSTONE,LR,30,64,match,not_applicable,1,22.224
+GALLSTONE,RF,30,64,match,not_applicable,1,4996.704
+GALLSTONE,GNB,30,64,match,not_applicable,1,166.258
+GALLSTONE,SVM,30,64,match,not_applicable,1,25.281
+GALLSTONE,DNN,5,64,match,dp,1,2092.949

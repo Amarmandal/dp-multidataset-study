@@ -1,6 +1,6 @@
-dataset,model,n_runs,n_shadow,workers,seconds
-BCP,LR,30,32,1,8.697
-BCP,RF,30,32,1,1487.516
-BCP,GNB,30,32,1,68.941
-BCP,SVM,30,32,1,8.746
-BCP,DNN,5,32,1,205.225
+dataset,model,n_runs,n_shadow,shadow_frac,dnn_shadow,workers,seconds
+BCP,LR,30,64,match,not_applicable,1,25.274
+BCP,RF,30,64,match,not_applicable,1,24238.418
+BCP,GNB,30,64,match,not_applicable,1,127.264
+BCP,SVM,30,64,match,not_applicable,1,28.058
+BCP,DNN,5,64,match,dp,1,1875.696

@@ -11,7 +11,7 @@ import csv
 import config as C
 import loaders as L
 
-COLUMNS = ["artifact_path", "type", "referee_items", "manuscript_location",
+COLUMNS = ["artifact_path", "type", "requirement_ids", "manuscript_location",
            "source_files", "generated_by", "notes"]
 
 UTIL = "Results/dataset_results/consolidated_data.csv"
@@ -20,7 +20,7 @@ ATTACKS = ("Attack/LiRA/results/<DS>/<DS>_lira_results.csv; "
            "Attack/MIA_Shokri/results/<DS>/<DS>_results.csv; "
            "Attack/MIA_YEOM/results/<DS>/<DS>_mia_results.csv")
 
-# (stem, referee items, manuscript location, sources, notes)
+# (stem, requirement ids, manuscript location, sources, notes)
 TABLES = [
     ("dataset_characteristics", "[48][49][50]", "Section 3.1 (Datasets)",
      f"<DS>/data/processed_data.pkl; {UTIL}; analysis/stats/correlation_stats/majority_class_accuracy.csv",
@@ -117,7 +117,7 @@ def rows() -> list[dict]:
     for stem, items, loc, src, note in TABLES:
         out.append({
             "artifact_path": f"analysis/tables/csv/{stem}.csv",
-            "type": "table (CSV)", "referee_items": items,
+            "type": "table (CSV)", "requirement_ids": items,
             "manuscript_location": loc, "source_files": src,
             "generated_by": "analysis/src/build_tables.py",
             "notes": note})
@@ -126,7 +126,7 @@ def rows() -> list[dict]:
         out.append({
             "artifact_path": f"analysis/tables/csv/{stem}.csv",
             "type": "upload-ready manuscript table (CSV)",
-            "referee_items": "[5]",
+            "requirement_ids": "[5]",
             "manuscript_location": table_name,
             "source_files": src,
             "generated_by": "analysis/src/build_tables.py",
@@ -136,7 +136,7 @@ def rows() -> list[dict]:
         for ext, kind in (("pdf", "figure (PDF, vector)"), ("png", "figure (PNG, 300 dpi)")):
             out.append({
                 "artifact_path": f"analysis/figures/{ext}/{stem}.{ext}",
-                "type": kind, "referee_items": items,
+                "type": kind, "requirement_ids": items,
                 "manuscript_location": loc, "source_files": src,
                 "generated_by": "analysis/src/build_figures.py",
                 "notes": note})
@@ -149,12 +149,34 @@ def rows() -> list[dict]:
         out.append({
             "artifact_path": f"analysis/figures/{ext}/loglog_roc_grid.{ext}",
             "type": kind,
-            "referee_items": "[62][78]",
+            "requirement_ids": "[62][78]",
             "manuscript_location": "Section 4.3 (LiRA ROC) / Figure 8",
             "source_files": roc_sources,
             "generated_by": "analysis/src/make_roc_grid.py",
             "notes": ("Six standard-target LiRA ROC panels redrawn from persisted "
                       "FPR/TPR coordinates; no attack-side raster is embedded.")})
+
+    lira_res = "; ".join(
+        "Attack/LiRA/results/{ds}/{ds}_lira_results.csv".format(ds=ds)
+        for ds in L.active_dataset_dirs()
+    )
+    for path, kind, note in (
+        ("analysis/tables/csv/chance_adjusted_residual_eps1.csv", "table (CSV)",
+         "One row per dataset-family pair at epsilon = 1: ACL_exported, baseline and "
+         "residual LiRA TPR@1% FPR, tie-conditional permutation chance level, excess "
+         "over chance, selected false positives and achieved FPR."),
+        ("analysis/stats/correlation_stats/chance_adjusted_primary.csv", "statistics (CSV)",
+         "Principal comparison (raw and excess) for all pairs and the sensitivity "
+         "subsets: without Gallstone, without Lung Cancer, classical only, DP-DNN "
+         "only, documented datasets; plus residual / reduction distributions."),
+    ):
+        out.append({
+            "artifact_path": path, "type": kind,
+            "requirement_ids": "n/a",
+            "manuscript_location": "Sections 5.3-5.4 (sensitivity checks)",
+            "source_files": "Results/dataset_results/consolidated_data.csv; " + lira_res,
+            "generated_by": "analysis/src/chance_adjusted_lira.py",
+            "notes": note})
 
     src_notes = {
         "config.py": ("Switches: INCLUDE_LUNG_CANCER, UTILITY_LABEL, RANDOM_FPR. "
@@ -182,37 +204,41 @@ def rows() -> list[dict]:
         "verify.py": ("Re-derives every numeric table cell independently and writes "
                       "logs/verification.txt. Exits non-zero on any failure."),
         "make_manifest.py": "Emits this file.",
+        "chance_adjusted_lira.py": ("Re-states the principal epsilon = 1 comparison on "
+                                    "the raw and tie-conditional chance-adjusted "
+                                    "(excess) LiRA TPR@1% scale, with sensitivity "
+                                    "subsets (Dec 2026 update)."),
     }
     for name, note in src_notes.items():
         out.append({
             "artifact_path": f"analysis/src/{name}", "type": "source",
-            "referee_items": "n/a", "manuscript_location": "n/a",
+            "requirement_ids": "n/a", "manuscript_location": "n/a",
             "source_files": "n/a", "generated_by": "hand-written", "notes": note})
 
     out.append({
         "artifact_path": "analysis/logs/verification.txt", "type": "log",
-        "referee_items": "n/a", "manuscript_location": "n/a",
+        "requirement_ids": "n/a", "manuscript_location": "n/a",
         "source_files": "analysis/tables/csv/*.csv and their primary sources",
         "generated_by": "analysis/src/verify.py",
         "notes": ("One line per checked value: table | row | column | value | "
                   "source file | source row/filter. Failures listed at the top.")})
     out.append({
         "artifact_path": "analysis/logs/gaps.md", "type": "documentation",
-        "referee_items": "[3][5][6][8][9][22][48][49][50][59][61][62]",
-        "manuscript_location": "Response letter",
+        "requirement_ids": "[3][5][6][8][9][22][48][49][50][59][61][62]",
+        "manuscript_location": "Supplementary notes",
         "source_files": "analysis/logs/verification.txt; analysis/logs/_figure_gaps.json",
         "generated_by": "hand-written from the pipeline's recorded gaps",
         "notes": ("Everything that could not be produced without compute, with "
-                  "reasons. Written to be lifted into the response letter. "
+                  "reasons. Written to be lifted into the manuscript. "
                   "CONFLICTS section: none found.")})
     out.append({
         "artifact_path": "analysis/README.md", "type": "documentation",
-        "referee_items": "n/a", "manuscript_location": "n/a",
+        "requirement_ids": "n/a", "manuscript_location": "n/a",
         "source_files": "n/a", "generated_by": "hand-written",
         "notes": "What the pipeline does and does not do; how to re-run it."})
     out.append({
         "artifact_path": "analysis/RESULTS.md", "type": "documentation",
-        "referee_items": "[5]", "manuscript_location": "Response letter / manuscript",
+        "requirement_ids": "[5]", "manuscript_location": "Manuscript",
         "source_files": ("analysis/stats/correlation_stats/rho_by_epsilon.csv; "
                          "analysis/stats/rq/correlations.csv"),
         "generated_by": "hand-written from the generated statistics",
@@ -220,7 +246,7 @@ def rows() -> list[dict]:
                   "wording for the manuscript.")})
     out.append({
         "artifact_path": "analysis/MANIFEST.csv", "type": "documentation",
-        "referee_items": "n/a", "manuscript_location": "n/a",
+        "requirement_ids": "n/a", "manuscript_location": "n/a",
         "source_files": "n/a", "generated_by": "analysis/src/make_manifest.py",
         "notes": "This file. One row per generated artifact."})
     return out

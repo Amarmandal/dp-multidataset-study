@@ -9,7 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 
 # --------------------------------------------------------------------------
-# Referee-facing switches
+# Reader-facing switches
 # --------------------------------------------------------------------------
 
 INCLUDE_LUNG_CANCER = True   # flip to False to drop it from leakage tables/figures

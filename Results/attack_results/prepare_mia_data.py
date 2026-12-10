@@ -125,6 +125,7 @@ SHARED_METRICS = [
     "gen_gap_std",
     "n_members",
     "n_nonmembers",
+    "target_train_size",
 ]
 
 # LiRA only
@@ -142,6 +143,39 @@ LIRA_METRICS = [
     "n_shadow_trained",
     "online",
     "balanced",
+    # Dec 2026 update: tie-conditional chance level, excess over it, the
+    # selected 1 % operating point, and the shadow design actually used.
+    "tpr_at_10pct_null_mean",
+    "tpr_at_10pct_null_mean_std",
+    "tpr_at_1pct_null_mean",
+    "tpr_at_1pct_null_mean_std",
+    "tpr_at_0p1pct_null_mean",
+    "tpr_at_0p1pct_null_mean_std",
+    "tpr_at_10pct_excess",
+    "tpr_at_10pct_excess_std",
+    "tpr_at_1pct_excess",
+    "tpr_at_1pct_excess_std",
+    "tpr_at_0p1pct_excess",
+    "tpr_at_0p1pct_excess_std",
+    "tpr_at_1pct_null_p",
+    "tpr_at_1pct_null_p_std",
+    "op_1pct_fp",
+    "op_1pct_fp_std",
+    "op_1pct_fpr",
+    "op_1pct_fpr_std",
+    "min_out_shadows",
+    "min_out_shadows_std",
+    "median_out_shadows",
+    "median_out_shadows_std",
+    "shadow_frac",
+    "shadow_train_size_mean",
+    "null_n_perm",
+]
+
+# Shokri only (Dec 2026 update): shadow sizing actually used.
+SHOKRI_METRICS = [
+    "shadow_train_size",
+    "synth_pool_size",
 ]
 
 # Yeom only
@@ -156,7 +190,7 @@ YEOM_METRICS = [
     "loss_gap_std",
 ]
 
-METRIC_COLUMNS = SHARED_METRICS + LIRA_METRICS + YEOM_METRICS
+METRIC_COLUMNS = SHARED_METRICS + LIRA_METRICS + SHOKRI_METRICS + YEOM_METRICS
 COLUMNS = ID_COLUMNS + METRIC_COLUMNS
 
 # Single-run column -> canonical *_mean column, per attack
