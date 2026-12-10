@@ -425,6 +425,10 @@ def load_target(repo, dataset, family, variant, epsilon, n_classes):
     path = model_path(repo, dataset, family, variant, epsilon)
     if not os.path.exists(path):
         raise FileNotFoundError(path)
+    # A spawned worker process (--workers > 1) swaps sys.modules["__main__"]
+    # after this module was imported, so the import-time registration can land
+    # on the wrong module. Re-register on the current __main__ (no-op if set).
+    _register_for_unpickling()
 
     if family == "DNN":
         import torch
@@ -437,6 +441,14 @@ def load_target(repo, dataset, family, variant, epsilon, n_classes):
 
     if family == "SVM":
         return _SVMProba(model, n_classes)
+    if family == "RF" and hasattr(model, "n_jobs"):
+        # The notebooks export forests with n_jobs=-1, whose threaded
+        # predict_proba accumulates tree posteriors in a varying order, so the
+        # scores are not bit-reproducible and tied scores can flip (Shokri
+        # standard-RF advantage 0.090 / 0.104 / 0.050 over three identical
+        # Gallstone runs). n_jobs only affects scheduling; the fitted trees are
+        # unchanged, and predicting on one thread makes every run reproducible.
+        model.n_jobs = 1
     return model  # LR / RF / GNB already expose predict_proba
 
 

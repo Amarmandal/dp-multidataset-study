@@ -160,7 +160,7 @@ reported separately.
   | Cancer Risk | 0.192 | 0.186 | 0.008 |
   | Lung Cancer | 0.113 | 0.113 | 0.000 |
   | Diabetes | 0.051 | 0.051 | 0.001 |
-  | Kidney Stone | 0.031 | 0.029 | 0.002 |
+  | Kidney Stone | 0.029 | 0.027 | 0.002 |
 
   At ε = 0.1 the noise share grows, but structure still dominates on every
   dataset except Kidney Stone. Regenerate on your machine with the command in

@@ -35,6 +35,7 @@ Usage:
 """
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import os
 import pickle
 import sys
@@ -214,6 +215,79 @@ def aggregate(runs, family, variant, epsilon):
     return row
 
 
+def _attack_disk_worker(ds, family, variant, epsilon, args, seeds):
+    """Attack one exported target in a child process (``--workers`` > 1).
+
+    Every target is loaded from disk and every random draw is seeded from
+    ``seeds`` alone, so the row is identical to the sequential path; only the
+    scheduling changes. Rows are put back in canonical order by the caller.
+    """
+    data, n_classes, low, high = load_dataset(ds)
+    return attack_disk(
+        family, variant, data, n_classes, low, high, args, REPO, ds,
+        epsilon=epsilon, seeds=seeds,
+    )
+
+
+def _print_shokri_row(fam, variant, eps, row):
+    if variant == "standard":
+        print(
+            f"  [{fam}] STD       adv={row.get('advantage_mean'):.3f} "
+            f"auc={row.get('attack_auc_mean'):.3f} "
+            f"gap={row.get('gen_gap_mean'):.3f}"
+        )
+    elif "error" in row:
+        print(f"  [{fam}] DP eps={eps:<5} ERROR: {row['error']}")
+    else:
+        print(
+            f"  [{fam}] DP eps={eps:<5} adv={row['advantage_mean']:.3f} "
+            f"auc={row['attack_auc_mean']:.3f} "
+            f"gap={row['gen_gap_mean']:.3f}"
+        )
+
+
+def _run_dataset_parallel(ds, args):
+    """All (family, variant, epsilon) targets of one dataset on a process pool.
+
+    Rows are returned in the same order as the sequential loop: families in
+    ``args.models`` order, standard first, then epsilons in ``args.epsilons``
+    order.
+    """
+    jobs = []
+    for fam in args.models:
+        if fam not in em.MODEL_FAMILIES:
+            print(f"  [{fam}] skipped (unknown family)")
+            continue
+        if not em.model_exists(REPO, ds, fam, "standard"):
+            print(f"  [{fam}] skipped (no exported model for this dataset)")
+            continue
+        fam_seeds = tuple(range(family_runs(fam, args)))
+        print(
+            f"  [{fam}] {len(fam_seeds)} run(s), shadow seeds "
+            f"{fam_seeds[0]}..{fam_seeds[-1]}"
+        )
+        jobs.append((fam, "standard", None, fam_seeds))
+        for eps in args.epsilons:
+            if not em.model_exists(REPO, ds, fam, "dp", eps):
+                print(f"  [{fam}] DP eps={eps:<5} skipped (not exported)")
+                continue
+            jobs.append((fam, "dp", eps, fam_seeds))
+    print(f"  {len(jobs)} targets on {args.workers} workers", flush=True)
+    t0 = time.time()
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        futures = [
+            pool.submit(_attack_disk_worker, ds, fam, variant, eps, args, seeds)
+            for fam, variant, eps, seeds in jobs
+        ]
+        rows = []
+        for (fam, variant, eps, _), future in zip(jobs, futures):
+            row = future.result()
+            _print_shokri_row(fam, variant, eps, row)
+            rows.append({"dataset": ds, **row})
+    print(f"  all families done in {time.time() - t0:.1f}s")
+    return rows
+
+
 def run_dataset_disk(ds, args):
     """Attack every exported target for one dataset."""
     repo = REPO
@@ -222,6 +296,10 @@ def run_dataset_disk(ds, args):
         f"\n{'=' * 72}\n{ds}  (classes={n_classes}, n_train={len(data['y_train'])}, "
         f"n_features={data['X_train'].shape[1]})  [exported targets]\n{'=' * 72}"
     )
+    if getattr(args, "workers", 1) > 1:
+        ds_rows = _run_dataset_parallel(ds, args)
+        _write_dataset_csv(ds, args, ds_rows)
+        return
     ds_rows = []
 
     for fam in args.models:
@@ -292,6 +370,10 @@ def run_dataset_disk(ds, args):
                 )
         print(f"  [{fam}] done in {time.time() - t0:.1f}s")
 
+    _write_dataset_csv(ds, args, ds_rows)
+
+
+def _write_dataset_csv(ds, args, ds_rows):
     out_dir = os.path.join(args.out_dir or OUT_DIR, ds)
     os.makedirs(out_dir, exist_ok=True)
     csv_path = os.path.join(out_dir, f"{ds}_results.csv")
@@ -350,11 +432,20 @@ def main():
         help="results root (default Attack/MIA_Shokri/results)",
     )
     ap.add_argument("--conf-min", type=float, default=0.4)
+    ap.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="attack independent targets (family x variant x epsilon) of a "
+        "dataset in parallel processes; rows are identical (default: 1)",
+    )
     ap.add_argument("--quick", action="store_true", help="tiny config for smoke test")
     args = ap.parse_args()
 
     if args.dp_runs < 1 or args.dnn_runs < 1:
         ap.error("--dp-runs and --dnn-runs must each be at least 1")
+    if args.workers < 1:
+        ap.error("--workers must be at least 1")
 
     if args.models is None:
         args.models = em.MODEL_FAMILIES

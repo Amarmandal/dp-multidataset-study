@@ -1,0 +1,7 @@
+dataset,n_train,n_test,unique_vectors_all,unique_vectors_train,unique_vectors_test,duplicate_rows_within_train,test_rows_with_exact_copy_in_train,share_test_rows_with_copy_in_train,test_rows_with_copy_and_same_label,identifiable_nonmembers,vectors_with_conflicting_labels
+GALLSTONE,255,64,319,255,64,0,0,0.0,0,64,0
+KIDNEY_STONE,3200,800,4000,3200,800,0,0,0.0,0,800,0
+LUNG_CANCER,40000,10000,152,152,152,39848,10000,1.0,10000,0,0
+BCP,455,114,569,455,114,0,0,0.0,0,114,0
+CANCER_RISK,1200,300,1500,1200,300,0,0,0.0,0,300,0
+DIABETES,56553,14139,68649,55122,14036,1431,564,0.03988966687884574,443,13575,408

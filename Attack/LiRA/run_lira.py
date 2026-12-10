@@ -249,7 +249,12 @@ def attack_target(
     epsilon=None,
     seeds=(0,),
     include_runs=False,
+    score_seeds=None,
 ):
+    # ``score_seeds``: the family's full seed tuple when ``seeds`` is a one-seed
+    # slice of it (parallel standard targets), so --save-scores first still
+    # means the family's first seed rather than every slice's only seed.
+    score_seeds = tuple(score_seeds) if score_seeds is not None else tuple(seeds)
     view, lo, hi = em.family_dataview(fam, data, low, high)
     n_features = view["X_train"].shape[1]
 
@@ -297,7 +302,7 @@ def attack_target(
                 balance=args.balance,
                 shadow_frac=opts["shadow_frac"],
                 null_perms=opts["null_perms"],
-                return_scores=should_save_scores(opts, seed, seeds),
+                return_scores=should_save_scores(opts, seed, score_seeds),
             )
             if "error" not in m:
                 m["test_acc"] = target_test_acc(target, view)
@@ -327,7 +332,9 @@ def attack_target(
     return (row, runs) if include_runs else row
 
 
-def _attack_target_worker(ds, fam, variant, epsilon, args, seeds, include_runs=False):
+def _attack_target_worker(
+    ds, fam, variant, epsilon, args, seeds, include_runs=False, score_seeds=None
+):
     """Run one independent target configuration in a child process."""
     label = "standard" if variant == "standard" else f"epsilon={epsilon}"
     print(f"  [{fam}] worker started {label}", flush=True)
@@ -344,6 +351,7 @@ def _attack_target_worker(ds, fam, variant, epsilon, args, seeds, include_runs=F
         epsilon=epsilon,
         seeds=seeds,
         include_runs=include_runs,
+        score_seeds=score_seeds,
     )
 
 
@@ -386,6 +394,7 @@ def _parallel_targets(ds, fam, args, seeds, include_runs=False):
                 args,
                 (seed,),
                 include_runs,
+                seeds,
             )
             pending[future] = ("standard_seed", seed)
 
@@ -464,7 +473,10 @@ def run_dataset(ds, args):
             f"  [{fam}] {len(seeds)} run(s), shadow seeds {seeds[0]}..{seeds[-1]}",
             flush=True,
         )
-        if ds == "DIABETES" and fam == "SVM" and args.workers > 1:
+        # Every target configuration (each epsilon, each standard seed) is
+        # independent and fully seeded, so --workers > 1 only changes scheduling;
+        # outputs are restored to canonical order (tests/test_lira_parallel_conformance.py).
+        if args.workers > 1:
             print(
                 f"  [{fam}] processing standard + {len(args.epsilons)} epsilon "
                 f"targets with {args.workers} workers",
@@ -521,7 +533,7 @@ def run_dataset(ds, args):
             "n_shadow": args.n_shadow,
             "shadow_frac": str(lira_options(args)["shadow_frac"]),
             "dnn_shadow": lira_options(args)["dnn_shadow"] if fam == "DNN" else "not_applicable",
-            "workers": args.workers if ds == "DIABETES" and fam == "SVM" else 1,
+            "workers": args.workers,
             "seconds": round(elapsed, 3),
         })
         print(f"  [{fam}] done in {elapsed:.1f}s", flush=True)
@@ -695,7 +707,8 @@ def main():
         "--workers",
         type=int,
         default=1,
-        help="parallel target configurations for DIABETES SVM only (default: 1)",
+        help="parallel target configurations (DP epsilons and standard seeds) "
+        "for every dataset and model family (default: 1 = sequential)",
     )
     ap.add_argument(
         "--skip-dnn",
