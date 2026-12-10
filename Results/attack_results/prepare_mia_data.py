@@ -170,12 +170,20 @@ LIRA_METRICS = [
     "shadow_frac",
     "shadow_train_size_mean",
     "null_n_perm",
+    "shadow_design",
+]
+
+# LiRA and Shokri (Dec 2026 update): shadow type used against DNN targets
+# ("dp" = DP-SGD shadows, "nonprivate", or "not_applicable"). Blank for Yeom.
+SHADOW_DESIGN_COLUMNS = [
+    "dnn_shadow",
 ]
 
 # Shokri only (Dec 2026 update): shadow sizing actually used.
 SHOKRI_METRICS = [
     "shadow_train_size",
     "synth_pool_size",
+    "shadow_size_mode",
 ]
 
 # Yeom only
@@ -190,7 +198,9 @@ YEOM_METRICS = [
     "loss_gap_std",
 ]
 
-METRIC_COLUMNS = SHARED_METRICS + LIRA_METRICS + SHOKRI_METRICS + YEOM_METRICS
+METRIC_COLUMNS = (
+    SHARED_METRICS + LIRA_METRICS + SHADOW_DESIGN_COLUMNS + SHOKRI_METRICS + YEOM_METRICS
+)
 COLUMNS = ID_COLUMNS + METRIC_COLUMNS
 
 # Single-run column -> canonical *_mean column, per attack
