@@ -18,7 +18,7 @@ Outputs (under Attack/MIA_Shokri/results/):
   * results/<dataset>/<dataset>_results.csv   authoritative per-dataset data
   No JSON is written.
 
-Shadow size (updated Dec 2026, see CHANGES.md):
+Shadow size (updated Dec 2026, see REPRODUCIBILITY.md):
   --shadow-size match (default) trains every shadow on as many synthetic records
   as the target's training set (capped at --shadow-size-cap, default 10000, for
   DIABETES and LUNG_CANCER), and grows the synthetic pool to twice that size.

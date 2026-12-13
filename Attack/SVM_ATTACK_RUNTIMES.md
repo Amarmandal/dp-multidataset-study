@@ -1,7 +1,7 @@
 # SVM attack runtimes (December 2026 rerun)
 
 Wall-clock seconds for the SVM family on an Apple M5 MacBook (10 cores), from
-the December 2026 regeneration (RUN_ORDER.md). Times depend on the machine,
+the December 2026 regeneration. Times depend on the machine,
 the worker count and what else was running, so treat them as indicative.
 
 # Yeom

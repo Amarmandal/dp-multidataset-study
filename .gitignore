@@ -3,8 +3,10 @@
 #
 # Every DP/STD notebook writes its target model to <DATASET>/<FAM>/output/model/
 # via model_exporter.export_model(). That is ~210 MB across 444 files, and the
-# artifacts are reproducible from the notebooks (the export is always the run-0,
-# seed-42 draw). They are regenerated, not authored, so they stay out of git.
+# artifacts are reproducible from the notebooks (DP exports are the run-0,
+# seed-42 draw; the standard DNN exports its last run, seed 332 for 30-run
+# datasets and 132 for 10-run datasets). They are regenerated, not authored, so
+# they stay out of git.
 #
 # Consequence to be aware of: the membership inference attacks in Attack/ read
 # these files. A fresh clone must re-run the DP/STD notebooks for a dataset
@@ -77,3 +79,10 @@ replication/artifacts/
 Attack/LiRA/results*/*/scores/
 replication/results/*/scores/
 *.part
+
+# Local working notes, kept out of the release
+CHANGES.md
+RUN_ORDER.md
+analysis/RESULTS.md
+analysis/logs/gaps.md
+notebooks/

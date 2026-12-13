@@ -790,7 +790,7 @@ def main() -> int:
     out.extend(_checks)
     (C.LOGS / "verification.txt").write_text("\n".join(out) + "\n")
 
-    # Machine-readable copy for gaps.md assembly.
+    # Machine-readable copy of the failures and notes.
     (C.LOGS / "_verify_notes.json").write_text(
         json.dumps({"failures": _failures, "notes": _notes,
                     "n_checks": len(_checks)}, indent=2) + "\n")

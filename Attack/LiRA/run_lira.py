@@ -24,7 +24,7 @@ Outputs (under Attack/LiRA/results/, or --out-dir):
                                                    (--save-scores first|all)
   No JSON is written.
 
-Audit design (updated Dec 2026, see CHANGES.md):
+Audit design (updated Dec 2026, see REPRODUCIBILITY.md):
   * --shadow-frac match (default): every shadow trains on a stratified sample
     the same size as the target's training set (80 %), not a random half.
     --shadow-frac 0.5 reproduces the original design bit-for-bit.

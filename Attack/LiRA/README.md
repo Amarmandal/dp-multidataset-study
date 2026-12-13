@@ -2,8 +2,8 @@
 
 ## Audit design (revised December 2026)
 
-The defaults now implement the matched audit design. See `CHANGES.md` at
-the repository root for the reasons.
+The defaults now implement the matched audit design. See `REPRODUCIBILITY.md`
+at the repository root for the recorded settings.
 
 | Setting | Revised default | Original design | Flag |
 |---|---|---|---|

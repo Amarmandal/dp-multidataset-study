@@ -12,6 +12,8 @@ or reported results.
 - Training is repeated 30 times with model seed `10 * run + 42`, except the
   non-private DNN baseline on Diabetes, Kidney Stone and Lung Cancer, which
   uses 10 runs.
+- DP notebooks export run 0 (seed 42). The standard DNN notebooks export the
+  last run (seed 332 for 30-run datasets, 132 for 10-run datasets).
 - Features are transformed with a training-fitted `MinMaxScaler` to `[-1, 1]`.
 - LR, SVM, and their non-private baselines additionally use the row-wise
   unit-L2-ball projection described in the manuscript.
@@ -55,8 +57,22 @@ or reported results.
   target is seeded independently, so results do not depend on N: sequential
   and 3-worker runs on Gallstone gave identical summaries and per-record score
   files.
-- Replication LiRA: 5 runs × 64 shadows per target for Gallstone RF and BCP
-  SVM, 3 × 64 for Gallstone DNN, and 3 × 32 for Diabetes SVM.
+- Replication LiRA: 5 runs × 64 shadows per target for Gallstone RF, BCP SVM
+  and Gallstone DNN, and 3 × 32 for Diabetes SVM. The Gallstone DNN case was
+  rerun with 5 runs on 13 December 2026 (previously 3 × 64).
+
+## Lung Cancer negative control
+
+The Lung Cancer file (`lung_cancer_clean_50k.csv`, Kaggle
+`himabindumarpini/lung-cancer-datasets`, MIT license) contains 50,000 rows
+but only 1,000 distinct patients and 152 unique feature vectors. All 10,000
+test rows have an exact twin in the training split, so no non-member is
+identifiable and membership attacks should sit at chance by construction.
+The dataset is kept in the benchmark as a disclosed negative control, and key
+analyses are also reported without it (n = 25). The listing's second file,
+`lung_cancer_test_50k.csv`, is included for provenance only and is not used by
+any code. Details: [LUNG_CANCER/DATA_PROVENANCE.md](LUNG_CANCER/DATA_PROVENANCE.md);
+third-party licenses: [DATA_LICENSES.md](DATA_LICENSES.md).
 
 ## Software environment
 

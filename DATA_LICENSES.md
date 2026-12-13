@@ -14,6 +14,11 @@ to the terms specified by their original providers.
 | Lung Cancer Risk Level | Kaggle publisher `himabindumarpini` | [Kaggle](https://www.kaggle.com/datasets/himabindumarpini/lung-cancer-datasets) | [MIT](https://opensource.org/license/mit) |
 | BRFSS 2015 Diabetes Health Indicators | Alex Teboul (`alexteboul`) | [Kaggle](https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
+The Lung Cancer listing also includes `lung_cancer_test_50k.csv`, which is
+redistributed for provenance only and is not used by the code. See
+[LUNG_CANCER/DATA_PROVENANCE.md](LUNG_CANCER/DATA_PROVENANCE.md) for duplication
+and provenance checks.
+
 The repository redistributes provider-sourced dataset files and stores derived
 `processed_data.pkl` files. The processed derivatives were created by removing
 identifiers where applicable, encoding targets and categorical variables,

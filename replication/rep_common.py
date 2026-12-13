@@ -53,7 +53,7 @@ CASES = {
     "GALLSTONE:RF": {"runs": 5, "n_shadow": 64},
     "BCP:SVM": {"runs": 5, "n_shadow": 64},
     "DIABETES:SVM": {"runs": 3, "n_shadow": 32},   # RBF-SVM shadows on 56k rows
-    "GALLSTONE:DNN": {"runs": 3, "n_shadow": 64},
+    "GALLSTONE:DNN": {"runs": 5, "n_shadow": 64},
 }
 
 # Seed of the *exported* standard model, used only by --check-exports.

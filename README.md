@@ -28,8 +28,8 @@ assuming it does.
 > targets get DP-SGD shadows, every LiRA run reports a tie-conditional chance
 > level and stores per-record scores, Shokri shadows match the target size, and
 > new `replication/` and `controls/` folders address retraining stability and
-> implementation cost. **What changed and why:** [CHANGES.md](CHANGES.md).
-> **How to regenerate everything, in order:** [RUN_ORDER.md](RUN_ORDER.md).
+> implementation cost. The audit settings are recorded in
+> [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
 ---
 
@@ -92,9 +92,8 @@ analysis/                      the paper's tables and figures, + the statistics 
   stats/                       intermediate correlation statistics
   tables/csv/                 the nine paper tables
   figures/pdf/ figures/png/    the paper figures (Fig. 7-13)
-  logs/                        verification.txt, gaps.md
+  logs/                        verification.txt
   MANIFEST.csv                 one row per artifact, with its sources
-notebooks/                     exploratory, read-only scratch analyses
 
 All six datasets share this exact structure, and all 30 dataset x family
 directories contain exactly the two notebooks plus output/. The DNN family is
@@ -217,7 +216,7 @@ uv run python make_manifest.py              # -> ../MANIFEST.csv
 
 **`verify.py` is a gate** — it re-derives table cells from their primary
 sources and exits non-zero on any mismatch beyond 1e-06. The current committed
-run passes all 2,307 comparisons with zero failures and one informational note.
+run passes all 2,462 comparisons with zero failures and one informational note.
 Software versions are checked against the exact project pins (with Python 3.13
 author-confirmed), and real/synthetic dataset classifications are checked
 verbatim against the explicitly identified author-supplied provenance mapping.
@@ -225,11 +224,18 @@ See [analysis/README.md](analysis/README.md) for details.
 
 [analysis/README.md](analysis/README.md) lists the **preconditions** — which
 upstream files must exist before this stage will produce a complete result, and
-which failures are silent. [analysis/RESULTS.md](analysis/RESULTS.md) is the
-statistical write-up.
+which failures are silent.
 
 Note this stage never opens an exported model, so it runs on a fresh clone as
 soon as the Step 3 CSVs exist — no retraining required.
+
+### Step 5 — Replication and controls
+
+The replication package (4 pre-specified cases × 3 splits × 3 target seeds at
+ε = 1 and the matched baseline) and the forest and duplicate controls run
+separately from the main pipeline. Commands and outputs are in
+[replication/README.md](replication/README.md) and
+[controls/README.md](controls/README.md).
 
 ---
 

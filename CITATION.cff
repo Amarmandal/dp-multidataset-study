@@ -5,7 +5,7 @@ message: >-
 title: "Does Accuracy Loss Measure Privacy? A Membership Inference Audit of Differentially Private Classifiers on Health Data"
 type: software
 version: 1.1.0
-date-released: 2026-12-10
+date-released: 2026-12-13
 license: MIT
 authors:
   - family-names: "Mandal"

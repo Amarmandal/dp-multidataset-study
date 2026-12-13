@@ -32,7 +32,7 @@ TABLES = [
      f"{UTIL}; <DS>/<FAMILY>/**/std_*_report.json; Attack/MIA_Shokri/results/<DS>/<DS>_results.csv",
      "Carries both the 30-run mean accuracy and the exported run-0 artefact "
      "accuracy the attacks target; they differ by at most 0.0099. Neither is "
-     "chosen for the reader. See gaps.md 4.1."),
+     "chosen for the reader."),
     ("baseline_leakage_all_pairs", "[10]", "Section 4.3 (Leakage, non-private targets)",
      f"{MIA}; {ATTACKS}",
      "All 30 dataset x family pairs, all three attacks, each metric with its SD."),
@@ -40,7 +40,7 @@ TABLES = [
      f"{ATTACKS}; <DS>/data/processed_data.pkl",
      "Sets are 4:1 imbalanced, not the balanced 1:1 design requested; "
      "balanced == False on all 300 LiRA rows and cannot be fixed post hoc. "
-     "Gallstone's minimum resolvable FPR (0.0156) exceeds 1%. See gaps.md 1.1."),
+     "Gallstone's minimum resolvable FPR (0.0156) exceeds 1%."),
     ("residual_leakage_eps1", "[14][15]", "Section 4.4 (Residual leakage under DP)",
      f"{MIA}; {ATTACKS}",
      "DP targets at eps=1.0. The LiRA 95% CI bootstraps saved seed-level "
@@ -58,12 +58,12 @@ TABLES = [
     ("bound_violations", "[3][33]", "Section 5 (Discussion) / [TBD]",
      f"{MIA}; Attack/LiRA/results/<DS>/<DS>_lira_results.csv",
      "Descriptive screening only; no confidence or guarantee-exceedance claim "
-     "is computed. See the table note and gaps.md 4.2."),
+     "is computed. See the table note."),
     ("config_inventory", "[9][59][61]", "Appendix A (Reproducibility) / [TBD]",
      f"<DS>/<FAMILY>/**/std_*_report.json; <DS>/<FAMILY>/**/dp_*_report.json; {UTIL}",
      "All software-version fields are [MISSING]: not recorded in any report and "
      "deliberately not read from the current machine. Hyperparameters missing "
-     "on 11 non-private and 7 DP configs. See gaps.md 2."),
+     "on 11 non-private and 7 DP configs."),
 ]
 
 FIGURES = [
@@ -223,27 +223,10 @@ def rows() -> list[dict]:
         "notes": ("One line per checked value: table | row | column | value | "
                   "source file | source row/filter. Failures listed at the top.")})
     out.append({
-        "artifact_path": "analysis/logs/gaps.md", "type": "documentation",
-        "requirement_ids": "[3][5][6][8][9][22][48][49][50][59][61][62]",
-        "manuscript_location": "Supplementary notes",
-        "source_files": "analysis/logs/verification.txt; analysis/logs/_figure_gaps.json",
-        "generated_by": "hand-written from the pipeline's recorded gaps",
-        "notes": ("Everything that could not be produced without compute, with "
-                  "reasons. Written to be lifted into the manuscript. "
-                  "CONFLICTS section: none found.")})
-    out.append({
         "artifact_path": "analysis/README.md", "type": "documentation",
         "requirement_ids": "n/a", "manuscript_location": "n/a",
         "source_files": "n/a", "generated_by": "hand-written",
         "notes": "What the pipeline does and does not do; how to re-run it."})
-    out.append({
-        "artifact_path": "analysis/RESULTS.md", "type": "documentation",
-        "requirement_ids": "[5]", "manuscript_location": "Manuscript",
-        "source_files": ("analysis/stats/correlation_stats/rho_by_epsilon.csv; "
-                         "analysis/stats/rq/correlations.csv"),
-        "generated_by": "hand-written from the generated statistics",
-        "notes": ("Cluster-aware numerical results, limitations and replacement "
-                  "wording for the manuscript.")})
     out.append({
         "artifact_path": "analysis/MANIFEST.csv", "type": "documentation",
         "requirement_ids": "n/a", "manuscript_location": "n/a",

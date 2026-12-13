@@ -15,7 +15,7 @@ The six-dataset benchmark stays descriptive. These cases test stability only.
 | `GALLSTONE:RF` | largest reported baseline → residual reduction | 5 × 64 |
 | `BCP:SVM` | Breast Cancer family with the highest baseline TPR@1 % FPR | 5 × 64 |
 | `DIABETES:SVM` | largest non-member pool, detectable baseline | 3 × 32 (RBF shadows on 56k rows) |
-| `GALLSTONE:DNN` | exercises the DP-matched DP-SGD shadows across splits | 3 × 64 |
+| `GALLSTONE:DNN` | exercises the DP-matched DP-SGD shadows across splits | 5 × 64 |
 
 Defaults: splits `42 43 44` × target seeds `42 52 62` (runs 0–2 under the
 notebooks' `seed = 10 * run + 42`), ε = 1, so 9 targets per variant per case.

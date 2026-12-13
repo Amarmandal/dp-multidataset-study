@@ -517,7 +517,7 @@ def main() -> list[str]:
         write_table(name, builder(conflicts))
     write_upload_ready_tables()
 
-    # Persist for gaps.md; verify.py appends its own findings to the same file.
+    # Persist conflicts; verify.py writes its own findings to _verify_notes.json.
     C.LOGS.mkdir(parents=True, exist_ok=True)
     (C.LOGS / "_conflicts.json").write_text(json.dumps(conflicts, indent=2) + "\n")
     print(f"\n{len(conflicts)} conflict(s) recorded -> logs/_conflicts.json")

@@ -46,4 +46,4 @@ EPS_TARGET = 1.0             # epsilon used by the residual-leakage tables/figur
 
 # Literal placeholder written into any cell whose value is not on disk.
 MISSING = "[MISSING: {what}]"
-CONFLICT = "[CONFLICT: see gaps.md]"
+CONFLICT = "[CONFLICT: see logs/_conflicts.json]"
