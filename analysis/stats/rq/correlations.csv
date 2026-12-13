@@ -1,6 +1,6 @@
 figure,rho,n,n_dataset_clusters,p,p_method,ci_low,ci_high,ci_method,n_permutations,n_bootstrap_valid,note
-L4  yeom_adv_base vs lira_auc_base,0.6017797552836485,30,6,0.06111111111111111,exact dataset-block permutation,0.2923076923076923,0.7607142857142857,dataset-cluster percentile bootstrap (20000 resamples),720,20000,
-RQ1c ACL_exported vs tpr1_dp,0.31078976640711903,30,6,0.2569444444444444,exact dataset-block permutation,-0.15838926174496645,0.7431767337807607,dataset-cluster percentile bootstrap (20000 resamples),720,20000,
-RQ2a tpr1_base vs reduction,0.8896551724137931,30,6,0.001388888888888889,exact dataset-block permutation,0.748494983277592,0.9646927374301676,dataset-cluster percentile bootstrap (20000 resamples),720,20000,
-RQ2b tpr1_base vs tpr1_dp,0.36774193548387096,30,6,0.1361111111111111,exact dataset-block permutation,-0.11428571428571428,0.78165548098434,dataset-cluster percentile bootstrap (20000 resamples),720,20000,
-L6  n_samples vs std-RF tpr1_base,-0.8857142857142858,6,6,0.03333333333333333,exact observation-level permutation,-1.0,-0.2,observation-level percentile bootstrap (20000 resamples),720,19999,
+L4  yeom_adv_base vs lira_auc_base,0.6235817575083425,30,6,0.03194444444444444,exact dataset-block permutation,0.34448160535117056,0.8187919463087249,dataset-cluster percentile bootstrap (20000 resamples),720,20000,
+RQ1c ACL_exported vs tpr1_dp,0.21804427768699464,30,6,0.3388888888888889,exact dataset-block permutation,-0.27695395422449676,0.4885906040268456,dataset-cluster percentile bootstrap (20000 resamples),720,20000,
+RQ2a tpr1_base vs reduction,0.9804226918798665,30,6,0.001388888888888889,exact dataset-block permutation,0.9428571428571428,0.9928008998875141,dataset-cluster percentile bootstrap (20000 resamples),720,20000,
+RQ2b tpr1_base vs tpr1_dp,0.23717877552483296,30,6,0.23333333333333334,exact dataset-block permutation,-0.1720862676963719,0.4256946815102966,dataset-cluster percentile bootstrap (20000 resamples),720,20000,
+L6  n_samples vs std-RF tpr1_base,-0.942857142857143,6,6,0.016666666666666666,exact observation-level permutation,-1.0,-0.5151515151515151,observation-level percentile bootstrap (20000 resamples),720,19999,

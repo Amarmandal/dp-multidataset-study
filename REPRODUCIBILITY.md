@@ -9,7 +9,9 @@ or reported results.
 - Each dataset uses one stratified 80/20 train--test split with
   `random_state = 42`.
 - The split is fixed across models, privacy budgets, and attacks.
-- Training is repeated 30 times with model seed `10 * run + 42`.
+- Training is repeated 30 times with model seed `10 * run + 42`, except the
+  non-private DNN baseline on Diabetes, Kidney Stone and Lung Cancer, which
+  uses 10 runs.
 - Features are transformed with a training-fitted `MinMaxScaler` to `[-1, 1]`.
 - LR, SVM, and their non-private baselines additionally use the row-wise
   unit-L2-ball projection described in the manuscript.
@@ -42,6 +44,19 @@ or reported results.
   non-private baseline.
 - Replication: four pre-specified cases × 3 stratified splits × 3 target seeds
   at ε = 1 and the matched baseline (`replication/`).
+- Shokri: 5 shadow models per run.
+- Random-forest targets are queried single-threaded (`n_jobs = 1`, set when the
+  exported model is loaded; the trees are unchanged). scikit-learn's threaded
+  `predict_proba` sums per-tree probabilities in thread-completion order, so
+  repeated attacks on the same standard RF target could differ; with one thread
+  they are bit-reproducible. RF shadows are also trained with `n_jobs = 1`.
+- The LiRA and Shokri runners accept `--workers N`, which runs target
+  configurations (each ε and each standard seed) in parallel processes. Every
+  target is seeded independently, so results do not depend on N: sequential
+  and 3-worker runs on Gallstone gave identical summaries and per-record score
+  files.
+- Replication LiRA: 5 runs × 64 shadows per target for Gallstone RF and BCP
+  SVM, 3 × 64 for Gallstone DNN, and 3 × 32 for Diabetes SVM.
 
 ## Software environment
 
@@ -75,6 +90,10 @@ Tahoe 26.5.2. Mean per-fit training time for classical DP models remained below
 Diabetes per fit. The largest non-private fit was the Diabetes SVM baseline at
 140.3 s. Per-configuration means are recorded in all 444 aggregated
 dataset--model--variant--budget rows of the consolidated utility table.
+The December 2026 regeneration (Lung Cancer DP-DNN retraining, all attacks
+and the replication package) ran on the same system under macOS 27.2.1
+(26B131); attack runtimes are in `Attack/SVM_ATTACK_RUNTIMES.md` and the
+per-family `Attack/LiRA/results/<DATASET>/<DATASET>_lira_runtimes.csv`.
 
 ## Attack-time settings and code
 
