@@ -43,6 +43,7 @@ import pickle
 import sys
 
 import numpy as np
+from diffprivlib.accountant import BudgetAccountant
 from diffprivlib.models import GaussianNB as DPGaussianNB
 from diffprivlib.models import LogisticRegression as DPLogReg
 from diffprivlib.models import RandomForestClassifier as DPRandomForest
@@ -417,6 +418,39 @@ def family_dataview(family, data, low, high):
     )
 
 
+UNIT_BALL_FAMILIES = ("LR", "SVM")
+
+
+class UnitBallInput:
+    """Project every record onto the unit L2 ball before it reaches ``model``.
+
+    LR and SVM targets are trained on row-clipped records (``family_dataview``).
+    An attack that builds its own query records -- Shokri's synthetic pool is
+    drawn from the [-1, 1] box -- must send them through the same projection, or
+    the target and its shadows are queried outside the space they were trained
+    in. The wrapper applies it in ``fit``, ``predict_proba`` and ``predict``, so
+    target and shadows are treated identically. The projection leaves records
+    that are already inside the ball unchanged.
+    """
+
+    def __init__(self, model):
+        self.model = model
+
+    @property
+    def classes_(self):
+        return self.model.classes_
+
+    def fit(self, X, y):
+        self.model.fit(_row_clip(X), y)
+        return self
+
+    def predict_proba(self, X):
+        return self.model.predict_proba(_row_clip(X))
+
+    def predict(self, X):
+        return self.model.predict(_row_clip(X))
+
+
 # --------------------------------------------------------------------------- #
 # Target loading
 # --------------------------------------------------------------------------- #
@@ -589,6 +623,12 @@ def make_shadow_factory(
 
     ``dp_dnn_shadow`` (default True): DP-DNN targets get Opacus DP-SGD shadows
     at the target's epsilon. False restores the original non-private shadows.
+
+    Every diffprivlib shadow gets its own ``BudgetAccountant``. Without one, all
+    models of a process share diffprivlib's default accountant, whose list of
+    past spends is copied for every tree of every forest, so each fit is slower
+    than the last. The accountant only records spends: fitted models are
+    identical either way.
     """
     counter = {"n": 0}
 
@@ -601,7 +641,8 @@ def make_shadow_factory(
                 return SkLogReg(max_iter=1000, random_state=seed)
             # Shadows see the row-clipped view (family_dataview), so ||x|| <= 1.
             return DPLogReg(
-                epsilon=epsilon, max_iter=1000, random_state=seed, data_norm=1.0
+                epsilon=epsilon, max_iter=1000, random_state=seed, data_norm=1.0,
+                accountant=BudgetAccountant(),
             )
 
         if family == "RF":
@@ -621,6 +662,7 @@ def make_shadow_factory(
                 n_jobs=1,
                 max_depth=4,
                 bounds=bounds,
+                accountant=BudgetAccountant(),
             )
 
         if family == "GNB":
@@ -629,7 +671,8 @@ def make_shadow_factory(
             # random_state is passed so DP-GNB draws reproducibly per seed; without
             # it diffprivlib falls back to the global RNG and seed replication in
             # the Yeom/LiRA drivers would not be reproducible.
-            return DPGaussianNB(epsilon=epsilon, bounds=bounds, random_state=seed)
+            return DPGaussianNB(epsilon=epsilon, bounds=bounds, random_state=seed,
+                                accountant=BudgetAccountant())
 
         if family == "SVM":
             if variant == "standard":

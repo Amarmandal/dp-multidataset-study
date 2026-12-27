@@ -26,6 +26,13 @@ Shadow size (updated Dec 2026, see REPRODUCIBILITY.md):
   half of it (200 records for binary tasks) per shadow.
   --dnn-shadow dp (default) uses DP-SGD shadows for DP-DNN targets.
 
+Input projection:
+  --input-projection unit-ball (default) sends every record, synthetic or real,
+  through the unit-L2 projection the LR and SVM targets were trained with, before
+  it reaches the target or a shadow. --input-projection none queries LR and SVM
+  with unprojected synthetic records, as in the first release. RF, GNB and DNN
+  use the box-scaled features directly and are unaffected.
+
 Usage:
     python run_mia.py                         # all datasets, default config
     python run_mia.py --datasets GALLSTONE    # subset
@@ -34,9 +41,15 @@ Usage:
     python run_mia.py --quick                 # fast smoke test
 """
 
+import os
+
+# One BLAS / OpenMP thread per process: parallelism comes from --workers.
+for _var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+             "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_var, "1")
+
 import argparse
 from concurrent.futures import ProcessPoolExecutor
-import os
 import pickle
 import sys
 import time
@@ -45,7 +58,7 @@ import warnings
 import exported_models as em
 import numpy as np
 import pandas as pd
-from shokri_mia import run_shokri_attack
+from shokri_mia import aligned_proba, run_shokri_attack
 
 warnings.filterwarnings("ignore")  # diffprivlib privacy/convergence chatter
 
@@ -118,34 +131,45 @@ def target_utility(model, data):
     return {"train_acc": tr, "test_acc": te, "gen_gap": tr - te}
 
 
-def attack_disk(
-    family,
-    variant,
-    data,
-    n_classes,
-    low,
-    high,
-    args,
-    repo,
-    dataset,
-    epsilon=None,
-    seeds=(0,),
-):
-    """Attack an *exported* target loaded from <dataset>/.../output/model/.
+def uses_projection(family, args):
+    return family in em.UNIT_BALL_FAMILIES and args.input_projection == "unit-ball"
 
-    The target is loaded once, before the seed loop, so every run attacks the
-    identical object; it is never retrained and never written back. Shadows of
-    the same kind are trained fresh per seed (inherent to the shadow-model
-    attack) and are the only source of run-to-run variation. LR and SVM are
-    attacked in their ||x||<=1 row-clipped feature space (``em.family_dataview``).
+
+def load_attack_target(repo, dataset, family, variant, epsilon, n_classes, args):
+    target = em.load_target(repo, dataset, family, variant, epsilon, n_classes)
+    return em.UnitBallInput(target) if uses_projection(family, args) else target
+
+
+def prepare_target(family, variant, data, n_classes, low, high, args, repo, dataset,
+                   epsilon=None):
+    """Seed-independent work for one target: its utility and its posteriors.
+
+    Returns ``(utility, target_probs)``. The posteriors on the real records are
+    the same for every attack seed, so they are computed once and shared.
+    """
+    view, _, _ = em.family_dataview(family, data, low, high)
+    target = load_attack_target(repo, dataset, family, variant, epsilon, n_classes, args)
+    probs = aligned_proba(target, np.vstack([view["X_train"], view["X_test"]]), n_classes)
+    return target_utility(target, view), probs
+
+
+def attack_seeds(family, variant, data, n_classes, low, high, args, repo, dataset,
+                 util, target_probs, epsilon=None, seeds=(0,)):
+    """One metrics dict per attack seed against an *exported* target.
+
+    The target is loaded from <dataset>/.../output/model/; it is never retrained
+    and never written back. Shadows of the same kind are trained fresh per seed
+    (inherent to the shadow-model attack) and are the only source of run-to-run
+    variation. LR and SVM are attacked in their ||x||<=1 row-clipped feature
+    space (``em.family_dataview``, ``em.UnitBallInput``).
     """
     view, lo, hi = em.family_dataview(family, data, low, high)
     n_features = view["X_train"].shape[1]
     n_per_class, shadow_size, n_chains = shadow_plan(
         len(view["y_train"]), n_classes, args
     )
-    target = em.load_target(repo, dataset, family, variant, epsilon, n_classes)
-    util = target_utility(target, view)
+    target = load_attack_target(repo, dataset, family, variant, epsilon, n_classes, args)
+    project = uses_projection(family, args)
 
     runs = []
     for seed in seeds:
@@ -160,6 +184,8 @@ def attack_disk(
             dataset=dataset,
             dp_dnn_shadow=args.dnn_shadow == "dp",
         )
+        if project:
+            make_shadow = (lambda make=make_shadow: em.UnitBallInput(make()))
         metrics = run_shokri_attack(
             target,
             make_shadow,
@@ -173,6 +199,7 @@ def attack_disk(
             shadow_train_size=shadow_size,
             n_chains=n_chains,
             seed=seed * 7 + 1,
+            target_probs=target_probs,
         )
         metrics["shadow_size_mode"] = args.shadow_size
         metrics["target_train_size"] = int(len(view["y_train"]))
@@ -180,9 +207,22 @@ def attack_disk(
             ("dp" if args.dnn_shadow == "dp" and variant != "standard" else "nonprivate")
             if family == "DNN" else "not_applicable"
         )
+        metrics["input_projection"] = (
+            args.input_projection if family in em.UNIT_BALL_FAMILIES else "not_applicable"
+        )
         metrics.update(util)
         runs.append(metrics)
+    return runs
 
+
+def attack_disk(family, variant, data, n_classes, low, high, args, repo, dataset,
+                epsilon=None, seeds=(0,)):
+    """Attack one exported target with every seed; returns the aggregated row."""
+    util, probs = prepare_target(
+        family, variant, data, n_classes, low, high, args, repo, dataset, epsilon)
+    runs = attack_seeds(
+        family, variant, data, n_classes, low, high, args, repo, dataset,
+        util, probs, epsilon=epsilon, seeds=seeds)
     return aggregate(runs, family, variant, epsilon)
 
 
@@ -209,24 +249,30 @@ def aggregate(runs, family, variant, epsilon):
         row[f"{k}_std"] = float(np.std(vals)) if vals else None
     # Audit-design metadata (constant across seeds).
     for k in ("shadow_size_mode", "target_train_size", "shadow_train_size",
-              "synth_pool_size", "dnn_shadow"):
+              "synth_pool_size", "dnn_shadow", "input_projection"):
         if k in ok[0]:
             row[k] = ok[0][k]
     return row
 
 
-def _attack_disk_worker(ds, family, variant, epsilon, args, seeds):
-    """Attack one exported target in a child process (``--workers`` > 1).
+def _prepare_worker(ds, family, variant, epsilon, args):
+    data, n_classes, low, high = load_dataset(ds)
+    return prepare_target(
+        family, variant, data, n_classes, low, high, args, REPO, ds, epsilon)
+
+
+def _seed_worker(ds, family, variant, epsilon, args, util, probs, seed):
+    """One attack seed against one exported target in a child process.
 
     Every target is loaded from disk and every random draw is seeded from
-    ``seeds`` alone, so the row is identical to the sequential path; only the
-    scheduling changes. Rows are put back in canonical order by the caller.
+    ``seed`` alone, so the result is identical to the sequential path; only the
+    scheduling changes. Results are put back in canonical order by the caller.
     """
     data, n_classes, low, high = load_dataset(ds)
-    return attack_disk(
+    return attack_seeds(
         family, variant, data, n_classes, low, high, args, REPO, ds,
-        epsilon=epsilon, seeds=seeds,
-    )
+        util, probs, epsilon=epsilon, seeds=(seed,),
+    )[0]
 
 
 def _print_shokri_row(fam, variant, eps, row):
@@ -247,7 +293,9 @@ def _print_shokri_row(fam, variant, eps, row):
 
 
 def _run_dataset_parallel(ds, args):
-    """All (family, variant, epsilon) targets of one dataset on a process pool.
+    """All (family, variant, epsilon, seed) attacks of one dataset on a pool.
+
+    The unit of work is one seed, so a slow target is spread over all workers.
 
     Rows are returned in the same order as the sequential loop: families in
     ``args.models`` order, standard first, then epsilons in ``args.epsilons``
@@ -275,13 +323,20 @@ def _run_dataset_parallel(ds, args):
     print(f"  {len(jobs)} targets on {args.workers} workers", flush=True)
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        futures = [
-            pool.submit(_attack_disk_worker, ds, fam, variant, eps, args, seeds)
-            for fam, variant, eps, seeds in jobs
+        prepared = [
+            pool.submit(_prepare_worker, ds, fam, variant, eps, args)
+            for fam, variant, eps, _ in jobs
         ]
+        futures = []
+        for (fam, variant, eps, seeds), prep in zip(jobs, prepared):
+            util, probs = prep.result()
+            futures.append([
+                pool.submit(_seed_worker, ds, fam, variant, eps, args, util, probs, seed)
+                for seed in seeds
+            ])
         rows = []
-        for (fam, variant, eps, _), future in zip(jobs, futures):
-            row = future.result()
+        for (fam, variant, eps, _), per_seed in zip(jobs, futures):
+            row = aggregate([f.result() for f in per_seed], fam, variant, eps)
             _print_shokri_row(fam, variant, eps, row)
             rows.append({"dataset": ds, **row})
     print(f"  all families done in {time.time() - t0:.1f}s")
@@ -427,6 +482,13 @@ def main():
         help="DP-DNN targets: DP-SGD shadows (default) or original non-private",
     )
     ap.add_argument(
+        "--input-projection",
+        choices=["unit-ball", "none"],
+        default="unit-ball",
+        help="LR/SVM: project every queried record onto the unit L2 ball, as in "
+        "target training (default), or leave synthetic records unprojected",
+    )
+    ap.add_argument(
         "--out-dir",
         default=None,
         help="results root (default Attack/MIA_Shokri/results)",
@@ -436,7 +498,7 @@ def main():
         "--workers",
         type=int,
         default=1,
-        help="attack independent targets (family x variant x epsilon) of a "
+        help="run independent attacks (family x variant x epsilon x seed) of a "
         "dataset in parallel processes; rows are identical (default: 1)",
     )
     ap.add_argument("--quick", action="store_true", help="tiny config for smoke test")

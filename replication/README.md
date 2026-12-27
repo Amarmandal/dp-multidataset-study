@@ -58,8 +58,11 @@ uv run python replication/summarize.py
   standard and DP, gave identical test predictions to the exported notebook
   models. The exported *standard* DNN is the **last** run of the STD_DNN loop
   (seed 332, or 132 for the 10-run datasets), not run 0; `rep_common` accounts
-  for this. Gallstone DP-GNB reproduced 95 % of predictions. That notebook's
-  global-RNG use cannot be matched exactly, but DP-GNB is not a replication case.
+  for this. DP-GNB is the exception: the notebooks construct it without
+  `random_state`, so diffprivlib draws its noise from the operating system's
+  secure generator and an exported DP-GNB model cannot be regenerated exactly.
+  `rep_common` passes the seed, so targets trained here are reproducible. DP-GNB
+  is not a replication case.
 - The standard SVM is fitted with `probability=False`. The notebooks'
   `probability=True` adds only a Platt head that neither `predict` nor the
   attacks use, so the fitted decision function is the same.

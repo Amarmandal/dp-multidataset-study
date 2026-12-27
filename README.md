@@ -229,12 +229,14 @@ which failures are silent.
 Note this stage never opens an exported model, so it runs on a fresh clone as
 soon as the Step 3 CSVs exist — no retraining required.
 
-### Step 5 — Replication and controls
+### Step 5 — Replication, multi-target audit and controls
 
 The replication package (4 pre-specified cases × 3 splits × 3 target seeds at
-ε = 1 and the matched baseline) and the forest and duplicate controls run
-separately from the main pipeline. Commands and outputs are in
-[replication/README.md](replication/README.md) and
+ε = 1 and the matched baseline), the multi-target audit (all 30 configurations ×
+5 splits × 5 target seeds, with LiRA, RMIA and a calibrated Yeom threshold) and
+the forest, SVM and duplicate controls run separately from the main pipeline.
+Commands and outputs are in [replication/README.md](replication/README.md),
+[multitarget/README.md](multitarget/README.md) and
 [controls/README.md](controls/README.md).
 
 ---

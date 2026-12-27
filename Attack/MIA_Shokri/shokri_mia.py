@@ -234,7 +234,9 @@ def train_attack_models(A_probs, A_class, A_member, n_classes, rng=None):
         if len(yc) < 4 or len(np.unique(yc)) < 2:
             continue
         clf = RandomForestClassifier(
-            n_estimators=100, max_depth=None, random_state=seed, n_jobs=-1
+            # One thread: threaded predict_proba sums tree votes in a varying
+            # order, and parallel runs would oversubscribe the CPU.
+            n_estimators=100, max_depth=None, random_state=seed, n_jobs=1
         )
         clf.fit(Xc, yc)
         models[c] = clf
@@ -244,13 +246,19 @@ def train_attack_models(A_probs, A_class, A_member, n_classes, rng=None):
 # --------------------------------------------------------------------------- #
 # Evaluate the attack against the target's real members / non-members
 # --------------------------------------------------------------------------- #
-def evaluate_attack(attack_models, target, X_train, X_test, y_train, y_test, n_classes):
-    """Apply per-class attack models to target members vs non-members."""
+def evaluate_attack(attack_models, target, X_train, X_test, y_train, y_test, n_classes,
+                    target_probs=None):
+    """Apply per-class attack models to target members vs non-members.
+
+    ``target_probs`` may hold the target's posteriors on ``[X_train; X_test]``.
+    They do not depend on the attack seed, so repeated runs can share them.
+    """
     Xm = np.vstack([X_train, X_test])
     ym = np.concatenate([y_train, y_test])
     member = np.concatenate([np.ones(len(X_train)), np.zeros(len(X_test))])
 
-    probs = aligned_proba(target, Xm, n_classes)
+    probs = (aligned_proba(target, Xm, n_classes) if target_probs is None
+             else np.asarray(target_probs))
     in_score = np.full(len(Xm), np.nan)
     for c, clf in attack_models.items():
         rows = np.where(ym == c)[0]
@@ -297,7 +305,7 @@ def evaluate_attack(attack_models, target, X_train, X_test, y_train, y_test, n_c
 def run_shokri_attack(
     target, make_shadow, data, n_classes, low, high, *,
     n_per_class=200, n_shadow=5, conf_min=0.4, shadow_train_size=None, seed=0,
-    n_chains=64, max_total_iters=8000,
+    n_chains=64, max_total_iters=8000, target_probs=None,
 ):
     """Full attack against an already-fitted ``target``. Returns metrics dict.
 
@@ -331,7 +339,7 @@ def run_shokri_attack(
     metrics = evaluate_attack(
         attack_models, target,
         data["X_train"], data["X_test"], data["y_train"], data["y_test"],
-        n_classes,
+        n_classes, target_probs=target_probs,
     )
     metrics["synth_pool_size"] = int(len(y_pool))
     metrics["shadow_train_size"] = int(min(shadow_train_size or len(y_pool) // 2,
