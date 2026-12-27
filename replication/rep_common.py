@@ -216,6 +216,7 @@ def _train_dnn(dataset, variant, X, y, n_classes, seed, epsilon=None):
 
 def train_target(dataset, family, variant, split, seed, epsilon=None):
     """Train one target exactly as the notebooks do. Returns a picklable object."""
+    from diffprivlib.accountant import BudgetAccountant
     from diffprivlib.models import GaussianNB as DPGaussianNB
     from diffprivlib.models import LogisticRegression as DPLogReg
     from diffprivlib.models import RandomForestClassifier as DPRandomForest
@@ -242,7 +243,8 @@ def train_target(dataset, family, variant, split, seed, epsilon=None):
                 ).fit(X, y)
             kw = {"multi_class": "ovr"} if multiclass else {}
             return DPLogReg(
-                epsilon=epsilon, max_iter=1000, random_state=seed, data_norm=1.0, **kw
+                epsilon=epsilon, max_iter=1000, random_state=seed, data_norm=1.0,
+                accountant=BudgetAccountant(), **kw
             ).fit(X, y)
 
         if family == "RF":
@@ -254,16 +256,20 @@ def train_target(dataset, family, variant, split, seed, epsilon=None):
                 ).fit(X, y)
             return DPRandomForest(
                 n_estimators=20, epsilon=epsilon, random_state=seed, n_jobs=1,
-                max_depth=4, bounds=(lo, hi),
+                max_depth=4, bounds=(lo, hi), accountant=BudgetAccountant(),
             ).fit(X, y)
 
         if family == "GNB":
             if variant == "standard":
                 return GaussianNB().fit(X, y)
-            # The DP_GNB notebooks seed the global NumPy RNG and construct the
-            # model without random_state; diffprivlib then draws from it.
-            np.random.seed(seed)
-            return DPGaussianNB(epsilon=epsilon, bounds=(lo, hi)).fit(X, y)
+            # The DP_GNB notebooks construct the model without random_state, so
+            # diffprivlib draws from the operating system's secure generator and
+            # a notebook run cannot be repeated exactly. Passing the seed here
+            # makes retrained targets reproducible.
+            return DPGaussianNB(
+                epsilon=epsilon, bounds=(lo, hi), random_state=seed,
+                accountant=BudgetAccountant(),
+            ).fit(X, y)
 
         if family == "SVM":
             if variant == "standard":

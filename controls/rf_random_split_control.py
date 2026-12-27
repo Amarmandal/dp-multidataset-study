@@ -28,8 +28,11 @@ notebooks (seed = 10 * run + 42, 30 runs); "exported" columns use run 0 (seed
 Outputs
   controls/results/rf_random_split_control_runs.csv   one row per dataset x eps x seed
   controls/results/rf_random_split_control.csv        summary per dataset x eps
+  controls/results/rf_random_split_control_splits.csv with --splits only: the
+      splits x target seeds of multitarget/ (the two files above are not touched)
 
 Usage:  uv run python controls/rf_random_split_control.py [--datasets GALLSTONE ...]
+        uv run python controls/rf_random_split_control.py --splits
 """
 
 from __future__ import annotations
@@ -37,6 +40,7 @@ from __future__ import annotations
 import argparse
 import os
 import pickle
+import sys
 import threading
 import warnings
 
@@ -135,6 +139,32 @@ def run_dataset(ds):
     return pd.DataFrame(rows)
 
 
+def run_splits(ds, split_seeds=(42, 43, 44, 45, 46), target_seeds=(42, 52, 62, 72, 82),
+               epsilons=(1.0, 8.0)):
+    """The same three forests on the splits and seeds of the multi-target audit."""
+    sys.path.insert(0, os.path.join(REPO, "replication"))
+    import rep_common as rc
+
+    rows = []
+    for s in split_seeds:
+        d = rc.make_split(ds, s)
+
+        def acc(m):
+            return float(np.mean(m.fit(d["X_train"], d["y_train"]).predict(d["X_test"])
+                                 == d["y_test"]))
+
+        for seed in target_seeds:
+            a_std = acc(_forest("standard", seed, None, d["bounds"]))
+            a_ctl = acc(_forest("control", seed, None, d["bounds"]))
+            for eps in epsilons:
+                a_dp = acc(_forest("dp", seed, eps, d["bounds"]))
+                rows.append({"dataset": ds, "split_seed": s, "epsilon": eps, "target_seed": seed,
+                             "acc_standard": a_std, "acc_control": a_ctl, "acc_dp": a_dp,
+                             "ACL_total": 1 - a_dp / a_std, "ACL_structure": 1 - a_ctl / a_std,
+                             "ACL_noise": 1 - a_dp / a_ctl})
+    return pd.DataFrame(rows)
+
+
 def summarise(runs):
     out = []
     for (ds, eps), g in runs.groupby(["dataset", "epsilon"]):
@@ -158,9 +188,17 @@ def summarise(runs):
 def main():
     ap = argparse.ArgumentParser(description="Random-split RF implementation control")
     ap.add_argument("--datasets", nargs="+", default=DATASETS)
+    ap.add_argument("--splits", action="store_true",
+                    help="run the splits x target seeds of multitarget/ instead")
     args = ap.parse_args()
     warnings.filterwarnings("ignore")
     os.makedirs(OUT, exist_ok=True)
+    if args.splits:
+        out = os.path.join(OUT, "rf_random_split_control_splits.csv")
+        pd.concat([run_splits(ds) for ds in args.datasets], ignore_index=True).to_csv(
+            out, index=False)
+        print(f"wrote {os.path.relpath(out, REPO)}")
+        return
     runs = pd.concat([run_dataset(ds) for ds in args.datasets], ignore_index=True)
     runs.to_csv(os.path.join(OUT, "rf_random_split_control_runs.csv"), index=False)
     summ = summarise(runs)

@@ -12,7 +12,7 @@ inference** compared with the non-private ("Standard") models, for every model
 family studied in the paper.
 
 > This is a *different, stronger* attack than the loss-threshold (Yeom) attack in
-> `Attack/MIA/`. It trains shadow models and a learned attack classifier, exactly
+> `Attack/MIA_YEOM/`. It trains shadow models and a learned attack classifier, exactly
 > as in Shokri et al., including **Algorithm 1 (data synthesis using the target
 > model)**.
 
@@ -55,10 +55,10 @@ stand-in. **Shadows** are fresh estimators of the same kind, built by
 | Family | Standard | DP |
 |--------|----------|----|
 | `LR`  | sklearn `LogisticRegression` | diffprivlib `LogisticRegression` |
-| `RF`  | sklearn `RandomForestClassifier` | diffprivlib `RandomForestClassifier` (exponential-mechanism splits) |
+| `RF`  | sklearn `RandomForestClassifier` | diffprivlib `RandomForestClassifier` (random splits, PermuteAndFlip leaf labels) |
 | `GNB` | sklearn `GaussianNB` | diffprivlib `GaussianNB` |
 | `SVM` | sklearn `SVC(kernel='rbf')` | `common_svm.DifferentiallyPrivateSVM` (Chaudhuri Alg. 2 objective perturbation), or `DPSVMOneVsRest` when multiclass |
-| `DNN` | torch MLP | torch MLP (see caveat below) |
+| `DNN` | torch MLP | torch MLP trained with DP-SGD (Opacus) |
 
 DP-SVM shadows come from the same `common_svm` module the notebooks train with,
 at the same budget and with the same `normalize=True` / intercept settings, so a
@@ -68,6 +68,17 @@ shadow is distributed like the target it calibrates.
 same ε, δ = 1e-5, clipping norm 1.0, epoch count and batch rule as the DP_DNN
 notebooks; the epoch count is read from `dp_dnn_report.json`). Pass
 `--dnn-shadow nonprivate` to reproduce the original non-private DNN shadows.
+
+### Input projection for LR and SVM
+
+LR and SVM targets are trained on records projected onto the unit L2 ball. The
+synthetic records of Algorithm 1 are drawn from the [−1, 1] box and are usually
+longer than 1. `--input-projection unit-ball` (the default) sends every record,
+synthetic or real, through the same projection before it reaches a target or a
+shadow, in training and in prediction. `--input-projection none` leaves the
+synthetic records as they are, as in version 1.1.0 of this repository. DP-SVM is
+identical under both settings, because the estimator projects its own inputs. RF,
+GNB and DNN use the box-scaled features and are not affected.
 
 ### Shadow training-set size (revised December 2026)
 
@@ -103,7 +114,7 @@ Lower advantage / AUC ⇒ stronger privacy.
 ```bash
 cd Attack/MIA_Shokri
 
-# Full sweep: all datasets x {LR,RF,GNB,SVM} x {Standard, DP at 6 epsilons}
+# Full sweep: all datasets x {LR,RF,GNB,SVM,DNN} x {Standard, DP at 9 epsilons}
 python run_mia.py
 
 # Subsets / custom config
@@ -122,12 +133,15 @@ python run_mia.py --quick          # fast smoke test
 
 | Flag | Default | Notes |
 |------|---------|-------|
-| `--epsilons` | `0.1 0.4 0.8 1.0 2.0 10.0` | matches the paper's budget grid |
-| `--dp-runs` | `3` | seeds per DP target (DP is stochastic) |
+| `--epsilons` | `0.1 0.2 0.4 0.8 1.0 2.0 4.0 8.0 10.0` | matches the paper's attack grid |
+| `--dp-runs` | `30` | attack repetitions per LR/RF/GNB/SVM target (the target is fixed) |
+| `--dnn-runs` | `5` | attack repetitions per DNN target |
 | `--n-per-class` | `200` | synthetic records per class for the shadow pool |
 | `--n-shadow` | `5` | number of shadow models |
 | `--shadow-size` | `match` | shadow training size = target training size (`legacy` = 200/class pool) |
 | `--shadow-size-cap` | `10000` | upper limit for the matched size |
+| `--input-projection` | `unit-ball` | LR/SVM: project every queried record (`none` = version 1.1.0) |
+| `--workers` | `1` | parallel processes; one job per target and repetition, identical results |
 | `--dnn-shadow` | `dp` | DP-SGD shadows for DP-DNN targets (`nonprivate` = original) |
 | `--out-dir` | `results/` | write somewhere else, e.g. to keep a legacy-design run |
 | `--conf-min` | `0.4` | Algorithm 1 acceptance confidence |

@@ -272,6 +272,51 @@ def permutation_null(member, score, *, n_perm=1000, seed=0, fpr_points=None):
 # --------------------------------------------------------------------------- #
 # LiRA
 # --------------------------------------------------------------------------- #
+def calibrate_shadows(phi, incl):
+    """Per-record IN/OUT means and one pooled standard deviation per side.
+
+    ``phi[i, j]`` is shadow i's logit confidence on record j and ``incl[i, j]``
+    says whether j was in shadow i's training set. This is Carlini's
+    "fixed variance" LiRA: per-example means but a shared sigma, which is far
+    more robust at modest shadow counts than a per-example sigma.
+    Returns ``(mu_in, mu_out, sd_in, sd_out)``.
+    """
+    n = phi.shape[1]
+    mu_in = np.full(n, np.nan)
+    mu_out = np.full(n, np.nan)
+    in_resid, out_resid = [], []
+    for j in range(n):
+        col = phi[:, j]
+        pin = col[incl[:, j] & np.isfinite(col)]
+        pout = col[~incl[:, j] & np.isfinite(col)]
+        if len(pin):
+            mu_in[j] = pin.mean()
+            in_resid.append(pin - mu_in[j])
+        if len(pout):
+            mu_out[j] = pout.mean()
+            out_resid.append(pout - mu_out[j])
+
+    sd_in = max(float(np.std(np.concatenate(in_resid))) if in_resid else 1.0, 1e-3)
+    sd_out = max(float(np.std(np.concatenate(out_resid))) if out_resid else 1.0, 1e-3)
+    return mu_in, mu_out, sd_in, sd_out
+
+
+def lira_score(phi_t, mu_in, mu_out, sd_in, sd_out, *, online=True):
+    """Likelihood-ratio score of the target's confidences (higher = member)."""
+    with np.errstate(invalid="ignore"):
+        if online:
+            score = norm.logpdf(phi_t, mu_in, sd_in) - norm.logpdf(phi_t, mu_out, sd_out)
+            # records with no IN (or no OUT) shadow fall back to the offline test
+            bad = ~np.isfinite(score)
+            score[bad] = norm.logsf(phi_t[bad], mu_out[bad], sd_out)
+        else:
+            score = norm.logsf(phi_t, mu_out, sd_out)
+
+    # any remaining non-finite (e.g. record in *every* shadow) -> neutral score
+    score[~np.isfinite(score)] = np.nanmedian(score[np.isfinite(score)])
+    return score
+
+
 def run_lira(target, make_shadow, view, n_classes, *,
              n_shadow=32, online=True, seed=0, balance=False,
              shadow_frac=0.5, null_perms=0, return_scores=False):
@@ -342,41 +387,11 @@ def run_lira(target, make_shadow, view, n_classes, *,
     if n_ok < 2:
         return {"error": f"only {n_ok} shadow(s) trained"}
 
-    # ----- per-record IN/OUT means; global (pooled) variances for stability
-    # Carlini's "fixed variance" LiRA: per-example means but a shared sigma,
-    # which is far more robust at modest shadow counts than per-example sigma.
-    mu_in = np.full(n, np.nan)
-    mu_out = np.full(n, np.nan)
-    in_resid, out_resid = [], []
-    for j in range(n):
-        col = phi[:, j]
-        pin = col[incl[:, j] & np.isfinite(col)]
-        pout = col[~incl[:, j] & np.isfinite(col)]
-        if len(pin):
-            mu_in[j] = pin.mean()
-            in_resid.append(pin - mu_in[j])
-        if len(pout):
-            mu_out[j] = pout.mean()
-            out_resid.append(pout - mu_out[j])
+    mu_in, mu_out, sd_in, sd_out = calibrate_shadows(phi, incl)
 
-    sd_in = max(float(np.std(np.concatenate(in_resid))) if in_resid else 1.0, 1e-3)
-    sd_out = max(float(np.std(np.concatenate(out_resid))) if out_resid else 1.0, 1e-3)
-
-    # ----- target confidence on every record
+    # ----- target confidence on every record, and its likelihood-ratio score
     phi_t = logit_conf(target.predict_proba(X), y)
-
-    # ----- likelihood-ratio score (higher => more member-like)
-    with np.errstate(invalid="ignore"):
-        if online:
-            score = norm.logpdf(phi_t, mu_in, sd_in) - norm.logpdf(phi_t, mu_out, sd_out)
-            # records with no IN (or no OUT) shadow fall back to the offline test
-            bad = ~np.isfinite(score)
-            score[bad] = norm.logsf(phi_t[bad], mu_out[bad], sd_out)
-        else:
-            score = norm.logsf(phi_t, mu_out, sd_out)
-
-    # any remaining non-finite (e.g. record in *every* shadow) -> neutral score
-    score[~np.isfinite(score)] = np.nanmedian(score[np.isfinite(score)])
+    score = lira_score(phi_t, mu_in, mu_out, sd_in, sd_out, online=online)
 
     # ----- diagnostics on how well each record's IN/OUT distributions are populated
     ok_rows = np.isfinite(phi).all(axis=1)

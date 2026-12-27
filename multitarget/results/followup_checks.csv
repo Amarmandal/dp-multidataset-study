@@ -1,0 +1,17 @@
+check,quantity,rho,p,ci_low,ci_high,n
+chance level,ACL vs chance level,0.8380422691879867,0.005555555555555556,0.3686800894854586,0.8836120401337793,30.0
+chance level,raw leakage vs chance level,0.8865406006674084,,,,
+chance level,"ACL vs raw leakage, chance level partialled out",0.0999441584421973,,,,
+exact chance,"ACL vs excess, 200 permutations (main analysis)",-0.3014460511679644,0.09305555555555556,-0.4389201349831271,-0.11865921787709498,30.0
+exact chance,"ACL vs excess, exact chance level",-0.28898776418242494,0.10416666666666667,-0.4276715410573678,-0.08928571428571429,30.0
+repeatability,"private targets, lira_tpr_at_1pct_excess",0.0031145717463848615,,,,
+repeatability,"private targets, lira_attack_auc",0.03768631813125695,,,,
+repeatability,"private targets, rmia_attack_auc",0.37953281423804225,,,,
+repeatability,"non-private targets, lira_tpr_at_1pct_excess",0.8976640711902114,,,,
+repeatability,"non-private targets, lira_attack_auc",0.9531924360400446,,,,
+repeatability,"non-private targets, rmia_attack_auc",0.9584427141268076,,,,
+one split out,ACL vs excess without split 42,-0.3757508342602892,,,,
+one split out,ACL vs excess without split 43,-0.3846496106785317,,,,
+one split out,ACL vs excess without split 44,-0.37664071190211346,,,,
+one split out,ACL vs excess without split 45,-0.4318131256952169,,,,
+one split out,ACL vs excess without split 46,-0.2640711902113459,,,,

@@ -11,7 +11,10 @@ or reported results.
 - The split is fixed across models, privacy budgets, and attacks.
 - Training is repeated 30 times with model seed `10 * run + 42`, except the
   non-private DNN baseline on Diabetes, Kidney Stone and Lung Cancer, which
-  uses 10 runs.
+  uses 10 runs. DP-GNB is the exception: its notebooks do not pass the seed to
+  diffprivlib, which then uses the operating system's secure generator. Its 30
+  runs are independent draws, but they cannot be regenerated exactly. The
+  exported DP-GNB models are fixed files, so attacks on them are reproducible.
 - DP notebooks export run 0 (seed 42). The standard DNN notebooks export the
   last run (seed 332 for 30-run datasets, 132 for 10-run datasets).
 - Features are transformed with a training-fitted `MinMaxScaler` to `[-1, 1]`.
@@ -47,6 +50,18 @@ or reported results.
 - Replication: four pre-specified cases × 3 stratified splits × 3 target seeds
   at ε = 1 and the matched baseline (`replication/`).
 - Shokri: 5 shadow models per run.
+- Shokri on LR and SVM: every record, synthetic or real, passes through the
+  unit-L2 projection of the target's training pipeline before it reaches a target
+  or a shadow. Version 1.1.0 left synthetic records unprojected
+  (`--input-projection none`).
+- Every diffprivlib model gets its own budget accountant. The shared default
+  accountant grows with every fit and slowed long DP-RF runs; fitted models are
+  identical either way.
+- Multi-target audit: all 30 configurations × 5 splits × 5 target seeds at ε = 1
+  and the matched baseline, with LiRA, RMIA and a shadow-calibrated Yeom
+  threshold (`multitarget/`).
+- Design-cost controls: random-split forest and noise-free linear SVM
+  (`controls/`).
 - Random-forest targets are queried single-threaded (`n_jobs = 1`, set when the
   exported model is loaded; the trees are unchanged). scikit-learn's threaded
   `predict_proba` sums per-tree probabilities in thread-completion order, so

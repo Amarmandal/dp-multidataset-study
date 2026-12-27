@@ -1,0 +1,7 @@
+analysis,leakage,x,y,epsilon,rho,n,n_clusters,p,ci_low,ci_high,p_method,ci_method
+ACL as reported,raw,ACL_exported,residual_tpr_at_1pct,1.0,0.21804427768699464,30,6,0.3388888888888889,-0.27695395422449676,0.49291338582677163,exact dataset-block permutation,dataset-cluster percentile bootstrap (20000 resamples)
+ACL as reported,excess over chance,ACL_exported,residual_tpr_at_1pct_excess,1.0,-0.35706340378198,30,6,0.008333333333333333,-0.545413870246085,0.05145413870246085,exact dataset-block permutation,dataset-cluster percentile bootstrap (20000 resamples)
+ACL of the mechanism only,raw,ACL_mechanism,residual_tpr_at_1pct,1.0,0.20322761288630478,30,6,0.25555555555555554,-0.296969696969697,0.5279894639037448,exact dataset-block permutation,dataset-cluster percentile bootstrap (20000 resamples)
+ACL of the mechanism only,excess over chance,ACL_mechanism,residual_tpr_at_1pct_excess,1.0,-0.2174493872234023,30,6,0.09166666666666666,-0.6931424140027621,0.3823235942355057,exact dataset-block permutation,dataset-cluster percentile bootstrap (20000 resamples)
+without RF and SVM,raw,ACL_exported,residual_tpr_at_1pct,1.0,0.15591122366832377,18,6,0.5375,-0.46545460825834234,0.5651948814565585,exact dataset-block permutation,dataset-cluster percentile bootstrap (20000 resamples)
+without RF and SVM,excess over chance,ACL_exported,residual_tpr_at_1pct_excess,1.0,-0.3684210526315789,18,6,0.08472222222222223,-0.7421383647798742,0.059190031152647975,exact dataset-block permutation,dataset-cluster percentile bootstrap (20000 resamples)

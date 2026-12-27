@@ -68,6 +68,22 @@ splits, seeds, repetitions, software, hardware, runtime, and attack settings.
 
 ## Repository layout
 
+### Where to look
+
+| If you are looking for… | Look in… |
+| --- | --- |
+| Datasets & original training notebooks | `BCP/`, `CANCER_RISK/`, `DIABETES/`, `GALLSTONE/`, `KIDNEY_STONE/`, `LUNG_CANCER/` |
+| Main benchmark CSVs (utility & attacks) | `Results/dataset_results/` and `Results/attack_results/` |
+| Original attacks (LiRA, Shokri, Yeom) | `Attack/LiRA/`, `Attack/MIA_Shokri/`, `Attack/MIA_YEOM/` |
+| Corrected Shokri attack (LR & SVM) | `Attack/MIA_Shokri/results_unit_ball/` |
+| Multi-target audit, RMIA, calibrated Yeom | `multitarget/` (code) and `multitarget/results/` (CSVs) |
+| Noiseless RF & SVM controls | `controls/` and `controls/results/` |
+| 4-case replication (Table 8) | `replication/` and `replication/results/` |
+| Paper statistics, tables, and figures | `analysis/src/`, `analysis/stats/`, `analysis/tables/`, `analysis/figures/` |
+| Automated checks | `tests/` |
+
+### Folder tree
+
 ```
 <DATASET>/                     BCP, CANCER_RISK, DIABETES, GALLSTONE,
                                KIDNEY_STONE, LUNG_CANCER
@@ -88,7 +104,7 @@ Results/                       cross-dataset consolidation + paper figures
   dataset_results/             UTILITY:  ACL / accuracy / F1 vs ε
   attack_results/              PRIVACY:  leakage vs ε
 analysis/                      the paper's tables and figures, + the statistics behind them
-  src/                         all 13 scripts
+  src/                         all scripts of this stage
   stats/                       intermediate correlation statistics
   tables/csv/                 the nine paper tables
   figures/pdf/ figures/png/    the paper figures (Fig. 7-13)
@@ -206,6 +222,10 @@ uv run python input_audit.py                # audit inputs, no writes
 uv run python within_pair_correlations.py   # -> ../stats/
 uv run python correlation_statistics.py
 uv run python rq_figures.py
+uv run python chance_adjusted_lira.py
+uv run python design_cost_correlations.py   # needs controls/results/
+uv run python key_correlations.py           # needs multitarget/results/
+uv run python privacy_limits.py
 
 uv run python build_tables.py               # -> ../tables/csv/
 uv run python verify.py                     # gate: non-zero exit on mismatch
@@ -229,12 +249,14 @@ which failures are silent.
 Note this stage never opens an exported model, so it runs on a fresh clone as
 soon as the Step 3 CSVs exist — no retraining required.
 
-### Step 5 — Replication and controls
+### Step 5 — Replication, multi-target audit and controls
 
 The replication package (4 pre-specified cases × 3 splits × 3 target seeds at
-ε = 1 and the matched baseline) and the forest and duplicate controls run
-separately from the main pipeline. Commands and outputs are in
-[replication/README.md](replication/README.md) and
+ε = 1 and the matched baseline), the multi-target audit (all 30 configurations ×
+5 splits × 5 target seeds, with LiRA, RMIA and a calibrated Yeom threshold) and
+the forest, SVM and duplicate controls run separately from the main pipeline.
+Commands and outputs are in [replication/README.md](replication/README.md),
+[multitarget/README.md](multitarget/README.md) and
 [controls/README.md](controls/README.md).
 
 ---

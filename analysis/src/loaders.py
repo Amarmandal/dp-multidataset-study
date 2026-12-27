@@ -87,7 +87,7 @@ SHORT_TO_DIR = {"RF": "RandomForest", "LR": "LR", "GNB": "GaussianNB",
 # Short code -> file stem used by the report JSONs (dp_<stem>_report.json).
 SHORT_TO_STEM = {"RF": "rf", "LR": "lr", "GNB": "gnb", "SVM": "svm", "DNN": "dnn"}
 
-# DP mechanism per family (CLAUDE.md S4; corroborated by the report JSONs).
+# DP mechanism per family (corroborated by the report JSONs).
 DP_MECHANISM = {
     "RF": "Exponential mechanism (split selection), pure ε-DP",
     "LR": "Objective perturbation (diffprivlib), pure ε-DP",
