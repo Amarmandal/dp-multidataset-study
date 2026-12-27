@@ -178,6 +178,35 @@ def rows() -> list[dict]:
             "generated_by": "analysis/src/chance_adjusted_lira.py",
             "notes": note})
 
+    lira_and_utility = "Results/dataset_results/consolidated_data.csv; " + lira_res
+    multi = "multitarget/results/correlations.csv; multitarget/results/configurations.csv"
+    for path, kind, script, sources, note in (
+        ("analysis/stats/correlation_stats/design_cost_correlations.csv", "statistics (CSV)",
+         "design_cost_correlations.py", lira_and_utility + "; controls/results/*_runs.csv",
+         "Principal comparison without the design cost of DP-RF and DP-SVM."),
+        ("analysis/stats/correlation_stats/key_correlations.csv", "statistics (CSV)",
+         "key_correlations.py", lira_and_utility + "; " + multi,
+         "All key correlations at epsilon = 1, raw and excess, with every sensitivity "
+         "subset, for the exported targets and for the means over retrained targets."),
+        ("analysis/stats/correlation_stats/key_correlations_all_budgets.csv", "statistics (CSV)",
+         "key_correlations.py", lira_and_utility,
+         "Raw and excess comparison at nine budgets for two versions of the accuracy loss."),
+        ("analysis/tables/csv/leakage_raw_chance_excess_eps1.csv", "table (CSV)",
+         "key_correlations.py", lira_and_utility + "; " + multi,
+         "Raw leakage, chance level and excess of all 30 configurations."),
+        ("analysis/tables/csv/dp_ceiling.csv", "table (CSV)",
+         "privacy_limits.py", lira_and_utility,
+         "Largest TPR at 1% FPR that the guarantee allows, next to the observed range."),
+        ("analysis/tables/csv/noise_budget.csv", "table (CSV)",
+         "privacy_limits.py", "Results/dataset_results/consolidated_data.csv; "
+         "<DS>/data/processed_data.pkl",
+         "Nominal budget, noise budget, fallback and extra regularization of DP-LR and DP-SVM."),
+    ):
+        out.append({
+            "artifact_path": path, "type": kind, "requirement_ids": "n/a",
+            "manuscript_location": "n/a", "source_files": sources,
+            "generated_by": f"analysis/src/{script}", "notes": note})
+
     src_notes = {
         "config.py": ("Switches: INCLUDE_LUNG_CANCER, UTILITY_LABEL, RANDOM_FPR. "
                       "Also holds paths, the epsilon grids and the [MISSING]/"
@@ -204,6 +233,12 @@ def rows() -> list[dict]:
         "verify.py": ("Re-derives every numeric table cell independently and writes "
                       "logs/verification.txt. Exits non-zero on any failure."),
         "make_manifest.py": "Emits this file.",
+        "design_cost_correlations.py": ("Repeats the principal comparison without the "
+                                        "design cost of DP-RF and DP-SVM."),
+        "key_correlations.py": ("Collects the key correlations, raw and excess, with all "
+                                "sensitivity subsets and budgets."),
+        "privacy_limits.py": ("Computes the attack ceiling of the guarantee and the noise "
+                              "budget of objective perturbation."),
         "chance_adjusted_lira.py": ("Re-states the principal epsilon = 1 comparison on "
                                     "the raw and tie-conditional chance-adjusted "
                                     "(excess) LiRA TPR@1% scale, with sensitivity "

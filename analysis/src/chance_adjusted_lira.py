@@ -58,18 +58,18 @@ def _lira():
     return pd.concat(frames, ignore_index=True)
 
 
-def pair_table():
+def pair_table(eps=EPS):
     lira = _lira()
     keep = ["dataset_dir", "model", "variant", "epsilon", "tpr_at_1pct",
             "tpr_at_1pct_null_mean", "tpr_at_1pct_excess", "op_1pct_fp", "op_1pct_fpr",
             "attack_auc", "n_nonmembers", "shadow_design", "n_shadow_trained"]
     lira = lira[[c for c in keep if c in lira]]
     base = lira[lira.variant == "standard"].drop(columns=["variant", "epsilon"])
-    res = lira[(lira.variant == "dp") & np.isclose(lira.epsilon.astype(float), EPS)]
+    res = lira[(lira.variant == "dp") & np.isclose(lira.epsilon.astype(float), eps)]
     res = res.drop(columns=["variant", "epsilon"])
 
     u = load_utility()
-    u = u[(u.variant == "dp") & np.isclose(u.epsilon.astype(float), EPS)].copy()
+    u = u[(u.variant == "dp") & np.isclose(u.epsilon.astype(float), eps)].copy()
     u["model_key"] = u["model"].map(MODEL_MAP)
     u = u[["dataset", "dataset_dir", "model_key", "ACL_exported"]]
 

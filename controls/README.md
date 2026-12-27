@@ -1,12 +1,13 @@
 # Implementation and data controls
 
-Three cheap, read-only checks. Neither attacks anything, and neither touches an
-exported model or a benchmark result file.
+Four cheap checks. None attacks anything, and none changes an exported model or a
+benchmark result file.
 
 ```bash
 uv run python controls/rf_random_split_control.py   # ~minutes, all six datasets
 uv run python controls/svm_noiseless_control.py --workers 8   # ~minutes
 uv run python controls/duplicate_audit.py           # seconds
+uv run python controls/kidney_stone_rule.py         # seconds, needs the exported models
 ```
 
 ## `rf_random_split_control.py`: forest implementation cost vs noise cost
@@ -63,3 +64,10 @@ This counts test records whose exact feature vector also occurs in the training
 set. For such a record, a "non-member" and a member give the model the same
 input, so membership cannot be inferred from the model's behaviour. Output:
 `results/duplicate_audit.csv`.
+
+## `kidney_stone_rule.py`: one feature explains repeated accuracies
+
+On Kidney Stone, several private models reach exactly 0.8900. The rule "predict a
+stone if hematuria is present" also reaches 0.8900. The script counts how many of
+the 800 test predictions of each exported model differ from this rule. Output:
+`results/kidney_stone_rule.csv`.

@@ -1,0 +1,109 @@
+epsilon,x,y,subset,rho,n,n_clusters,p,ci_low,ci_high,p_method,note,p_min,at_p_min
+0.1,ACL_exported,residual_tpr_at_1pct,all configurations,0.4091212458286986,30,6,0.11527777777777778,-0.03803131991051454,0.7275362318840579,exact dataset-block permutation,,0.001388888888888889,False
+0.1,ACL_exported,residual_tpr_at_1pct,without Lung Cancer,0.3723076923076923,25,5,0.16666666666666666,-0.1637065637065637,0.7922779922779922,exact dataset-block permutation,,0.008333333333333333,False
+0.1,ACL_exported,residual_tpr_at_1pct,documented datasets,0.4464285714285714,15,3,0.5,-0.2,0.8846846846846846,exact dataset-block permutation,,0.16666666666666666,False
+0.1,ACL_exported,residual_tpr_at_1pct_excess,all configurations,-0.21557285873192436,30,6,0.3597222222222222,-0.4053691275167785,0.2152125279642058,exact dataset-block permutation,,0.001388888888888889,False
+0.1,ACL_exported,residual_tpr_at_1pct_excess,without Lung Cancer,-0.24692307692307694,25,5,0.3,-0.43488372093023253,0.25637065637065637,exact dataset-block permutation,,0.008333333333333333,False
+0.1,ACL_exported,residual_tpr_at_1pct_excess,documented datasets,-0.2642857142857143,15,3,0.5,-0.41621621621621624,0.7,exact dataset-block permutation,,0.16666666666666666,False
+0.1,ACL_mean,residual_tpr_at_1pct,all configurations,0.5141268075639599,30,6,0.06388888888888888,-0.0767154105736783,0.7917502787068005,exact dataset-block permutation,,0.001388888888888889,False
+0.1,ACL_mean,residual_tpr_at_1pct,without Lung Cancer,0.4415384615384615,25,5,0.15,-0.31339805825242717,0.7775193798449612,exact dataset-block permutation,,0.008333333333333333,False
+0.1,ACL_mean,residual_tpr_at_1pct,documented datasets,0.4642857142857142,15,3,0.5,-0.6,0.7405405405405405,exact dataset-block permutation,,0.16666666666666666,False
+0.1,ACL_mean,residual_tpr_at_1pct_excess,all configurations,-0.22180200222469412,30,6,0.3347222222222222,-0.46502793296089384,0.14470457079152732,exact dataset-block permutation,,0.001388888888888889,False
+0.1,ACL_mean,residual_tpr_at_1pct_excess,without Lung Cancer,-0.2376923076923077,25,5,0.31666666666666665,-0.57984496124031,0.08837209302325581,exact dataset-block permutation,,0.008333333333333333,False
+0.1,ACL_mean,residual_tpr_at_1pct_excess,documented datasets,-0.2964285714285714,15,3,0.16666666666666666,-0.6,0.2,exact dataset-block permutation,,0.16666666666666666,True
+0.2,ACL_exported,residual_tpr_at_1pct,all configurations,0.38731924360400444,30,6,0.07083333333333333,-0.16062639821029082,0.6869565217391305,exact dataset-block permutation,,0.001388888888888889,False
+0.2,ACL_exported,residual_tpr_at_1pct,without Lung Cancer,0.28538461538461535,25,5,0.18333333333333332,-0.30930232558139537,0.6736434108527132,exact dataset-block permutation,,0.008333333333333333,False
+0.2,ACL_exported,residual_tpr_at_1pct,documented datasets,0.36785714285714277,15,3,0.3333333333333333,-0.4,0.7225225225225225,exact dataset-block permutation,,0.16666666666666666,False
+0.2,ACL_exported,residual_tpr_at_1pct_excess,all configurations,-0.0932146829810901,30,6,0.6513888888888889,-0.5272727272727272,0.43982102908277404,exact dataset-block permutation,,0.001388888888888889,False
+0.2,ACL_exported,residual_tpr_at_1pct_excess,without Lung Cancer,-0.21307692307692308,25,5,0.23333333333333334,-0.6586872586872586,0.31627906976744186,exact dataset-block permutation,,0.008333333333333333,False
+0.2,ACL_exported,residual_tpr_at_1pct_excess,documented datasets,-0.2071428571428571,15,3,0.3333333333333333,-0.4,0.7,exact dataset-block permutation,,0.16666666666666666,False
+0.2,ACL_mean,residual_tpr_at_1pct,all configurations,0.4002224694104561,30,6,0.075,-0.044769403824521936,0.6468227424749163,exact dataset-block permutation,,0.001388888888888889,False
+0.2,ACL_mean,residual_tpr_at_1pct,without Lung Cancer,0.3230769230769231,25,5,0.175,-0.21165048543689322,0.6949019607843138,exact dataset-block permutation,,0.008333333333333333,False
+0.2,ACL_mean,residual_tpr_at_1pct,documented datasets,0.32499999999999996,15,3,0.5,-0.5,0.6288288288288288,exact dataset-block permutation,,0.16666666666666666,False
+0.2,ACL_mean,residual_tpr_at_1pct_excess,all configurations,-0.16440489432703,30,6,0.40555555555555556,-0.5162318840579709,0.39665551839464885,exact dataset-block permutation,,0.001388888888888889,False
+0.2,ACL_mean,residual_tpr_at_1pct_excess,without Lung Cancer,-0.29000000000000004,25,5,0.1,-0.6285714285714286,0.38764478764478766,exact dataset-block permutation,,0.008333333333333333,False
+0.2,ACL_mean,residual_tpr_at_1pct_excess,documented datasets,-0.35357142857142854,15,3,0.16666666666666666,-0.5,0.5,exact dataset-block permutation,,0.16666666666666666,True
+0.4,ACL_exported,residual_tpr_at_1pct,all configurations,0.4616240266963292,30,6,0.08333333333333333,0.08841394825646794,0.6724832214765101,exact dataset-block permutation,,0.001388888888888889,False
+0.4,ACL_exported,residual_tpr_at_1pct,without Lung Cancer,0.5076923076923078,25,5,0.03333333333333333,0.017829457364341085,0.7235521235521235,exact dataset-block permutation,,0.008333333333333333,False
+0.4,ACL_exported,residual_tpr_at_1pct,documented datasets,0.5428571428571428,15,3,0.16666666666666666,0.27207207207207207,0.7657657657657657,exact dataset-block permutation,,0.16666666666666666,True
+0.4,ACL_exported,residual_tpr_at_1pct_excess,all configurations,-0.12080088987764183,30,6,0.4722222222222222,-0.5088268156424581,0.32379888268156426,exact dataset-block permutation,,0.001388888888888889,False
+0.4,ACL_exported,residual_tpr_at_1pct_excess,without Lung Cancer,-0.13538461538461538,25,5,0.525,-0.5356589147286822,0.38666666666666666,exact dataset-block permutation,,0.008333333333333333,False
+0.4,ACL_exported,residual_tpr_at_1pct_excess,documented datasets,0.05714285714285713,15,3,0.8333333333333334,-0.03423423423423423,0.7,exact dataset-block permutation,,0.16666666666666666,False
+0.4,ACL_mean,residual_tpr_at_1pct,all configurations,0.6088987764182424,30,6,0.016666666666666666,0.27069351230425054,0.727334083239595,exact dataset-block permutation,,0.001388888888888889,False
+0.4,ACL_mean,residual_tpr_at_1pct,without Lung Cancer,0.6130769230769231,25,5,0.016666666666666666,0.1124031007751938,0.7630015743898653,exact dataset-block permutation,,0.008333333333333333,False
+0.4,ACL_mean,residual_tpr_at_1pct,documented datasets,0.6678571428571428,15,3,0.16666666666666666,0.4,0.736936936936937,exact dataset-block permutation,,0.16666666666666666,True
+0.4,ACL_mean,residual_tpr_at_1pct_excess,all configurations,-0.028698553948832032,30,6,0.8736111111111111,-0.3863687150837989,0.37682789651293586,exact dataset-block permutation,,0.001388888888888889,False
+0.4,ACL_mean,residual_tpr_at_1pct_excess,without Lung Cancer,-0.011538461538461539,25,5,0.9666666666666667,-0.4069498069498069,0.4883720930232558,exact dataset-block permutation,,0.008333333333333333,False
+0.4,ACL_mean,residual_tpr_at_1pct_excess,documented datasets,0.2285714285714285,15,3,0.6666666666666666,0.06666666666666667,0.618018018018018,exact dataset-block permutation,,0.16666666666666666,False
+0.8,ACL_exported,residual_tpr_at_1pct,all configurations,0.28409343715239155,30,6,0.18611111111111112,-0.06487695749440715,0.4037988826815642,exact dataset-block permutation,,0.001388888888888889,False
+0.8,ACL_exported,residual_tpr_at_1pct,without Lung Cancer,0.30923076923076925,25,5,0.23333333333333334,-0.014671814671814672,0.44247104247104246,exact dataset-block permutation,,0.008333333333333333,False
+0.8,ACL_exported,residual_tpr_at_1pct,documented datasets,0.28571428571428564,15,3,0.3333333333333333,-0.6,0.6,exact dataset-block permutation,,0.16666666666666666,False
+0.8,ACL_exported,residual_tpr_at_1pct_excess,all configurations,-0.14838709677419354,30,6,0.30833333333333335,-0.3305027932960894,0.08245810055865922,exact dataset-block permutation,,0.001388888888888889,False
+0.8,ACL_exported,residual_tpr_at_1pct_excess,without Lung Cancer,-0.11230769230769232,25,5,0.4083333333333333,-0.3289320388349515,0.16046511627906976,exact dataset-block permutation,,0.008333333333333333,False
+0.8,ACL_exported,residual_tpr_at_1pct_excess,documented datasets,-0.08928571428571427,15,3,0.6666666666666666,-0.6,0.6,exact dataset-block permutation,,0.16666666666666666,False
+0.8,ACL_mean,residual_tpr_at_1pct,all configurations,0.43670745272525024,30,6,0.03194444444444444,0.10050618672665922,0.6089186176142698,exact dataset-block permutation,,0.001388888888888889,False
+0.8,ACL_mean,residual_tpr_at_1pct,without Lung Cancer,0.4469230769230769,25,5,0.058333333333333334,0.0918918918918919,0.6942084942084942,exact dataset-block permutation,,0.008333333333333333,False
+0.8,ACL_mean,residual_tpr_at_1pct,documented datasets,0.3285714285714285,15,3,0.3333333333333333,-0.3,0.5,exact dataset-block permutation,,0.16666666666666666,False
+0.8,ACL_mean,residual_tpr_at_1pct_excess,all configurations,-0.07408231368186874,30,6,0.6680555555555555,-0.24325529542920848,0.215748031496063,exact dataset-block permutation,,0.001388888888888889,False
+0.8,ACL_mean,residual_tpr_at_1pct_excess,without Lung Cancer,-0.04692307692307692,25,5,0.7666666666666667,-0.23488372093023255,0.30980392156862746,exact dataset-block permutation,,0.008333333333333333,False
+0.8,ACL_mean,residual_tpr_at_1pct_excess,documented datasets,-0.06428571428571428,15,3,0.8333333333333334,-0.3,0.5,exact dataset-block permutation,,0.16666666666666666,False
+1.0,ACL_exported,residual_tpr_at_1pct,all configurations,0.21804427768699464,30,6,0.3388888888888889,-0.27695395422449676,0.49291338582677163,exact dataset-block permutation,,0.001388888888888889,False
+1.0,ACL_exported,residual_tpr_at_1pct,without Lung Cancer,0.13541065840022315,25,5,0.6416666666666667,-0.43535569726571177,0.5953488372093023,exact dataset-block permutation,,0.008333333333333333,False
+1.0,ACL_exported,residual_tpr_at_1pct,documented datasets,0.08928571428571427,15,3,1.0,-0.8,0.4306306306306306,exact dataset-block permutation,,0.16666666666666666,False
+1.0,ACL_exported,residual_tpr_at_1pct_excess,all configurations,-0.35706340378198,30,6,0.008333333333333333,-0.545413870246085,0.05145413870246085,exact dataset-block permutation,,0.001388888888888889,False
+1.0,ACL_exported,residual_tpr_at_1pct_excess,without Lung Cancer,-0.39384615384615385,25,5,0.016666666666666666,-0.5764705882352941,0.05116279069767442,exact dataset-block permutation,,0.008333333333333333,False
+1.0,ACL_exported,residual_tpr_at_1pct_excess,documented datasets,-0.42857142857142855,15,3,0.16666666666666666,-0.8,0.4,exact dataset-block permutation,,0.16666666666666666,True
+1.0,ACL_mean,residual_tpr_at_1pct,all configurations,0.3123818019107556,30,6,0.19722222222222222,-0.06226291255500609,0.5030167597765363,exact dataset-block permutation,,0.001388888888888889,False
+1.0,ACL_mean,residual_tpr_at_1pct,without Lung Cancer,0.26582035498452894,25,5,0.3333333333333333,-0.15262135922330097,0.5511480805016659,exact dataset-block permutation,,0.008333333333333333,False
+1.0,ACL_mean,residual_tpr_at_1pct,documented datasets,0.2785714285714285,15,3,0.5,-0.3,0.5531531531531532,exact dataset-block permutation,,0.16666666666666666,False
+1.0,ACL_mean,residual_tpr_at_1pct_excess,all configurations,-0.25339265850945497,30,6,0.03194444444444444,-0.3607142857142857,0.009608938547486033,exact dataset-block permutation,,0.001388888888888889,False
+1.0,ACL_mean,residual_tpr_at_1pct_excess,without Lung Cancer,-0.2653846153846154,25,5,0.05,-0.4069767441860465,0.04961240310077519,exact dataset-block permutation,,0.008333333333333333,False
+1.0,ACL_mean,residual_tpr_at_1pct_excess,documented datasets,-0.1928571428571428,15,3,0.5,-0.3,0.5,exact dataset-block permutation,,0.16666666666666666,False
+2.0,ACL_exported,residual_tpr_at_1pct,all configurations,0.08187785121307554,30,6,0.7472222222222222,-0.4532021522227224,0.487456798659219,exact dataset-block permutation,,0.001388888888888889,False
+2.0,ACL_exported,residual_tpr_at_1pct,without Lung Cancer,0.09,25,5,0.725,-0.5798058252427184,0.6015444015444016,exact dataset-block permutation,,0.008333333333333333,False
+2.0,ACL_exported,residual_tpr_at_1pct,documented datasets,0.15357142857142855,15,3,0.6666666666666666,-0.8,0.7837837837837838,exact dataset-block permutation,,0.16666666666666666,False
+2.0,ACL_exported,residual_tpr_at_1pct_excess,all configurations,-0.4296362247077415,30,6,0.005555555555555556,-0.6514586711568723,-0.17795275590551182,exact dataset-block permutation,,0.001388888888888889,False
+2.0,ACL_exported,residual_tpr_at_1pct_excess,without Lung Cancer,-0.43692307692307686,25,5,0.008333333333333333,-0.6885436893203883,-0.10465116279069768,exact dataset-block permutation,,0.008333333333333333,True
+2.0,ACL_exported,residual_tpr_at_1pct_excess,documented datasets,-0.42499999999999993,15,3,0.16666666666666666,-0.8,0.6,exact dataset-block permutation,,0.16666666666666666,True
+2.0,ACL_mean,residual_tpr_at_1pct,all configurations,0.19555061179087874,30,6,0.4597222222222222,-0.3881564245810056,0.5758389261744966,exact dataset-block permutation,,0.001388888888888889,False
+2.0,ACL_mean,residual_tpr_at_1pct,without Lung Cancer,0.22384615384615386,25,5,0.4,-0.41359223300970877,0.7081081081081081,exact dataset-block permutation,,0.008333333333333333,False
+2.0,ACL_mean,residual_tpr_at_1pct,documented datasets,0.475,15,3,0.5,-0.3,0.7837837837837838,exact dataset-block permutation,,0.16666666666666666,False
+2.0,ACL_mean,residual_tpr_at_1pct_excess,all configurations,-0.33036707452725245,30,6,0.013888888888888888,-0.5516778523489932,-0.08156424581005586,exact dataset-block permutation,,0.001388888888888889,False
+2.0,ACL_mean,residual_tpr_at_1pct_excess,without Lung Cancer,-0.30153846153846153,25,5,0.041666666666666664,-0.5550387596899224,0.02248062015503876,exact dataset-block permutation,,0.008333333333333333,False
+2.0,ACL_mean,residual_tpr_at_1pct_excess,documented datasets,-0.1607142857142857,15,3,0.3333333333333333,-0.3045045045045045,0.6,exact dataset-block permutation,,0.16666666666666666,False
+4.0,ACL_exported,residual_tpr_at_1pct,all configurations,0.46147021931337295,30,6,0.04583333333333333,0.1803160089202012,0.6428575432339063,exact dataset-block permutation,,0.001388888888888889,False
+4.0,ACL_exported,residual_tpr_at_1pct,without Lung Cancer,0.48307692307692307,25,5,0.06666666666666667,0.1262135922330097,0.7073359073359073,exact dataset-block permutation,,0.008333333333333333,False
+4.0,ACL_exported,residual_tpr_at_1pct,documented datasets,0.46071428571428563,15,3,0.3333333333333333,-0.2,1.0,exact dataset-block permutation,,0.16666666666666666,False
+4.0,ACL_exported,residual_tpr_at_1pct_excess,all configurations,0.23095782694399988,30,6,0.575,0.005819159043154918,0.454586129753915,exact dataset-block permutation,,0.001388888888888889,False
+4.0,ACL_exported,residual_tpr_at_1pct_excess,without Lung Cancer,0.24769230769230768,25,5,0.6083333333333333,-0.021705426356589147,0.5356589147286822,exact dataset-block permutation,,0.008333333333333333,False
+4.0,ACL_exported,residual_tpr_at_1pct_excess,documented datasets,0.11428571428571425,15,3,0.8333333333333334,-0.2,1.0,exact dataset-block permutation,,0.16666666666666666,False
+4.0,ACL_mean,residual_tpr_at_1pct,all configurations,0.5519466073414906,30,6,0.013888888888888888,0.29786768841394845,0.6845637583892618,exact dataset-block permutation,,0.001388888888888889,False
+4.0,ACL_mean,residual_tpr_at_1pct,without Lung Cancer,0.5938461538461539,25,5,0.03333333333333333,0.38372093023255816,0.7565891472868217,exact dataset-block permutation,,0.008333333333333333,False
+4.0,ACL_mean,residual_tpr_at_1pct,documented datasets,0.6071428571428571,15,3,0.3333333333333333,0.0,1.0,exact dataset-block permutation,,0.16666666666666666,False
+4.0,ACL_mean,residual_tpr_at_1pct_excess,all configurations,0.2805339265850945,30,6,0.26666666666666666,0.06547486033519553,0.4577181208053691,exact dataset-block permutation,,0.001388888888888889,False
+4.0,ACL_mean,residual_tpr_at_1pct_excess,without Lung Cancer,0.3553846153846154,25,5,0.30833333333333335,0.2277992277992278,0.5310077519379846,exact dataset-block permutation,,0.008333333333333333,False
+4.0,ACL_mean,residual_tpr_at_1pct_excess,documented datasets,0.32499999999999996,15,3,0.16666666666666666,0.0,1.0,exact dataset-block permutation,,0.16666666666666666,True
+8.0,ACL_exported,residual_tpr_at_1pct,all configurations,0.5391985525857509,30,6,0.022222222222222223,0.10855860704432739,0.7066846223961408,exact dataset-block permutation,,0.001388888888888889,False
+8.0,ACL_exported,residual_tpr_at_1pct,without Lung Cancer,0.5776923076923076,25,5,0.03333333333333333,0.05333333333333334,0.7436293436293436,exact dataset-block permutation,,0.008333333333333333,False
+8.0,ACL_exported,residual_tpr_at_1pct,documented datasets,0.5499999999999999,15,3,0.3333333333333333,-0.6,0.7693693693693694,exact dataset-block permutation,,0.16666666666666666,False
+8.0,ACL_exported,residual_tpr_at_1pct_excess,all configurations,0.08129180986939244,30,6,0.8388888888888889,-0.17326181029959165,0.2864864864864865,exact dataset-block permutation,,0.001388888888888889,False
+8.0,ACL_exported,residual_tpr_at_1pct_excess,without Lung Cancer,0.10615384615384615,25,5,0.8666666666666667,-0.21395348837209302,0.34757281553398056,exact dataset-block permutation,,0.008333333333333333,False
+8.0,ACL_exported,residual_tpr_at_1pct_excess,documented datasets,0.007142857142857141,15,3,1.0,-0.6,0.6,exact dataset-block permutation,,0.16666666666666666,False
+8.0,ACL_mean,residual_tpr_at_1pct,all configurations,0.4273637374860957,30,6,0.059722222222222225,0.13736017897091723,0.5406911928651059,exact dataset-block permutation,,0.001388888888888889,False
+8.0,ACL_mean,residual_tpr_at_1pct,without Lung Cancer,0.46307692307692305,25,5,0.09166666666666666,0.17411764705882352,0.5876447876447877,exact dataset-block permutation,,0.008333333333333333,False
+8.0,ACL_mean,residual_tpr_at_1pct,documented datasets,0.5,15,3,0.3333333333333333,-0.1,0.6288288288288288,exact dataset-block permutation,,0.16666666666666666,False
+8.0,ACL_mean,residual_tpr_at_1pct_excess,all configurations,0.09232480533926585,30,6,0.8069444444444445,-0.04089385474860335,0.2738255033557047,exact dataset-block permutation,,0.001388888888888889,False
+8.0,ACL_mean,residual_tpr_at_1pct_excess,without Lung Cancer,0.13,25,5,0.925,-0.014728682170542635,0.3289320388349515,exact dataset-block permutation,,0.008333333333333333,False
+8.0,ACL_mean,residual_tpr_at_1pct_excess,documented datasets,0.1464285714285714,15,3,1.0,-0.1,0.6,exact dataset-block permutation,,0.16666666666666666,False
+10.0,ACL_exported,residual_tpr_at_1pct,all configurations,0.5110949142304138,30,6,0.015277777777777777,0.1027269463353346,0.7322970486435881,exact dataset-block permutation,,0.001388888888888889,False
+10.0,ACL_exported,residual_tpr_at_1pct,without Lung Cancer,0.5490573297422084,25,5,0.03333333333333333,0.13822393822393822,0.7596899224806202,exact dataset-block permutation,,0.008333333333333333,False
+10.0,ACL_exported,residual_tpr_at_1pct,documented datasets,0.6398572706933846,15,3,0.16666666666666666,0.051298917604257706,0.8,exact dataset-block permutation,,0.16666666666666666,True
+10.0,ACL_exported,residual_tpr_at_1pct_excess,all configurations,0.22408082455230566,30,6,0.45,-0.04913875416535199,0.5571619837312167,exact dataset-block permutation,,0.001388888888888889,False
+10.0,ACL_exported,residual_tpr_at_1pct_excess,without Lung Cancer,0.27851510420954984,25,5,0.38333333333333336,-0.06451613986465574,0.6388835165573402,exact dataset-block permutation,,0.008333333333333333,False
+10.0,ACL_exported,residual_tpr_at_1pct_excess,documented datasets,0.36428571428571427,15,3,0.3333333333333333,-0.1,0.8,exact dataset-block permutation,,0.16666666666666666,False
+10.0,ACL_mean,residual_tpr_at_1pct,all configurations,0.405606855329991,30,6,0.04027777777777778,0.14906693578374033,0.5727188706835129,exact dataset-block permutation,,0.001388888888888889,False
+10.0,ACL_mean,residual_tpr_at_1pct,without Lung Cancer,0.4508559421734702,25,5,0.06666666666666667,0.18918395393202792,0.6263565891472869,exact dataset-block permutation,,0.008333333333333333,False
+10.0,ACL_mean,residual_tpr_at_1pct,documented datasets,0.520107446289874,15,3,0.16666666666666666,0.051298917604257706,0.8,exact dataset-block permutation,,0.16666666666666666,True
+10.0,ACL_mean,residual_tpr_at_1pct_excess,all configurations,0.0896551724137931,30,6,0.8638888888888889,-0.07114093959731543,0.3731543624161074,exact dataset-block permutation,,0.001388888888888889,False
+10.0,ACL_mean,residual_tpr_at_1pct_excess,without Lung Cancer,0.13384615384615384,25,5,0.9166666666666666,-0.08416988416988418,0.4821705426356589,exact dataset-block permutation,,0.008333333333333333,False
+10.0,ACL_mean,residual_tpr_at_1pct_excess,documented datasets,0.21071428571428572,15,3,0.8333333333333334,-0.1,0.8,exact dataset-block permutation,,0.16666666666666666,False

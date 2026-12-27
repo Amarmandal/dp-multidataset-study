@@ -33,6 +33,8 @@ uv run python -u multitarget/attacks.py --workers 8
 uv run python controls/rf_random_split_control.py --splits
 uv run python controls/svm_noiseless_control.py --workers 8
 uv run python multitarget/summarize_targets.py
+uv run python multitarget/followup_checks.py
+uv run python multitarget/duplicate_check.py --workers 6      # needs the bank
 ```
 
 For more budgets, add them to the bank (`train_bank.py --epsilons 8`) and then
@@ -54,10 +56,14 @@ on the number of workers.
 | `correlations.csv` | ACL–leakage correlations with exact block permutation and cluster bootstrap |
 | `single_target_draws.csv` | ρ when only one randomly drawn target per configuration is attacked |
 | `variance_components.csv` | split, target-seed and shadow-group variance |
+| `followup_checks.csv` | role of the chance level, exact chance level, repeatability between splits |
+| `residual_signal.csv` | is the mean attack AUC of a private configuration above 0.5? |
+| `duplicate_check.csv` | attack AUC without the effect of duplicate records |
 
 The principal comparison, the limits for reading ρ and the averaging rules are
 stated at the top of `summarize_targets.py`. They were fixed before any attack
-result was computed.
+result was computed. The last three files explain the result; their checks were
+chosen after it was known.
 
 ## Attack details
 
