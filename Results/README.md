@@ -29,6 +29,8 @@ jupyter nbconvert --to notebook --execute --inplace mia_graph_construction.ipynb
 ```
 
 - **Reads:** `consolidated_mia_data.csv` — 900 rows = 3 attacks × 300.
+- Shokri rows of LR and SVM come from `Attack/MIA_Shokri/results_unit_ball/`, all
+  other rows from `Attack/<attack>/results/`. See the `input_projection` column.
 - **Writes:** `figures/<attack>_fig1…fig5b`
 - The notebook plots **one attack at a time**, set by `ATTACK` in the paths cell
   (`'lira'` by default). Change it and re-run to regenerate another set; filenames
@@ -42,7 +44,7 @@ whose upstream changed, then its notebook:
 | Changed | Re-run |
 |---|---|
 | any `<DATASET>/<FAM>/output/*.csv` | `dataset_results/prepare_data.py` → notebook |
-| any `Attack/*/results/*.csv` | `attack_results/prepare_mia_data.py` → notebook |
+| any `Attack/*/results/*.csv` or `Attack/MIA_Shokri/results_unit_ball/*.csv` | `attack_results/prepare_mia_data.py` → notebook |
 
 Run scripts from their own directory; each resolves the repo root relative to its
 own location and writes its CSV alongside itself.

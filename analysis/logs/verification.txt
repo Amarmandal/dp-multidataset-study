@@ -95,8 +95,8 @@ baseline_accuracy_matrix | Gallstone/RF | train_test_gap_exported | 0.0856004901
 baseline_accuracy_matrix | Gallstone/LR | test_accuracy | 0.765625 | GALLSTONE/LR/output/std_lr_report.json | accuracy
 baseline_accuracy_matrix | Gallstone/LR | train_accuracy | 0.741176470588 | GALLSTONE/LR/output/std_lr_report.json | train_accuracy
 baseline_accuracy_matrix | Gallstone/LR | train_test_gap | -0.0244485294118 | derived | train_accuracy - test_accuracy
-baseline_accuracy_matrix | Gallstone/LR | test_accuracy_exported | 0.765625 | Attack/MIA_Shokri/results/GALLSTONE/GALLSTONE_results.csv | model=LR, variant=standard, epsilon=None
-baseline_accuracy_matrix | Gallstone/LR | train_accuracy_exported | 0.741176470588 | Attack/MIA_Shokri/results/GALLSTONE/GALLSTONE_results.csv | model=LR, variant=standard, epsilon=None
+baseline_accuracy_matrix | Gallstone/LR | test_accuracy_exported | 0.765625 | Attack/MIA_Shokri/results_unit_ball/GALLSTONE/GALLSTONE_results.csv | model=LR, variant=standard, epsilon=None
+baseline_accuracy_matrix | Gallstone/LR | train_accuracy_exported | 0.741176470588 | Attack/MIA_Shokri/results_unit_ball/GALLSTONE/GALLSTONE_results.csv | model=LR, variant=standard, epsilon=None
 baseline_accuracy_matrix | Gallstone/LR | train_test_gap_exported | -0.0244485294118 | derived | train_accuracy_exported - test_accuracy_exported
 baseline_accuracy_matrix | Gallstone/GNB | test_accuracy | 0.546875 | GALLSTONE/GaussianNB/output/std_gnb_report.json | accuracy
 baseline_accuracy_matrix | Gallstone/GNB | train_accuracy | 0.576470588235 | GALLSTONE/GaussianNB/output/std_gnb_report.json | train_accuracy
@@ -107,8 +107,8 @@ baseline_accuracy_matrix | Gallstone/GNB | train_test_gap_exported | 0.029595588
 baseline_accuracy_matrix | Gallstone/SVM | test_accuracy | 0.78125 | GALLSTONE/SVM/output/std_svm_report.json | accuracy
 baseline_accuracy_matrix | Gallstone/SVM | train_accuracy | 0.83137254902 | GALLSTONE/SVM/output/std_svm_report.json | train_accuracy
 baseline_accuracy_matrix | Gallstone/SVM | train_test_gap | 0.0501225490196 | derived | train_accuracy - test_accuracy
-baseline_accuracy_matrix | Gallstone/SVM | test_accuracy_exported | 0.78125 | Attack/MIA_Shokri/results/GALLSTONE/GALLSTONE_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_accuracy_matrix | Gallstone/SVM | train_accuracy_exported | 0.83137254902 | Attack/MIA_Shokri/results/GALLSTONE/GALLSTONE_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_accuracy_matrix | Gallstone/SVM | test_accuracy_exported | 0.78125 | Attack/MIA_Shokri/results_unit_ball/GALLSTONE/GALLSTONE_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_accuracy_matrix | Gallstone/SVM | train_accuracy_exported | 0.83137254902 | Attack/MIA_Shokri/results_unit_ball/GALLSTONE/GALLSTONE_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_accuracy_matrix | Gallstone/SVM | train_test_gap_exported | 0.0501225490196 | derived | train_accuracy_exported - test_accuracy_exported
 baseline_accuracy_matrix | Gallstone/DNN | test_accuracy | 0.7828125 | GALLSTONE/DNN/output/std_dnn_report.json | accuracy
 baseline_accuracy_matrix | Gallstone/DNN | train_accuracy | 0.878562091503 | GALLSTONE/DNN/output/std_dnn_report.json | train_accuracy
@@ -125,8 +125,8 @@ baseline_accuracy_matrix | Breast Cancer/RF | train_test_gap_exported | 0.041642
 baseline_accuracy_matrix | Breast Cancer/LR | test_accuracy | 0.912280701754 | BCP/LR/output/std_lr_report.json | accuracy
 baseline_accuracy_matrix | Breast Cancer/LR | train_accuracy | 0.940659340659 | BCP/LR/output/std_lr_report.json | train_accuracy
 baseline_accuracy_matrix | Breast Cancer/LR | train_test_gap | 0.028378638905 | derived | train_accuracy - test_accuracy
-baseline_accuracy_matrix | Breast Cancer/LR | test_accuracy_exported | 0.912280701754 | Attack/MIA_Shokri/results/BCP/BCP_results.csv | model=LR, variant=standard, epsilon=None
-baseline_accuracy_matrix | Breast Cancer/LR | train_accuracy_exported | 0.940659340659 | Attack/MIA_Shokri/results/BCP/BCP_results.csv | model=LR, variant=standard, epsilon=None
+baseline_accuracy_matrix | Breast Cancer/LR | test_accuracy_exported | 0.912280701754 | Attack/MIA_Shokri/results_unit_ball/BCP/BCP_results.csv | model=LR, variant=standard, epsilon=None
+baseline_accuracy_matrix | Breast Cancer/LR | train_accuracy_exported | 0.940659340659 | Attack/MIA_Shokri/results_unit_ball/BCP/BCP_results.csv | model=LR, variant=standard, epsilon=None
 baseline_accuracy_matrix | Breast Cancer/LR | train_test_gap_exported | 0.028378638905 | derived | train_accuracy_exported - test_accuracy_exported
 baseline_accuracy_matrix | Breast Cancer/GNB | test_accuracy | 0.921052631579 | BCP/GaussianNB/output/std_gnb_report.json | accuracy
 baseline_accuracy_matrix | Breast Cancer/GNB | train_accuracy | 0.945054945055 | BCP/GaussianNB/output/std_gnb_report.json | train_accuracy
@@ -137,8 +137,8 @@ baseline_accuracy_matrix | Breast Cancer/GNB | train_test_gap_exported | 0.02400
 baseline_accuracy_matrix | Breast Cancer/SVM | test_accuracy | 0.947368421053 | BCP/SVM/output/std_svm_report.json | accuracy
 baseline_accuracy_matrix | Breast Cancer/SVM | train_accuracy | 0.98021978022 | BCP/SVM/output/std_svm_report.json | train_accuracy
 baseline_accuracy_matrix | Breast Cancer/SVM | train_test_gap | 0.0328513591671 | derived | train_accuracy - test_accuracy
-baseline_accuracy_matrix | Breast Cancer/SVM | test_accuracy_exported | 0.947368421053 | Attack/MIA_Shokri/results/BCP/BCP_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_accuracy_matrix | Breast Cancer/SVM | train_accuracy_exported | 0.98021978022 | Attack/MIA_Shokri/results/BCP/BCP_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_accuracy_matrix | Breast Cancer/SVM | test_accuracy_exported | 0.947368421053 | Attack/MIA_Shokri/results_unit_ball/BCP/BCP_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_accuracy_matrix | Breast Cancer/SVM | train_accuracy_exported | 0.98021978022 | Attack/MIA_Shokri/results_unit_ball/BCP/BCP_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_accuracy_matrix | Breast Cancer/SVM | train_test_gap_exported | 0.0328513591671 | derived | train_accuracy_exported - test_accuracy_exported
 baseline_accuracy_matrix | Breast Cancer/DNN | test_accuracy | 0.973391812865 | BCP/DNN/output/std_dnn_report.json | accuracy
 baseline_accuracy_matrix | Breast Cancer/DNN | train_accuracy | 0.985054945055 | BCP/DNN/output/std_dnn_report.json | train_accuracy
@@ -155,8 +155,8 @@ baseline_accuracy_matrix | Cancer Risk/RF | train_test_gap_exported | 0.01 | der
 baseline_accuracy_matrix | Cancer Risk/LR | test_accuracy | 0.85 | CANCER_RISK/LR/output/std_lr_report.json | accuracy
 baseline_accuracy_matrix | Cancer Risk/LR | train_accuracy | 0.859166666667 | CANCER_RISK/LR/output/std_lr_report.json | train_accuracy
 baseline_accuracy_matrix | Cancer Risk/LR | train_test_gap | 0.00916666666667 | derived | train_accuracy - test_accuracy
-baseline_accuracy_matrix | Cancer Risk/LR | test_accuracy_exported | 0.85 | Attack/MIA_Shokri/results/CANCER_RISK/CANCER_RISK_results.csv | model=LR, variant=standard, epsilon=None
-baseline_accuracy_matrix | Cancer Risk/LR | train_accuracy_exported | 0.859166666667 | Attack/MIA_Shokri/results/CANCER_RISK/CANCER_RISK_results.csv | model=LR, variant=standard, epsilon=None
+baseline_accuracy_matrix | Cancer Risk/LR | test_accuracy_exported | 0.85 | Attack/MIA_Shokri/results_unit_ball/CANCER_RISK/CANCER_RISK_results.csv | model=LR, variant=standard, epsilon=None
+baseline_accuracy_matrix | Cancer Risk/LR | train_accuracy_exported | 0.859166666667 | Attack/MIA_Shokri/results_unit_ball/CANCER_RISK/CANCER_RISK_results.csv | model=LR, variant=standard, epsilon=None
 baseline_accuracy_matrix | Cancer Risk/LR | train_test_gap_exported | 0.00916666666667 | derived | train_accuracy_exported - test_accuracy_exported
 baseline_accuracy_matrix | Cancer Risk/GNB | test_accuracy | 0.83 | CANCER_RISK/GaussianNB/output/std_gnb_report.json | accuracy
 baseline_accuracy_matrix | Cancer Risk/GNB | train_accuracy | 0.83 | CANCER_RISK/GaussianNB/output/std_gnb_report.json | train_accuracy
@@ -167,8 +167,8 @@ baseline_accuracy_matrix | Cancer Risk/GNB | train_test_gap_exported | 0 | deriv
 baseline_accuracy_matrix | Cancer Risk/SVM | test_accuracy | 0.883333333333 | CANCER_RISK/SVM/output/std_svm_report.json | accuracy
 baseline_accuracy_matrix | Cancer Risk/SVM | train_accuracy | 0.890833333333 | CANCER_RISK/SVM/output/std_svm_report.json | train_accuracy
 baseline_accuracy_matrix | Cancer Risk/SVM | train_test_gap | 0.0075 | derived | train_accuracy - test_accuracy
-baseline_accuracy_matrix | Cancer Risk/SVM | test_accuracy_exported | 0.883333333333 | Attack/MIA_Shokri/results/CANCER_RISK/CANCER_RISK_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_accuracy_matrix | Cancer Risk/SVM | train_accuracy_exported | 0.890833333333 | Attack/MIA_Shokri/results/CANCER_RISK/CANCER_RISK_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_accuracy_matrix | Cancer Risk/SVM | test_accuracy_exported | 0.883333333333 | Attack/MIA_Shokri/results_unit_ball/CANCER_RISK/CANCER_RISK_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_accuracy_matrix | Cancer Risk/SVM | train_accuracy_exported | 0.890833333333 | Attack/MIA_Shokri/results_unit_ball/CANCER_RISK/CANCER_RISK_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_accuracy_matrix | Cancer Risk/SVM | train_test_gap_exported | 0.0075 | derived | train_accuracy_exported - test_accuracy_exported
 baseline_accuracy_matrix | Cancer Risk/DNN | test_accuracy | 0.883222222222 | CANCER_RISK/DNN/output/std_dnn_report.json | accuracy
 baseline_accuracy_matrix | Cancer Risk/DNN | train_accuracy | 0.90475 | CANCER_RISK/DNN/output/std_dnn_report.json | train_accuracy
@@ -185,8 +185,8 @@ baseline_accuracy_matrix | Kidney Stone/RF | train_test_gap_exported | 0.0065625
 baseline_accuracy_matrix | Kidney Stone/LR | test_accuracy | 0.9225 | KIDNEY_STONE/LR/output/std_lr_report.json | accuracy
 baseline_accuracy_matrix | Kidney Stone/LR | train_accuracy | 0.925625 | KIDNEY_STONE/LR/output/std_lr_report.json | train_accuracy
 baseline_accuracy_matrix | Kidney Stone/LR | train_test_gap | 0.003125 | derived | train_accuracy - test_accuracy
-baseline_accuracy_matrix | Kidney Stone/LR | test_accuracy_exported | 0.9225 | Attack/MIA_Shokri/results/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=LR, variant=standard, epsilon=None
-baseline_accuracy_matrix | Kidney Stone/LR | train_accuracy_exported | 0.925625 | Attack/MIA_Shokri/results/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=LR, variant=standard, epsilon=None
+baseline_accuracy_matrix | Kidney Stone/LR | test_accuracy_exported | 0.9225 | Attack/MIA_Shokri/results_unit_ball/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=LR, variant=standard, epsilon=None
+baseline_accuracy_matrix | Kidney Stone/LR | train_accuracy_exported | 0.925625 | Attack/MIA_Shokri/results_unit_ball/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=LR, variant=standard, epsilon=None
 baseline_accuracy_matrix | Kidney Stone/LR | train_test_gap_exported | 0.003125 | derived | train_accuracy_exported - test_accuracy_exported
 baseline_accuracy_matrix | Kidney Stone/GNB | test_accuracy | 0.89 | KIDNEY_STONE/GaussianNB/output/std_gnb_report.json | accuracy
 baseline_accuracy_matrix | Kidney Stone/GNB | train_accuracy | 0.8996875 | KIDNEY_STONE/GaussianNB/output/std_gnb_report.json | train_accuracy
@@ -197,8 +197,8 @@ baseline_accuracy_matrix | Kidney Stone/GNB | train_test_gap_exported | 0.009687
 baseline_accuracy_matrix | Kidney Stone/SVM | test_accuracy | 0.9325 | KIDNEY_STONE/SVM/output/std_svm_report.json | accuracy
 baseline_accuracy_matrix | Kidney Stone/SVM | train_accuracy | 0.9534375 | KIDNEY_STONE/SVM/output/std_svm_report.json | train_accuracy
 baseline_accuracy_matrix | Kidney Stone/SVM | train_test_gap | 0.0209375 | derived | train_accuracy - test_accuracy
-baseline_accuracy_matrix | Kidney Stone/SVM | test_accuracy_exported | 0.9325 | Attack/MIA_Shokri/results/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_accuracy_matrix | Kidney Stone/SVM | train_accuracy_exported | 0.9534375 | Attack/MIA_Shokri/results/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_accuracy_matrix | Kidney Stone/SVM | test_accuracy_exported | 0.9325 | Attack/MIA_Shokri/results_unit_ball/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_accuracy_matrix | Kidney Stone/SVM | train_accuracy_exported | 0.9534375 | Attack/MIA_Shokri/results_unit_ball/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_accuracy_matrix | Kidney Stone/SVM | train_test_gap_exported | 0.0209375 | derived | train_accuracy_exported - test_accuracy_exported
 baseline_accuracy_matrix | Kidney Stone/DNN | test_accuracy | 0.97275 | KIDNEY_STONE/DNN/output/std_dnn_report.json | accuracy
 baseline_accuracy_matrix | Kidney Stone/DNN | train_accuracy | 0.994 | KIDNEY_STONE/DNN/output/std_dnn_report.json | train_accuracy
@@ -215,8 +215,8 @@ baseline_accuracy_matrix | Lung Cancer/RF | train_test_gap_exported | 0 | derive
 baseline_accuracy_matrix | Lung Cancer/LR | test_accuracy | 1 | LUNG_CANCER/LR/output/std_lr_report.json | accuracy
 baseline_accuracy_matrix | Lung Cancer/LR | train_accuracy | 1 | LUNG_CANCER/LR/output/std_lr_report.json | train_accuracy
 baseline_accuracy_matrix | Lung Cancer/LR | train_test_gap | 0 | derived | train_accuracy - test_accuracy
-baseline_accuracy_matrix | Lung Cancer/LR | test_accuracy_exported | 1 | Attack/MIA_Shokri/results/LUNG_CANCER/LUNG_CANCER_results.csv | model=LR, variant=standard, epsilon=None
-baseline_accuracy_matrix | Lung Cancer/LR | train_accuracy_exported | 1 | Attack/MIA_Shokri/results/LUNG_CANCER/LUNG_CANCER_results.csv | model=LR, variant=standard, epsilon=None
+baseline_accuracy_matrix | Lung Cancer/LR | test_accuracy_exported | 1 | Attack/MIA_Shokri/results_unit_ball/LUNG_CANCER/LUNG_CANCER_results.csv | model=LR, variant=standard, epsilon=None
+baseline_accuracy_matrix | Lung Cancer/LR | train_accuracy_exported | 1 | Attack/MIA_Shokri/results_unit_ball/LUNG_CANCER/LUNG_CANCER_results.csv | model=LR, variant=standard, epsilon=None
 baseline_accuracy_matrix | Lung Cancer/LR | train_test_gap_exported | 0 | derived | train_accuracy_exported - test_accuracy_exported
 baseline_accuracy_matrix | Lung Cancer/GNB | test_accuracy | 0.8931 | LUNG_CANCER/GaussianNB/output/std_gnb_report.json | accuracy
 baseline_accuracy_matrix | Lung Cancer/GNB | train_accuracy | 0.890625 | LUNG_CANCER/GaussianNB/output/std_gnb_report.json | train_accuracy
@@ -227,8 +227,8 @@ baseline_accuracy_matrix | Lung Cancer/GNB | train_test_gap_exported | -0.002475
 baseline_accuracy_matrix | Lung Cancer/SVM | test_accuracy | 1 | LUNG_CANCER/SVM/output/std_svm_report.json | accuracy
 baseline_accuracy_matrix | Lung Cancer/SVM | train_accuracy | 1 | LUNG_CANCER/SVM/output/std_svm_report.json | train_accuracy
 baseline_accuracy_matrix | Lung Cancer/SVM | train_test_gap | 0 | derived | train_accuracy - test_accuracy
-baseline_accuracy_matrix | Lung Cancer/SVM | test_accuracy_exported | 1 | Attack/MIA_Shokri/results/LUNG_CANCER/LUNG_CANCER_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_accuracy_matrix | Lung Cancer/SVM | train_accuracy_exported | 1 | Attack/MIA_Shokri/results/LUNG_CANCER/LUNG_CANCER_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_accuracy_matrix | Lung Cancer/SVM | test_accuracy_exported | 1 | Attack/MIA_Shokri/results_unit_ball/LUNG_CANCER/LUNG_CANCER_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_accuracy_matrix | Lung Cancer/SVM | train_accuracy_exported | 1 | Attack/MIA_Shokri/results_unit_ball/LUNG_CANCER/LUNG_CANCER_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_accuracy_matrix | Lung Cancer/SVM | train_test_gap_exported | 0 | derived | train_accuracy_exported - test_accuracy_exported
 baseline_accuracy_matrix | Lung Cancer/DNN | test_accuracy | 1 | LUNG_CANCER/DNN/output/std_dnn_report.json | accuracy
 baseline_accuracy_matrix | Lung Cancer/DNN | train_accuracy | 1 | LUNG_CANCER/DNN/output/std_dnn_report.json | train_accuracy
@@ -245,8 +245,8 @@ baseline_accuracy_matrix | Diabetes/RF | train_test_gap_exported | 0.00369939644
 baseline_accuracy_matrix | Diabetes/LR | test_accuracy | 0.745526557748 | DIABETES/LR/output/std_lr_report.json | accuracy
 baseline_accuracy_matrix | Diabetes/LR | train_accuracy | 0.747599596838 | DIABETES/LR/output/std_lr_report.json | train_accuracy
 baseline_accuracy_matrix | Diabetes/LR | train_test_gap | 0.00207303909029 | derived | train_accuracy - test_accuracy
-baseline_accuracy_matrix | Diabetes/LR | test_accuracy_exported | 0.745526557748 | Attack/MIA_Shokri/results/DIABETES/DIABETES_results.csv | model=LR, variant=standard, epsilon=None
-baseline_accuracy_matrix | Diabetes/LR | train_accuracy_exported | 0.747599596838 | Attack/MIA_Shokri/results/DIABETES/DIABETES_results.csv | model=LR, variant=standard, epsilon=None
+baseline_accuracy_matrix | Diabetes/LR | test_accuracy_exported | 0.745526557748 | Attack/MIA_Shokri/results_unit_ball/DIABETES/DIABETES_results.csv | model=LR, variant=standard, epsilon=None
+baseline_accuracy_matrix | Diabetes/LR | train_accuracy_exported | 0.747599596838 | Attack/MIA_Shokri/results_unit_ball/DIABETES/DIABETES_results.csv | model=LR, variant=standard, epsilon=None
 baseline_accuracy_matrix | Diabetes/LR | train_test_gap_exported | 0.00207303909029 | derived | train_accuracy_exported - test_accuracy_exported
 baseline_accuracy_matrix | Diabetes/GNB | test_accuracy | 0.71532640215 | DIABETES/GaussianNB/output/std_gnb_report.json | accuracy
 baseline_accuracy_matrix | Diabetes/GNB | train_accuracy | 0.719714250349 | DIABETES/GaussianNB/output/std_gnb_report.json | train_accuracy
@@ -257,8 +257,8 @@ baseline_accuracy_matrix | Diabetes/GNB | train_test_gap_exported | 0.0043878481
 baseline_accuracy_matrix | Diabetes/SVM | test_accuracy | 0.74757762218 | DIABETES/SVM/output/std_svm_report.json | accuracy
 baseline_accuracy_matrix | Diabetes/SVM | train_accuracy | 0.754513465245 | DIABETES/SVM/output/std_svm_report.json | train_accuracy
 baseline_accuracy_matrix | Diabetes/SVM | train_test_gap | 0.0069358430652 | derived | train_accuracy - test_accuracy
-baseline_accuracy_matrix | Diabetes/SVM | test_accuracy_exported | 0.74757762218 | Attack/MIA_Shokri/results/DIABETES/DIABETES_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_accuracy_matrix | Diabetes/SVM | train_accuracy_exported | 0.754513465245 | Attack/MIA_Shokri/results/DIABETES/DIABETES_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_accuracy_matrix | Diabetes/SVM | test_accuracy_exported | 0.74757762218 | Attack/MIA_Shokri/results_unit_ball/DIABETES/DIABETES_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_accuracy_matrix | Diabetes/SVM | train_accuracy_exported | 0.754513465245 | Attack/MIA_Shokri/results_unit_ball/DIABETES/DIABETES_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_accuracy_matrix | Diabetes/SVM | train_test_gap_exported | 0.0069358430652 | derived | train_accuracy_exported - test_accuracy_exported
 baseline_accuracy_matrix | Diabetes/DNN | test_accuracy | 0.751241247613 | DIABETES/DNN/output/std_dnn_report.json | accuracy
 baseline_accuracy_matrix | Diabetes/DNN | train_accuracy | 0.759195798631 | DIABETES/DNN/output/std_dnn_report.json | train_accuracy
@@ -276,8 +276,8 @@ baseline_leakage_all_pairs | Gallstone/RF | lira_tpr_at_1pct | 0.161699346405 | 
 baseline_leakage_all_pairs | Gallstone/RF | lira_tpr_at_1pct_std | 0.0612542101451 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_results.csv | model=RF, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Gallstone/LR | yeom_advantage | -0.0681985294118 | Attack/MIA_YEOM/results/GALLSTONE/GALLSTONE_mia_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Gallstone/LR | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/GALLSTONE/GALLSTONE_mia_results.csv | model=LR, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Gallstone/LR | shokri_auc | 0.489353553922 | Attack/MIA_Shokri/results/GALLSTONE/GALLSTONE_results.csv | model=LR, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Gallstone/LR | shokri_auc_std | 0.0341941144736 | Attack/MIA_Shokri/results/GALLSTONE/GALLSTONE_results.csv | model=LR, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Gallstone/LR | shokri_auc | 0.508273080065 | Attack/MIA_Shokri/results_unit_ball/GALLSTONE/GALLSTONE_results.csv | model=LR, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Gallstone/LR | shokri_auc_std | 0.0329353924242 | Attack/MIA_Shokri/results_unit_ball/GALLSTONE/GALLSTONE_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Gallstone/LR | lira_auc | 0.615077614379 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Gallstone/LR | lira_auc_std | 0.01787190196 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Gallstone/LR | lira_tpr_at_1pct | 0.0218300653595 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_results.csv | model=LR, variant=standard, epsilon=None
@@ -292,8 +292,8 @@ baseline_leakage_all_pairs | Gallstone/GNB | lira_tpr_at_1pct | 0.00562091503268
 baseline_leakage_all_pairs | Gallstone/GNB | lira_tpr_at_1pct_std | 0.00315084203744 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_results.csv | model=GNB, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Gallstone/SVM | yeom_advantage | 0.0456495098039 | Attack/MIA_YEOM/results/GALLSTONE/GALLSTONE_mia_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Gallstone/SVM | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/GALLSTONE/GALLSTONE_mia_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Gallstone/SVM | shokri_auc | 0.538033088235 | Attack/MIA_Shokri/results/GALLSTONE/GALLSTONE_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Gallstone/SVM | shokri_auc_std | 0.0061034640791 | Attack/MIA_Shokri/results/GALLSTONE/GALLSTONE_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Gallstone/SVM | shokri_auc | 0.549144199346 | Attack/MIA_Shokri/results_unit_ball/GALLSTONE/GALLSTONE_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Gallstone/SVM | shokri_auc_std | 0.026267476552 | Attack/MIA_Shokri/results_unit_ball/GALLSTONE/GALLSTONE_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Gallstone/SVM | lira_auc | 0.773374183007 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Gallstone/SVM | lira_auc_std | 0.0123175455021 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Gallstone/SVM | lira_tpr_at_1pct | 0.177254901961 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_results.csv | model=SVM, variant=standard, epsilon=None
@@ -316,8 +316,8 @@ baseline_leakage_all_pairs | Breast Cancer/RF | lira_tpr_at_1pct | 0.02109890109
 baseline_leakage_all_pairs | Breast Cancer/RF | lira_tpr_at_1pct_std | 0.0202277417038 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=RF, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Breast Cancer/LR | yeom_advantage | 0.0147484094853 | Attack/MIA_YEOM/results/BCP/BCP_mia_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Breast Cancer/LR | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/BCP/BCP_mia_results.csv | model=LR, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Breast Cancer/LR | shokri_auc | 0.51582867425 | Attack/MIA_Shokri/results/BCP/BCP_results.csv | model=LR, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Breast Cancer/LR | shokri_auc_std | 0.0293453428827 | Attack/MIA_Shokri/results/BCP/BCP_results.csv | model=LR, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Breast Cancer/LR | shokri_auc | 0.503802454855 | Attack/MIA_Shokri/results_unit_ball/BCP/BCP_results.csv | model=LR, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Breast Cancer/LR | shokri_auc_std | 0.0302573568623 | Attack/MIA_Shokri/results_unit_ball/BCP/BCP_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Breast Cancer/LR | lira_auc | 0.537232825654 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Breast Cancer/LR | lira_auc_std | 0.0272451649622 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Breast Cancer/LR | lira_tpr_at_1pct | 0.0427106227106 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=LR, variant=standard, epsilon=None
@@ -332,8 +332,8 @@ baseline_leakage_all_pairs | Breast Cancer/GNB | lira_tpr_at_1pct | 0.0367765567
 baseline_leakage_all_pairs | Breast Cancer/GNB | lira_tpr_at_1pct_std | 0.00888110327367 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=GNB, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Breast Cancer/SVM | yeom_advantage | 0.0279352226721 | Attack/MIA_YEOM/results/BCP/BCP_mia_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Breast Cancer/SVM | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/BCP/BCP_mia_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Breast Cancer/SVM | shokri_auc | 0.580619176145 | Attack/MIA_Shokri/results/BCP/BCP_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Breast Cancer/SVM | shokri_auc_std | 0.0116972521799 | Attack/MIA_Shokri/results/BCP/BCP_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Breast Cancer/SVM | shokri_auc | 0.576228070175 | Attack/MIA_Shokri/results_unit_ball/BCP/BCP_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Breast Cancer/SVM | shokri_auc_std | 0.0211852439809 | Attack/MIA_Shokri/results_unit_ball/BCP/BCP_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Breast Cancer/SVM | lira_auc | 0.616760490971 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Breast Cancer/SVM | lira_auc_std | 0.0226721426381 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Breast Cancer/SVM | lira_tpr_at_1pct | 0.0944322344322 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=SVM, variant=standard, epsilon=None
@@ -356,8 +356,8 @@ baseline_leakage_all_pairs | Cancer Risk/RF | lira_tpr_at_1pct | 0.0291944444444
 baseline_leakage_all_pairs | Cancer Risk/RF | lira_tpr_at_1pct_std | 0.00947580577374 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_results.csv | model=RF, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Cancer Risk/LR | yeom_advantage | 0.005 | Attack/MIA_YEOM/results/CANCER_RISK/CANCER_RISK_mia_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Cancer Risk/LR | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/CANCER_RISK/CANCER_RISK_mia_results.csv | model=LR, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Cancer Risk/LR | shokri_auc | 0.502150277778 | Attack/MIA_Shokri/results/CANCER_RISK/CANCER_RISK_results.csv | model=LR, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Cancer Risk/LR | shokri_auc_std | 0.0163400214458 | Attack/MIA_Shokri/results/CANCER_RISK/CANCER_RISK_results.csv | model=LR, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Cancer Risk/LR | shokri_auc | 0.497890601852 | Attack/MIA_Shokri/results_unit_ball/CANCER_RISK/CANCER_RISK_results.csv | model=LR, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Cancer Risk/LR | shokri_auc_std | 0.0155886254287 | Attack/MIA_Shokri/results_unit_ball/CANCER_RISK/CANCER_RISK_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Cancer Risk/LR | lira_auc | 0.51709712963 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Cancer Risk/LR | lira_auc_std | 0.0184004142225 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Cancer Risk/LR | lira_tpr_at_1pct | 0.0163333333333 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_results.csv | model=LR, variant=standard, epsilon=None
@@ -372,8 +372,8 @@ baseline_leakage_all_pairs | Cancer Risk/GNB | lira_tpr_at_1pct | 0.010555555555
 baseline_leakage_all_pairs | Cancer Risk/GNB | lira_tpr_at_1pct_std | 0.00480804367187 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_results.csv | model=GNB, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Cancer Risk/SVM | yeom_advantage | 0.0133333333333 | Attack/MIA_YEOM/results/CANCER_RISK/CANCER_RISK_mia_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Cancer Risk/SVM | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/CANCER_RISK/CANCER_RISK_mia_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Cancer Risk/SVM | shokri_auc | 0.522041111111 | Attack/MIA_Shokri/results/CANCER_RISK/CANCER_RISK_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Cancer Risk/SVM | shokri_auc_std | 0.0146924907229 | Attack/MIA_Shokri/results/CANCER_RISK/CANCER_RISK_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Cancer Risk/SVM | shokri_auc | 0.520417407407 | Attack/MIA_Shokri/results_unit_ball/CANCER_RISK/CANCER_RISK_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Cancer Risk/SVM | shokri_auc_std | 0.0184303627629 | Attack/MIA_Shokri/results_unit_ball/CANCER_RISK/CANCER_RISK_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Cancer Risk/SVM | lira_auc | 0.617779814815 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Cancer Risk/SVM | lira_auc_std | 0.0128027394456 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Cancer Risk/SVM | lira_tpr_at_1pct | 0.0228888888889 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_results.csv | model=SVM, variant=standard, epsilon=None
@@ -396,8 +396,8 @@ baseline_leakage_all_pairs | Kidney Stone/RF | lira_tpr_at_1pct | 0.014916666666
 baseline_leakage_all_pairs | Kidney Stone/RF | lira_tpr_at_1pct_std | 0.00436601259414 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_results.csv | model=RF, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Kidney Stone/LR | yeom_advantage | 0.0178125 | Attack/MIA_YEOM/results/KIDNEY_STONE/KIDNEY_STONE_mia_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Kidney Stone/LR | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/KIDNEY_STONE/KIDNEY_STONE_mia_results.csv | model=LR, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Kidney Stone/LR | shokri_auc | 0.499749654948 | Attack/MIA_Shokri/results/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=LR, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Kidney Stone/LR | shokri_auc_std | 0.0113536734238 | Attack/MIA_Shokri/results/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=LR, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Kidney Stone/LR | shokri_auc | 0.500427727865 | Attack/MIA_Shokri/results_unit_ball/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=LR, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Kidney Stone/LR | shokri_auc_std | 0.0122360451966 | Attack/MIA_Shokri/results_unit_ball/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Kidney Stone/LR | lira_auc | 0.5078640625 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Kidney Stone/LR | lira_auc_std | 0.00977009427002 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Kidney Stone/LR | lira_tpr_at_1pct | 0.0161979166667 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_results.csv | model=LR, variant=standard, epsilon=None
@@ -412,8 +412,8 @@ baseline_leakage_all_pairs | Kidney Stone/GNB | lira_tpr_at_1pct | 0.00766666666
 baseline_leakage_all_pairs | Kidney Stone/GNB | lira_tpr_at_1pct_std | 0.00140157401596 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_results.csv | model=GNB, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Kidney Stone/SVM | yeom_advantage | 0.055 | Attack/MIA_YEOM/results/KIDNEY_STONE/KIDNEY_STONE_mia_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Kidney Stone/SVM | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/KIDNEY_STONE/KIDNEY_STONE_mia_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Kidney Stone/SVM | shokri_auc | 0.537765709635 | Attack/MIA_Shokri/results/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Kidney Stone/SVM | shokri_auc_std | 0.0105814307796 | Attack/MIA_Shokri/results/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Kidney Stone/SVM | shokri_auc | 0.535043938802 | Attack/MIA_Shokri/results_unit_ball/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Kidney Stone/SVM | shokri_auc_std | 0.00869072316845 | Attack/MIA_Shokri/results_unit_ball/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Kidney Stone/SVM | lira_auc | 0.600350429687 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Kidney Stone/SVM | lira_auc_std | 0.00873251952654 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Kidney Stone/SVM | lira_tpr_at_1pct | 0.0556145833333 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_results.csv | model=SVM, variant=standard, epsilon=None
@@ -436,8 +436,8 @@ baseline_leakage_all_pairs | Lung Cancer/RF | lira_tpr_at_1pct | 0.00996 | Attac
 baseline_leakage_all_pairs | Lung Cancer/RF | lira_tpr_at_1pct_std | 0.00112171000412 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_results.csv | model=RF, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Lung Cancer/LR | yeom_advantage | -0.00345 | Attack/MIA_YEOM/results/LUNG_CANCER/LUNG_CANCER_mia_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Lung Cancer/LR | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/LUNG_CANCER/LUNG_CANCER_mia_results.csv | model=LR, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Lung Cancer/LR | shokri_auc | 0.500501571417 | Attack/MIA_Shokri/results/LUNG_CANCER/LUNG_CANCER_results.csv | model=LR, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Lung Cancer/LR | shokri_auc_std | 0.00315696303177 | Attack/MIA_Shokri/results/LUNG_CANCER/LUNG_CANCER_results.csv | model=LR, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Lung Cancer/LR | shokri_auc | 0.499609416 | Attack/MIA_Shokri/results_unit_ball/LUNG_CANCER/LUNG_CANCER_results.csv | model=LR, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Lung Cancer/LR | shokri_auc_std | 0.00426312730207 | Attack/MIA_Shokri/results_unit_ball/LUNG_CANCER/LUNG_CANCER_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Lung Cancer/LR | lira_auc | 0.499681853958 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Lung Cancer/LR | lira_auc_std | 0.00321404813411 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Lung Cancer/LR | lira_tpr_at_1pct | 0.00960083333333 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_results.csv | model=LR, variant=standard, epsilon=None
@@ -452,8 +452,8 @@ baseline_leakage_all_pairs | Lung Cancer/GNB | lira_tpr_at_1pct | 0.011653333333
 baseline_leakage_all_pairs | Lung Cancer/GNB | lira_tpr_at_1pct_std | 0.00110741315185 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_results.csv | model=GNB, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Lung Cancer/SVM | yeom_advantage | 0.00015 | Attack/MIA_YEOM/results/LUNG_CANCER/LUNG_CANCER_mia_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Lung Cancer/SVM | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/LUNG_CANCER/LUNG_CANCER_mia_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Lung Cancer/SVM | shokri_auc | 0.498062751 | Attack/MIA_Shokri/results/LUNG_CANCER/LUNG_CANCER_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Lung Cancer/SVM | shokri_auc_std | 0.00195221474377 | Attack/MIA_Shokri/results/LUNG_CANCER/LUNG_CANCER_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Lung Cancer/SVM | shokri_auc | 0.500587858833 | Attack/MIA_Shokri/results_unit_ball/LUNG_CANCER/LUNG_CANCER_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Lung Cancer/SVM | shokri_auc_std | 0.00247354586616 | Attack/MIA_Shokri/results_unit_ball/LUNG_CANCER/LUNG_CANCER_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Lung Cancer/SVM | lira_auc | 0.500421056917 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Lung Cancer/SVM | lira_auc_std | 0.00284045249533 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Lung Cancer/SVM | lira_tpr_at_1pct | 0.0101266666667 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_results.csv | model=SVM, variant=standard, epsilon=None
@@ -476,8 +476,8 @@ baseline_leakage_all_pairs | Diabetes/RF | lira_tpr_at_1pct | 0.00961457983367 |
 baseline_leakage_all_pairs | Diabetes/RF | lira_tpr_at_1pct_std | 0.000824341336995 | Attack/LiRA/results/DIABETES/DIABETES_lira_results.csv | model=RF, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Diabetes/LR | yeom_advantage | 0.0036235788034 | Attack/MIA_YEOM/results/DIABETES/DIABETES_mia_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Diabetes/LR | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/DIABETES/DIABETES_mia_results.csv | model=LR, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Diabetes/LR | shokri_auc | 0.500155149956 | Attack/MIA_Shokri/results/DIABETES/DIABETES_results.csv | model=LR, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Diabetes/LR | shokri_auc_std | 0.00225552962117 | Attack/MIA_Shokri/results/DIABETES/DIABETES_results.csv | model=LR, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Diabetes/LR | shokri_auc | 0.500387563309 | Attack/MIA_Shokri/results_unit_ball/DIABETES/DIABETES_results.csv | model=LR, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Diabetes/LR | shokri_auc_std | 0.00231307453398 | Attack/MIA_Shokri/results_unit_ball/DIABETES/DIABETES_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Diabetes/LR | lira_auc | 0.500792349273 | Attack/LiRA/results/DIABETES/DIABETES_lira_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Diabetes/LR | lira_auc_std | 0.00317559126892 | Attack/LiRA/results/DIABETES/DIABETES_lira_results.csv | model=LR, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Diabetes/LR | lira_tpr_at_1pct | 0.00970476072593 | Attack/LiRA/results/DIABETES/DIABETES_lira_results.csv | model=LR, variant=standard, epsilon=None
@@ -492,8 +492,8 @@ baseline_leakage_all_pairs | Diabetes/GNB | lira_tpr_at_1pct | 0.0101751159679 |
 baseline_leakage_all_pairs | Diabetes/GNB | lira_tpr_at_1pct_std | 0.000903017959172 | Attack/LiRA/results/DIABETES/DIABETES_lira_results.csv | model=GNB, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Diabetes/SVM | yeom_advantage | 0.00854294960901 | Attack/MIA_YEOM/results/DIABETES/DIABETES_mia_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Diabetes/SVM | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/DIABETES/DIABETES_mia_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Diabetes/SVM | shokri_auc | 0.513074706247 | Attack/MIA_Shokri/results/DIABETES/DIABETES_results.csv | model=SVM, variant=standard, epsilon=None
-baseline_leakage_all_pairs | Diabetes/SVM | shokri_auc_std | 0.00311648870298 | Attack/MIA_Shokri/results/DIABETES/DIABETES_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Diabetes/SVM | shokri_auc | 0.513098807023 | Attack/MIA_Shokri/results_unit_ball/DIABETES/DIABETES_results.csv | model=SVM, variant=standard, epsilon=None
+baseline_leakage_all_pairs | Diabetes/SVM | shokri_auc_std | 0.00218962201554 | Attack/MIA_Shokri/results_unit_ball/DIABETES/DIABETES_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Diabetes/SVM | lira_auc | 0.566240330652 | Attack/LiRA/results/DIABETES/DIABETES_lira_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Diabetes/SVM | lira_auc_std | 0.0010276411792 | Attack/LiRA/results/DIABETES/DIABETES_lira_results.csv | model=SVM, variant=standard, epsilon=None
 baseline_leakage_all_pairs | Diabetes/SVM | lira_tpr_at_1pct | 0.0283875302813 | Attack/LiRA/results/DIABETES/DIABETES_lira_results.csv | model=SVM, variant=standard, epsilon=None
@@ -568,8 +568,8 @@ residual_leakage_eps1 | Gallstone/RF | ci_excludes_random | yes | derived | ci_l
 residual_leakage_eps1 | Gallstone/RF | epsilon | 1 | analysis/src/config.py | EPS_TARGET
 residual_leakage_eps1 | Gallstone/LR | yeom_advantage | -0.0367647058824 | Attack/MIA_YEOM/results/GALLSTONE/GALLSTONE_mia_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Gallstone/LR | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/GALLSTONE/GALLSTONE_mia_results.csv | model=LR, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Gallstone/LR | shokri_auc | 0.497765522876 | Attack/MIA_Shokri/results/GALLSTONE/GALLSTONE_results.csv | model=LR, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Gallstone/LR | shokri_auc_std | 0.0304302729806 | Attack/MIA_Shokri/results/GALLSTONE/GALLSTONE_results.csv | model=LR, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Gallstone/LR | shokri_auc | 0.492755310458 | Attack/MIA_Shokri/results_unit_ball/GALLSTONE/GALLSTONE_results.csv | model=LR, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Gallstone/LR | shokri_auc_std | 0.0469902224919 | Attack/MIA_Shokri/results_unit_ball/GALLSTONE/GALLSTONE_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Gallstone/LR | lira_auc | 0.494299428105 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Gallstone/LR | lira_auc_std | 0.0426514648534 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Gallstone/LR | lira_tpr_at_1pct | 0.0149019607843 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_runs.csv | variant=dp, epsilon=1.0, exact run outcomes
@@ -602,8 +602,8 @@ residual_leakage_eps1 | Gallstone/GNB | ci_excludes_random | yes | derived | ci_
 residual_leakage_eps1 | Gallstone/GNB | epsilon | 1 | analysis/src/config.py | EPS_TARGET
 residual_leakage_eps1 | Gallstone/SVM | yeom_advantage | 0.0885416666667 | Attack/MIA_YEOM/results/GALLSTONE/GALLSTONE_mia_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Gallstone/SVM | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/GALLSTONE/GALLSTONE_mia_results.csv | model=SVM, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Gallstone/SVM | shokri_auc | 0.514682393791 | Attack/MIA_Shokri/results/GALLSTONE/GALLSTONE_results.csv | model=SVM, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Gallstone/SVM | shokri_auc_std | 0.045512425824 | Attack/MIA_Shokri/results/GALLSTONE/GALLSTONE_results.csv | model=SVM, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Gallstone/SVM | shokri_auc | 0.514682393791 | Attack/MIA_Shokri/results_unit_ball/GALLSTONE/GALLSTONE_results.csv | model=SVM, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Gallstone/SVM | shokri_auc_std | 0.045512425824 | Attack/MIA_Shokri/results_unit_ball/GALLSTONE/GALLSTONE_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Gallstone/SVM | lira_auc | 0.498133169935 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Gallstone/SVM | lira_auc_std | 0.0334872445914 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Gallstone/SVM | lira_tpr_at_1pct | 0.0120261437908 | Attack/LiRA/results/GALLSTONE/GALLSTONE_lira_runs.csv | variant=dp, epsilon=1.0, exact run outcomes
@@ -653,8 +653,8 @@ residual_leakage_eps1 | Breast Cancer/RF | ci_excludes_random | no | derived | c
 residual_leakage_eps1 | Breast Cancer/RF | epsilon | 1 | analysis/src/config.py | EPS_TARGET
 residual_leakage_eps1 | Breast Cancer/LR | yeom_advantage | 0.0258723732408 | Attack/MIA_YEOM/results/BCP/BCP_mia_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Breast Cancer/LR | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/BCP/BCP_mia_results.csv | model=LR, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Breast Cancer/LR | shokri_auc | 0.508006233533 | Attack/MIA_Shokri/results/BCP/BCP_results.csv | model=LR, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Breast Cancer/LR | shokri_auc_std | 0.0264206654189 | Attack/MIA_Shokri/results/BCP/BCP_results.csv | model=LR, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Breast Cancer/LR | shokri_auc | 0.502865497076 | Attack/MIA_Shokri/results_unit_ball/BCP/BCP_results.csv | model=LR, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Breast Cancer/LR | shokri_auc_std | 0.0304687128343 | Attack/MIA_Shokri/results_unit_ball/BCP/BCP_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Breast Cancer/LR | lira_auc | 0.485953987533 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Breast Cancer/LR | lira_auc_std | 0.0321345440535 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Breast Cancer/LR | lira_tpr_at_1pct | 0.0136263736264 | Attack/LiRA/results/BCP/BCP_lira_runs.csv | variant=dp, epsilon=1.0, exact run outcomes
@@ -687,8 +687,8 @@ residual_leakage_eps1 | Breast Cancer/GNB | ci_excludes_random | yes | derived |
 residual_leakage_eps1 | Breast Cancer/GNB | epsilon | 1 | analysis/src/config.py | EPS_TARGET
 residual_leakage_eps1 | Breast Cancer/SVM | yeom_advantage | -0.0179679969154 | Attack/MIA_YEOM/results/BCP/BCP_mia_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Breast Cancer/SVM | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/BCP/BCP_mia_results.csv | model=SVM, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Breast Cancer/SVM | shokri_auc | 0.492835935994 | Attack/MIA_Shokri/results/BCP/BCP_results.csv | model=SVM, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Breast Cancer/SVM | shokri_auc_std | 0.0378003584816 | Attack/MIA_Shokri/results/BCP/BCP_results.csv | model=SVM, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Breast Cancer/SVM | shokri_auc | 0.492835935994 | Attack/MIA_Shokri/results_unit_ball/BCP/BCP_results.csv | model=SVM, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Breast Cancer/SVM | shokri_auc_std | 0.0378003584816 | Attack/MIA_Shokri/results_unit_ball/BCP/BCP_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Breast Cancer/SVM | lira_auc | 0.495720712037 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Breast Cancer/SVM | lira_auc_std | 0.0271040964102 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Breast Cancer/SVM | lira_tpr_at_1pct | 0.0205128205128 | Attack/LiRA/results/BCP/BCP_lira_runs.csv | variant=dp, epsilon=1.0, exact run outcomes
@@ -738,8 +738,8 @@ residual_leakage_eps1 | Cancer Risk/RF | ci_excludes_random | no | derived | ci_
 residual_leakage_eps1 | Cancer Risk/RF | epsilon | 1 | analysis/src/config.py | EPS_TARGET
 residual_leakage_eps1 | Cancer Risk/LR | yeom_advantage | -0.0183333333333 | Attack/MIA_YEOM/results/CANCER_RISK/CANCER_RISK_mia_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Cancer Risk/LR | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/CANCER_RISK/CANCER_RISK_mia_results.csv | model=LR, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Cancer Risk/LR | shokri_auc | 0.499867268519 | Attack/MIA_Shokri/results/CANCER_RISK/CANCER_RISK_results.csv | model=LR, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Cancer Risk/LR | shokri_auc_std | 0.0171858614733 | Attack/MIA_Shokri/results/CANCER_RISK/CANCER_RISK_results.csv | model=LR, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Cancer Risk/LR | shokri_auc | 0.500680231481 | Attack/MIA_Shokri/results_unit_ball/CANCER_RISK/CANCER_RISK_results.csv | model=LR, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Cancer Risk/LR | shokri_auc_std | 0.0203277262612 | Attack/MIA_Shokri/results_unit_ball/CANCER_RISK/CANCER_RISK_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Cancer Risk/LR | lira_auc | 0.498658518519 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Cancer Risk/LR | lira_auc_std | 0.0197588368121 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Cancer Risk/LR | lira_tpr_at_1pct | 0.0146666666667 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_runs.csv | variant=dp, epsilon=1.0, exact run outcomes
@@ -772,8 +772,8 @@ residual_leakage_eps1 | Cancer Risk/GNB | ci_excludes_random | no | derived | ci
 residual_leakage_eps1 | Cancer Risk/GNB | epsilon | 1 | analysis/src/config.py | EPS_TARGET
 residual_leakage_eps1 | Cancer Risk/SVM | yeom_advantage | 0.00416666666667 | Attack/MIA_YEOM/results/CANCER_RISK/CANCER_RISK_mia_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Cancer Risk/SVM | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/CANCER_RISK/CANCER_RISK_mia_results.csv | model=SVM, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Cancer Risk/SVM | shokri_auc | 0.495815925926 | Attack/MIA_Shokri/results/CANCER_RISK/CANCER_RISK_results.csv | model=SVM, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Cancer Risk/SVM | shokri_auc_std | 0.014961393329 | Attack/MIA_Shokri/results/CANCER_RISK/CANCER_RISK_results.csv | model=SVM, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Cancer Risk/SVM | shokri_auc | 0.495815925926 | Attack/MIA_Shokri/results_unit_ball/CANCER_RISK/CANCER_RISK_results.csv | model=SVM, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Cancer Risk/SVM | shokri_auc_std | 0.014961393329 | Attack/MIA_Shokri/results_unit_ball/CANCER_RISK/CANCER_RISK_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Cancer Risk/SVM | lira_auc | 0.503005925926 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Cancer Risk/SVM | lira_auc_std | 0.016532543302 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Cancer Risk/SVM | lira_tpr_at_1pct | 0.0111666666667 | Attack/LiRA/results/CANCER_RISK/CANCER_RISK_lira_runs.csv | variant=dp, epsilon=1.0, exact run outcomes
@@ -823,8 +823,8 @@ residual_leakage_eps1 | Kidney Stone/RF | ci_excludes_random | yes | derived | c
 residual_leakage_eps1 | Kidney Stone/RF | epsilon | 1 | analysis/src/config.py | EPS_TARGET
 residual_leakage_eps1 | Kidney Stone/LR | yeom_advantage | 0.00125 | Attack/MIA_YEOM/results/KIDNEY_STONE/KIDNEY_STONE_mia_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Kidney Stone/LR | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/KIDNEY_STONE/KIDNEY_STONE_mia_results.csv | model=LR, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Kidney Stone/LR | shokri_auc | 0.499843417969 | Attack/MIA_Shokri/results/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=LR, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Kidney Stone/LR | shokri_auc_std | 0.0103192537364 | Attack/MIA_Shokri/results/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=LR, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Kidney Stone/LR | shokri_auc | 0.500361061198 | Attack/MIA_Shokri/results_unit_ball/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=LR, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Kidney Stone/LR | shokri_auc_std | 0.00880373929261 | Attack/MIA_Shokri/results_unit_ball/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Kidney Stone/LR | lira_auc | 0.498544401042 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Kidney Stone/LR | lira_auc_std | 0.0102391059365 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Kidney Stone/LR | lira_tpr_at_1pct | 0.01178125 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_runs.csv | variant=dp, epsilon=1.0, exact run outcomes
@@ -857,8 +857,8 @@ residual_leakage_eps1 | Kidney Stone/GNB | ci_excludes_random | yes | derived | 
 residual_leakage_eps1 | Kidney Stone/GNB | epsilon | 1 | analysis/src/config.py | EPS_TARGET
 residual_leakage_eps1 | Kidney Stone/SVM | yeom_advantage | 0.0096875 | Attack/MIA_YEOM/results/KIDNEY_STONE/KIDNEY_STONE_mia_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Kidney Stone/SVM | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/KIDNEY_STONE/KIDNEY_STONE_mia_results.csv | model=SVM, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Kidney Stone/SVM | shokri_auc | 0.502623554687 | Attack/MIA_Shokri/results/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=SVM, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Kidney Stone/SVM | shokri_auc_std | 0.0103675629884 | Attack/MIA_Shokri/results/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=SVM, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Kidney Stone/SVM | shokri_auc | 0.502623554687 | Attack/MIA_Shokri/results_unit_ball/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=SVM, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Kidney Stone/SVM | shokri_auc_std | 0.0103675629884 | Attack/MIA_Shokri/results_unit_ball/KIDNEY_STONE/KIDNEY_STONE_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Kidney Stone/SVM | lira_auc | 0.497846041667 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Kidney Stone/SVM | lira_auc_std | 0.0102694687512 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Kidney Stone/SVM | lira_tpr_at_1pct | 0.01034375 | Attack/LiRA/results/KIDNEY_STONE/KIDNEY_STONE_lira_runs.csv | variant=dp, epsilon=1.0, exact run outcomes
@@ -908,8 +908,8 @@ residual_leakage_eps1 | Lung Cancer/RF | ci_excludes_random | no | derived | ci_
 residual_leakage_eps1 | Lung Cancer/RF | epsilon | 1 | analysis/src/config.py | EPS_TARGET
 residual_leakage_eps1 | Lung Cancer/LR | yeom_advantage | 0.0035 | Attack/MIA_YEOM/results/LUNG_CANCER/LUNG_CANCER_mia_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Lung Cancer/LR | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/LUNG_CANCER/LUNG_CANCER_mia_results.csv | model=LR, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Lung Cancer/LR | shokri_auc | 0.500135619875 | Attack/MIA_Shokri/results/LUNG_CANCER/LUNG_CANCER_results.csv | model=LR, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Lung Cancer/LR | shokri_auc_std | 0.00383305491879 | Attack/MIA_Shokri/results/LUNG_CANCER/LUNG_CANCER_results.csv | model=LR, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Lung Cancer/LR | shokri_auc | 0.500790617125 | Attack/MIA_Shokri/results_unit_ball/LUNG_CANCER/LUNG_CANCER_results.csv | model=LR, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Lung Cancer/LR | shokri_auc_std | 0.00299958081799 | Attack/MIA_Shokri/results_unit_ball/LUNG_CANCER/LUNG_CANCER_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Lung Cancer/LR | lira_auc | 0.499281249917 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Lung Cancer/LR | lira_auc_std | 0.00241521681931 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Lung Cancer/LR | lira_tpr_at_1pct | 0.01004 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_runs.csv | variant=dp, epsilon=1.0, exact run outcomes
@@ -942,8 +942,8 @@ residual_leakage_eps1 | Lung Cancer/GNB | ci_excludes_random | no | derived | ci
 residual_leakage_eps1 | Lung Cancer/GNB | epsilon | 1 | analysis/src/config.py | EPS_TARGET
 residual_leakage_eps1 | Lung Cancer/SVM | yeom_advantage | 0.0015 | Attack/MIA_YEOM/results/LUNG_CANCER/LUNG_CANCER_mia_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Lung Cancer/SVM | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/LUNG_CANCER/LUNG_CANCER_mia_results.csv | model=SVM, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Lung Cancer/SVM | shokri_auc | 0.499842039875 | Attack/MIA_Shokri/results/LUNG_CANCER/LUNG_CANCER_results.csv | model=SVM, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Lung Cancer/SVM | shokri_auc_std | 0.00276081235636 | Attack/MIA_Shokri/results/LUNG_CANCER/LUNG_CANCER_results.csv | model=SVM, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Lung Cancer/SVM | shokri_auc | 0.499842039875 | Attack/MIA_Shokri/results_unit_ball/LUNG_CANCER/LUNG_CANCER_results.csv | model=SVM, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Lung Cancer/SVM | shokri_auc_std | 0.00276081235636 | Attack/MIA_Shokri/results_unit_ball/LUNG_CANCER/LUNG_CANCER_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Lung Cancer/SVM | lira_auc | 0.500567790083 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Lung Cancer/SVM | lira_auc_std | 0.00271965036938 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Lung Cancer/SVM | lira_tpr_at_1pct | 0.0100833333333 | Attack/LiRA/results/LUNG_CANCER/LUNG_CANCER_lira_runs.csv | variant=dp, epsilon=1.0, exact run outcomes
@@ -993,8 +993,8 @@ residual_leakage_eps1 | Diabetes/RF | ci_excludes_random | yes | derived | ci_lo
 residual_leakage_eps1 | Diabetes/RF | epsilon | 1 | analysis/src/config.py | EPS_TARGET
 residual_leakage_eps1 | Diabetes/LR | yeom_advantage | 0.00413654844987 | Attack/MIA_YEOM/results/DIABETES/DIABETES_mia_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Diabetes/LR | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/DIABETES/DIABETES_mia_results.csv | model=LR, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Diabetes/LR | shokri_auc | 0.49981751093 | Attack/MIA_Shokri/results/DIABETES/DIABETES_results.csv | model=LR, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Diabetes/LR | shokri_auc_std | 0.00329591304247 | Attack/MIA_Shokri/results/DIABETES/DIABETES_results.csv | model=LR, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Diabetes/LR | shokri_auc | 0.500346889868 | Attack/MIA_Shokri/results_unit_ball/DIABETES/DIABETES_results.csv | model=LR, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Diabetes/LR | shokri_auc_std | 0.00225638309365 | Attack/MIA_Shokri/results_unit_ball/DIABETES/DIABETES_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Diabetes/LR | lira_auc | 0.49990439702 | Attack/LiRA/results/DIABETES/DIABETES_lira_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Diabetes/LR | lira_auc_std | 0.00279423631681 | Attack/LiRA/results/DIABETES/DIABETES_lira_results.csv | model=LR, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Diabetes/LR | lira_tpr_at_1pct | 0.010129730813 | Attack/LiRA/results/DIABETES/DIABETES_lira_runs.csv | variant=dp, epsilon=1.0, exact run outcomes
@@ -1027,8 +1027,8 @@ residual_leakage_eps1 | Diabetes/GNB | ci_excludes_random | no | derived | ci_lo
 residual_leakage_eps1 | Diabetes/GNB | epsilon | 1 | analysis/src/config.py | EPS_TARGET
 residual_leakage_eps1 | Diabetes/SVM | yeom_advantage | -0.000989478693302 | Attack/MIA_YEOM/results/DIABETES/DIABETES_mia_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Diabetes/SVM | yeom_advantage_std | 0 | Attack/MIA_YEOM/results/DIABETES/DIABETES_mia_results.csv | model=SVM, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Diabetes/SVM | shokri_auc | 0.500080502796 | Attack/MIA_Shokri/results/DIABETES/DIABETES_results.csv | model=SVM, variant=dp, epsilon=1.0
-residual_leakage_eps1 | Diabetes/SVM | shokri_auc_std | 0.00254568816831 | Attack/MIA_Shokri/results/DIABETES/DIABETES_results.csv | model=SVM, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Diabetes/SVM | shokri_auc | 0.500080490582 | Attack/MIA_Shokri/results_unit_ball/DIABETES/DIABETES_results.csv | model=SVM, variant=dp, epsilon=1.0
+residual_leakage_eps1 | Diabetes/SVM | shokri_auc_std | 0.00254568779712 | Attack/MIA_Shokri/results_unit_ball/DIABETES/DIABETES_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Diabetes/SVM | lira_auc | 0.500260167777 | Attack/LiRA/results/DIABETES/DIABETES_lira_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Diabetes/SVM | lira_auc_std | 0.00345837952645 | Attack/LiRA/results/DIABETES/DIABETES_lira_results.csv | model=SVM, variant=dp, epsilon=1.0
 residual_leakage_eps1 | Diabetes/SVM | lira_tpr_at_1pct | 0.010001237777 | Attack/LiRA/results/DIABETES/DIABETES_lira_runs.csv | variant=dp, epsilon=1.0, exact run outcomes
@@ -1167,56 +1167,56 @@ rho_by_epsilon | all_pairs/AL_exported/lira_auc | n | 30 | analysis/correlation_
 rho_by_epsilon | all_pairs/AL_exported/lira_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=lira_auc, epsilon=10.0
 rho_by_epsilon | all_pairs/AL_exported/lira_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=lira_auc, epsilon=10.0
 rho_by_epsilon | all_pairs/AL_exported/lira_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=lira_auc, epsilon=10.0
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_0.1 | -0.0549499443826 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_0.1 | 0.758333333333 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_0.1 | -0.180867630701 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_0.1 | 0.234722222222 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_0.2 | 0.152836484983 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_0.2 | 0.544444444444 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_0.2 | 0.139043381535 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_0.2 | 0.618055555556 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_0.4 | 0.232925472747 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_0.4 | 0.297222222222 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_0.4 | 0.147052280311 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_0.4 | 0.470833333333 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_0.8 | 0.276529477197 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_0.8 | 0.0527777777778 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_0.8 | 0.252502780868 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_0.8 | 0.0736111111111 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_1.0 | 0.0798665183537 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_1.0 | 0.626388888889 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_1.0 | 0.0162402669633 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_1.0 | 0.906944444444 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_2.0 | 0.058515964318 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_2.0 | 0.706944444444 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_2.0 | 0.205807098837 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_2.0 | 0.298611111111 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_4.0 | 0.0608018194366 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_4.0 | 0.748611111111 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_4.0 | -0.0532294316679 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_4.0 | 0.773611111111 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_8.0 | -0.127617005631 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_8.0 | 0.569444444444 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_8.0 | -0.212917726672 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_8.0 | 0.3 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_10.0 | -0.216054048747 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
-rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_10.0 | 0.158333333333 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | rho_eps_10.0 | -0.253512335837 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
+rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_eps_10.0 | 0.104166666667 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
 rho_by_epsilon | all_pairs/AL_exported/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
@@ -1383,56 +1383,56 @@ rho_by_epsilon | robustness_excluded_near_majority/AL_exported/lira_auc | n | 29
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/lira_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=lira_auc, epsilon=10.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/lira_auc | p_method | CR1 dataset-cluster rank regression (t, df=G-1) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=lira_auc, epsilon=10.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/lira_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=lira_auc, epsilon=10.0
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_0.1 | -0.0566502463054 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_0.1 | 0.818466313208 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_0.1 | -0.179310344828 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_0.1 | 0.410348018442 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n | 29 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_method | CR1 dataset-cluster rank regression (t, df=G-1) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.1
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_0.2 | 0.165517241379 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_0.2 | 0.330280215195 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_0.2 | 0.151724137931 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_0.2 | 0.47765123431 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n | 29 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_method | CR1 dataset-cluster rank regression (t, df=G-1) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.2
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_0.4 | 0.211330049261 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_0.4 | 0.29206709093 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_0.4 | 0.12118226601 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_0.4 | 0.405956522758 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n | 29 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_method | CR1 dataset-cluster rank regression (t, df=G-1) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.4
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_0.8 | 0.257142857143 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_0.8 | 0.204267827663 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_0.8 | 0.225123152709 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_0.8 | 0.165648718785 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n | 29 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_method | CR1 dataset-cluster rank regression (t, df=G-1) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=0.8
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_1.0 | 0.112315270936 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_1.0 | 0.627612743304 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_1.0 | 0.0502463054187 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_1.0 | 0.82653026503 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n | 29 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_method | CR1 dataset-cluster rank regression (t, df=G-1) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=1.0
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_2.0 | 0.0763640848261 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_2.0 | 0.744778749362 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_2.0 | 0.235496984173 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_2.0 | 0.11459454411 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n | 29 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_method | CR1 dataset-cluster rank regression (t, df=G-1) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=2.0
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_4.0 | 0.0611591093785 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_4.0 | 0.720343352906 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_4.0 | -0.0604192814425 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_4.0 | 0.706269855683 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n | 29 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_method | CR1 dataset-cluster rank regression (t, df=G-1) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=4.0
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_8.0 | -0.127497014309 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_8.0 | 0.670810562397 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_8.0 | -0.220468724937 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_8.0 | 0.455768359196 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n | 29 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_method | CR1 dataset-cluster rank regression (t, df=G-1) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=8.0
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_10.0 | -0.159506659067 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
-rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_10.0 | 0.092730963145 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | rho_eps_10.0 | -0.187161064354 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
+rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_eps_10.0 | 0.430045182927 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n | 29 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
 rho_by_epsilon | robustness_excluded_near_majority/AL_exported/shokri_auc | p_method | CR1 dataset-cluster rank regression (t, df=G-1) | analysis/correlation_stats/rho_by_epsilon.csv | subset=robustness_excluded_near_majority, al_definition=AL_exported, metric=shokri_auc, epsilon=10.0
@@ -1599,56 +1599,56 @@ rho_by_epsilon | all_pairs/AL_balanced/lira_auc | n | 30 | analysis/correlation_
 rho_by_epsilon | all_pairs/AL_balanced/lira_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=lira_auc, epsilon=10.0
 rho_by_epsilon | all_pairs/AL_balanced/lira_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=lira_auc, epsilon=10.0
 rho_by_epsilon | all_pairs/AL_balanced/lira_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=lira_auc, epsilon=10.0
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_0.1 | 0.00333704115684 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.1
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_0.1 | 0.993055555556 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.1
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_0.1 | -0.182647385984 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.1
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_0.1 | 0.2875 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.1
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.1
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.1
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.1
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.1
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_0.2 | 0.14616240267 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.2
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_0.2 | 0.575 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.2
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_0.2 | 0.00645161290323 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.2
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_0.2 | 0.981944444444 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.2
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.2
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.2
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.2
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.2
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_0.4 | 0.110122358176 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.4
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_0.4 | 0.705555555556 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.4
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_0.4 | -0.0451612903226 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.4
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_0.4 | 0.831944444444 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.4
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.4
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.4
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.4
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.4
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_0.8 | 0.308120133482 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.8
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_0.8 | 0.0138888888889 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.8
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_0.8 | 0.266295884316 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.8
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_0.8 | 0.0291666666667 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.8
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.8
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.8
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.8
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=0.8
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_1.0 | 0.0393770856507 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=1.0
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_1.0 | 0.8375 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=1.0
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_1.0 | 0.0055617352614 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=1.0
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_1.0 | 0.965277777778 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=1.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=1.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=1.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=1.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=1.0
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_2.0 | 0.183982202447 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=2.0
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_2.0 | 0.25 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=2.0
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_2.0 | 0.2489432703 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=2.0
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_2.0 | 0.219444444444 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=2.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=2.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=2.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=2.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=2.0
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_4.0 | 0.0865406006674 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=4.0
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_4.0 | 0.626388888889 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=4.0
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_4.0 | -0.0616240266963 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=4.0
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_4.0 | 0.747222222222 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=4.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=4.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=4.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=4.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=4.0
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_8.0 | -0.103893214683 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=8.0
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_8.0 | 0.544444444444 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=8.0
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_8.0 | -0.165294771969 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=8.0
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_8.0 | 0.205555555556 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=8.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=8.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=8.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=8.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | ci_method | dataset-cluster percentile bootstrap (20000 resamples) | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=8.0
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_10.0 | -0.16084538376 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=10.0
-rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_10.0 | 0.311111111111 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=10.0
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | rho_eps_10.0 | -0.122580645161 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=10.0
+rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_eps_10.0 | 0.4875 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=10.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n | 30 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=10.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | n_dataset_clusters | 6 | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=10.0
 rho_by_epsilon | all_pairs/AL_balanced/shokri_auc | p_method | exact dataset-block permutation | analysis/correlation_stats/rho_by_epsilon.csv | subset=all_pairs, al_definition=AL_balanced, metric=shokri_auc, epsilon=10.0
@@ -1732,14 +1732,14 @@ within_pair_correlations | lira_auc | n_significant_positive | 4 | analysis/with
 within_pair_correlations | shokri_auc | n_pairs_total | 30 | analysis/within_pair/summary.csv | metric=shokri_auc
 within_pair_correlations | shokri_auc | n_computable | 30 | analysis/within_pair/summary.csv | metric=shokri_auc
 within_pair_correlations | shokri_auc | n_undefined | 0 | analysis/within_pair/summary.csv | metric=shokri_auc
-within_pair_correlations | shokri_auc | median_rho | 0.0658370548484 | analysis/within_pair/summary.csv | metric=shokri_auc
-within_pair_correlations | shokri_auc | iqr_q1 | -0.114423216236 | analysis/within_pair/summary.csv | metric=shokri_auc
-within_pair_correlations | shokri_auc | iqr_q3 | 0.293783419952 | analysis/within_pair/summary.csv | metric=shokri_auc
+within_pair_correlations | shokri_auc | median_rho | 0.051335975392 | analysis/within_pair/summary.csv | metric=shokri_auc
+within_pair_correlations | shokri_auc | iqr_q1 | -0.275209644525 | analysis/within_pair/summary.csv | metric=shokri_auc
+within_pair_correlations | shokri_auc | iqr_q3 | 0.303271519413 | analysis/within_pair/summary.csv | metric=shokri_auc
 within_pair_correlations | shokri_auc | min_rho | -0.897085227145 | analysis/within_pair/summary.csv | metric=shokri_auc
 within_pair_correlations | shokri_auc | max_rho | 0.78661776423 | analysis/within_pair/summary.csv | metric=shokri_auc
-within_pair_correlations | shokri_auc | n_significant_p05 | 4 | analysis/within_pair/summary.csv | metric=shokri_auc
+within_pair_correlations | shokri_auc | n_significant_p05 | 5 | analysis/within_pair/summary.csv | metric=shokri_auc
 within_pair_correlations | shokri_auc | n_significant_negative | 3 | analysis/within_pair/summary.csv | metric=shokri_auc
-within_pair_correlations | shokri_auc | n_significant_positive | 1 | analysis/within_pair/summary.csv | metric=shokri_auc
+within_pair_correlations | shokri_auc | n_significant_positive | 2 | analysis/within_pair/summary.csv | metric=shokri_auc
 within_pair_correlations | lira_tpr_at_1pct | n_pairs_total | 30 | analysis/within_pair/summary.csv | metric=lira_tpr_at_1pct
 within_pair_correlations | lira_tpr_at_1pct | n_computable | 30 | analysis/within_pair/summary.csv | metric=lira_tpr_at_1pct
 within_pair_correlations | lira_tpr_at_1pct | n_undefined | 0 | analysis/within_pair/summary.csv | metric=lira_tpr_at_1pct
@@ -2300,7 +2300,7 @@ d16_correlations | L6  n_samples vs std-RF tpr1_base | p_method | exact observat
 d16_correlations | L6  n_samples vs std-RF tpr1_base | ci_low | -1 | analysis/figures/figure_input.csv | exact observation-level permutation; observation-level percentile bootstrap (20000 resamples)
 d16_correlations | L6  n_samples vs std-RF tpr1_base | ci_high | -0.515151515152 | analysis/figures/figure_input.csv | exact observation-level permutation; observation-level percentile bootstrap (20000 resamples)
 d16_correlations | L6  n_samples vs std-RF tpr1_base | ci_method | observation-level percentile bootstrap (20000 resamples) | analysis/figures/figure_input.csv | exact observation-level permutation; observation-level percentile bootstrap (20000 resamples)
-global | consolidated_mia_data.csv vs per-dataset attack CSVs | values agreeing | 7800 | Attack/{LiRA,MIA_Shokri,MIA_YEOM}/results/*/*.csv | all 900 consolidated rows joined on dataset/model/variant/epsilon
+global | consolidated_mia_data.csv vs per-dataset attack CSVs | values agreeing | 8100 | Attack/{LiRA,MIA_Shokri,MIA_YEOM}/results/*/*.csv; Attack/MIA_Shokri/results_unit_ball/*/*.csv (LR, SVM) | all 900 consolidated rows joined on dataset/model/variant/epsilon
 chance_adjusted_residual_eps1 | BCP/DNN | baseline_tpr_at_1pct | 0.0536263736264 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=DNN, variant=standard, epsilon=None
 chance_adjusted_residual_eps1 | BCP/DNN | baseline_tpr_at_1pct_null_mean | 0.0175604395604 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=DNN, variant=standard, epsilon=None
 chance_adjusted_residual_eps1 | BCP/DNN | baseline_tpr_at_1pct_excess | 0.0360659340659 | Attack/LiRA/results/BCP/BCP_lira_results.csv | model=DNN, variant=standard, epsilon=None

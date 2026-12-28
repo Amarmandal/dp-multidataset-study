@@ -77,12 +77,39 @@ def read_table(name: str) -> pd.DataFrame:
 # Per-dataset attack ground truth, indexed for lookup
 # ==========================================================================
 
+# (attack, families, file, value of input_projection or None). Stated here and
+# read directly, not through loaders.py, so that a wrong file choice in the
+# pipeline cannot hide from this module.
+ATT_FILES = [
+    ("lira", ("RF", "LR", "GNB", "SVM", "DNN"),
+     "Attack/LiRA/results/{ds}/{ds}_lira_results.csv", None),
+    ("yeom", ("RF", "LR", "GNB", "SVM", "DNN"),
+     "Attack/MIA_YEOM/results/{ds}/{ds}_mia_results.csv", None),
+    ("shokri", ("RF", "GNB", "DNN"),
+     "Attack/MIA_Shokri/results/{ds}/{ds}_results.csv", "not_applicable"),
+    ("shokri", ("LR", "SVM"),
+     "Attack/MIA_Shokri/results_unit_ball/{ds}/{ds}_results.csv", "unit-ball"),
+]
+
+
 def _attack_index() -> dict:
     """(attack, dataset_dir, family, variant, epsilon) -> row of the per-dataset CSV."""
     idx = {}
-    for attack in ("lira", "shokri", "yeom"):
+    for attack, families, path, projection in ATT_FILES:
         for ds in L.DATASET_DIRS:
-            df = L.load_attack_csv(attack, ds)
+            src = path.format(ds=ds)
+            df = pd.read_csv(C.REPO / src)
+            df = df[df["model"].isin(families)]
+            if projection is not None and "input_projection" not in df:
+                df = df.assign(input_projection="not_applicable")
+            if projection is not None and (df["input_projection"] != projection).any():
+                fail(f"attack results | {ds} | input_projection | "
+                     f"expected {projection!r} in every row | {src} | {families}")
+            expected = len(families) * (1 + len(C.PAIRED_EPSILONS))
+            keys = ["model", "variant", "epsilon"]
+            if len(df) != expected or df.duplicated(keys).any():
+                fail(f"attack results | {ds} | rows | {len(df)} rows, expected "
+                     f"{expected} without duplicates | {src} | {families}")
             for r in df.itertuples():
                 eps = float(r.epsilon) if pd.notna(r.epsilon) else None
                 idx[(attack, ds, r.model, r.variant, eps)] = r
@@ -91,19 +118,14 @@ def _attack_index() -> dict:
 
 ATT = _attack_index()
 
-ATT_SRC = {
-    "lira": "Attack/LiRA/results/{ds}/{ds}_lira_results.csv",
-    "shokri": "Attack/MIA_Shokri/results/{ds}/{ds}_results.csv",
-    "yeom": "Attack/MIA_YEOM/results/{ds}/{ds}_mia_results.csv",
-}
-
 
 def att(attack: str, ds_dir: str, fam: str, variant: str, eps):
     return ATT.get((attack, ds_dir, fam, variant, eps))
 
 
 def att_src(attack: str, ds_dir: str, fam: str, variant: str, eps) -> tuple[str, str]:
-    src = ATT_SRC[attack].format(ds=ds_dir)
+    src = next(path for a, families, path, _ in ATT_FILES
+               if a == attack and fam in families).format(ds=ds_dir)
     filt = f"model={fam}, variant={variant}, epsilon={eps}"
     return src, filt
 
@@ -657,6 +679,9 @@ def v_rq_correlations() -> None:
 def v_consolidated_vs_per_dataset() -> None:
     """Every consolidated MIA value must match its per-dataset attack CSV."""
     m = L.load_mia()
+    if len(m) != len(ATT):
+        fail(f"consolidated | all | rows | {len(m)} rows != {len(ATT)} in the "
+             "per-dataset CSVs")
     cols = {
         "lira": [("attack_auc_mean", "attack_auc"), ("attack_auc_std", "attack_auc_std"),
                  ("advantage_mean", "advantage"), ("advantage_std", "advantage_std"),
@@ -673,7 +698,8 @@ def v_consolidated_vs_per_dataset() -> None:
                    ("advantage_std", "advantage_std"),
                    ("tpr_mean", "tpr_mean"), ("fpr_mean", "fpr_mean"),
                    ("train_acc_mean", "train_acc_mean"),
-                   ("test_acc_mean", "test_acc_mean")],
+                   ("test_acc_mean", "test_acc_mean"),
+                   ("input_projection", "input_projection")],
     }
     n_ok = 0
     for r in m.itertuples():
@@ -688,8 +714,9 @@ def v_consolidated_vs_per_dataset() -> None:
         for ccol, acol in cols[r.attack]:
             cv, av = getattr(r, ccol), getattr(a, acol, None)
             if av is None:
-                continue
-            if not close(cv, av):
+                fail(f"consolidated vs per-dataset | {ds}/{r.model}/{r.variant}/"
+                     f"eps={eps} | {ccol} | no column {acol} | {src} | {filt}")
+            elif not close(cv, av):
                 fail(f"consolidated vs per-dataset | {ds}/{r.model}/{r.variant}/"
                      f"eps={eps} | {ccol} | consolidated={cv!r} != {acol}={av!r} "
                      f"| {src} | {filt}")
@@ -697,7 +724,8 @@ def v_consolidated_vs_per_dataset() -> None:
                 n_ok += 1
     log("global", "consolidated_mia_data.csv vs per-dataset attack CSVs",
         "values agreeing", n_ok,
-        "Attack/{LiRA,MIA_Shokri,MIA_YEOM}/results/*/*.csv",
+        "Attack/{LiRA,MIA_Shokri,MIA_YEOM}/results/*/*.csv; "
+        "Attack/MIA_Shokri/results_unit_ball/*/*.csv (LR, SVM)",
         f"all {len(m)} consolidated rows joined on dataset/model/variant/epsilon")
 
 

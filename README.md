@@ -240,11 +240,6 @@ run passes all 2,462 comparisons with zero failures and one informational note.
 Software versions are checked against the exact project pins (with Python 3.13
 author-confirmed), and real/synthetic dataset classifications are checked
 verbatim against the explicitly identified author-supplied provenance mapping.
-See [analysis/README.md](analysis/README.md) for details.
-
-[analysis/README.md](analysis/README.md) lists the **preconditions** — which
-upstream files must exist before this stage will produce a complete result, and
-which failures are silent.
 
 Note this stage never opens an exported model, so it runs on a fresh clone as
 soon as the Step 3 CSVs exist — no retraining required.
@@ -272,6 +267,7 @@ Commands and outputs are in [replication/README.md](replication/README.md),
 | [Results/attack_results/consolidated_mia_data.csv](Results/attack_results/consolidated_mia_data.csv) | **the leakage table** — 900 rows = 3 attacks × 300                                 |
 | `<DATASET>/<FAMILY>/output/*.csv`, `*.json`                                                          | raw per-model metrics, the input to the two tables above                           |
 | `Attack/<ATTACK>/results/<DATASET>/*.csv`                                                            | authoritative per-dataset attack results; LiRA also stores run and ROC coordinates |
+| `Attack/MIA_Shokri/results_unit_ball/<DATASET>/*.csv`                                                | Shokri results of LR and SVM used in the leakage table; replace those in `results/` |
 | [analysis/tables/csv/](analysis/tables/csv/)                                                         | the nine paper tables, re-derived and verified                                     |
 | [analysis/figures/png/](analysis/figures/png/)                                                       | the paper figures (Fig. 7–13)                                                      |
 | [analysis/MANIFEST.csv](analysis/MANIFEST.csv)                                                       | every generated artifact and its provenance                                        |
