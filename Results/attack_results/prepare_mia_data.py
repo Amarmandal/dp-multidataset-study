@@ -30,7 +30,13 @@ left as-is: those are means over *samples*, not runs.
 Provenance
 ----------
 Reads ONLY the per-dataset CSVs under ``Attack/<attack>/results/<DATASET>/`` —
-the single ground truth for attack metrics. The dataset-level header fields
+the single ground truth for attack metrics -- with one exception: the Shokri
+rows of LR and SVM come from ``Attack/MIA_Shokri/results_unit_ball/<DATASET>/``,
+the run in which every record passes the unit-L2-ball projection those two
+families are trained with. The rows they replace stay in ``results/``. The
+``input_projection`` column records which run a Shokri row belongs to
+(``unit-ball`` for LR and SVM, ``not_applicable`` for the other families).
+The dataset-level header fields
 (``n_classes`` / ``n_train`` / ``n_test``) come from each
 ``<DATASET>/data/processed_data.pkl``, which is the actual source of those
 values.
@@ -67,6 +73,10 @@ ATTACKS = {
     "yeom": ("MIA_YEOM", "{ds}_mia_results.csv"),
     "shokri": ("MIA_Shokri", "{ds}_results.csv"),
 }
+
+# Shokri rows of these families are taken from the run with projected inputs.
+SHOKRI_PROJECTED_SUBDIR = "results_unit_ball"
+SHOKRI_PROJECTED_MODELS = ("LR", "SVM")
 
 # directory name -> (display name, n_samples)
 DATASETS = {
@@ -184,6 +194,7 @@ SHOKRI_METRICS = [
     "shadow_train_size",
     "synth_pool_size",
     "shadow_size_mode",
+    "input_projection",
 ]
 
 # Yeom only
@@ -271,6 +282,39 @@ def read_header(dataset_dir: str) -> dict:
     return header
 
 
+def read_records(path: Path) -> list[dict]:
+    with path.open(newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def use_projected_shokri(records: list[dict], path: Path) -> list[dict]:
+    """Replace the LR and SVM rows by those of the run with projected inputs.
+
+    Raises when the two runs do not cover exactly the same configurations, so a
+    partial run can never leave a mixture of the two designs behind.
+    """
+
+    def key(record):
+        return record["model"], record["variant"], to_number(record["epsilon"])
+
+    rows = read_records(path)
+    projected = {key(r): r for r in rows}
+    if len(projected) != len(rows):
+        raise ValueError(f"{path}: a configuration appears more than once")
+    replaced = {key(r) for r in records if r["model"] in SHOKRI_PROJECTED_MODELS}
+    if set(projected) != replaced:
+        raise ValueError(
+            f"{path}: configurations differ from the rows they replace: "
+            f"{sorted(set(projected) ^ replaced, key=str)}"
+        )
+    if any(r["input_projection"] != "unit-ball" for r in projected.values()):
+        raise ValueError(f"{path}: expected input_projection == 'unit-ball' in every row")
+    return [
+        projected.get(key(r), {**r, "input_projection": "not_applicable"})
+        for r in records
+    ]
+
+
 def blank_row() -> dict:
     return {column: "" for column in COLUMNS}
 
@@ -303,8 +347,13 @@ def build_rows() -> tuple[list[dict], list[str]]:
                     "n_classes/n_train/n_test left blank"
                 )
 
-            with csv_path.open(newline="") as f:
-                records = list(csv.DictReader(f))
+            records = read_records(csv_path)
+            if attack == "shokri":
+                records = use_projected_shokri(
+                    records,
+                    ATTACK_DIR / subdir / SHOKRI_PROJECTED_SUBDIR / dataset_dir
+                    / csv_template.format(ds=dataset_dir),
+                )
 
             for record in records:
                 row = blank_row()

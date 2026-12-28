@@ -1,7 +1,7 @@
 """Build the nine analysis tables as CSV files.
 
 Every value is copied or arithmetically derived from a file listed in
-``analysis/README.md``.  Nothing is estimated: a value that is not on disk is
+``analysis/MANIFEST.csv``.  Nothing is estimated: a value that is not on disk is
 written as the literal ``[MISSING: ...]`` string.
 
 Run:  python build_tables.py

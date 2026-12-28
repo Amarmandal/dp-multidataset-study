@@ -89,7 +89,7 @@ SHORT_TO_STEM = {"RF": "rf", "LR": "lr", "GNB": "gnb", "SVM": "svm", "DNN": "dnn
 
 # DP mechanism per family (corroborated by the report JSONs).
 DP_MECHANISM = {
-    "RF": "Exponential mechanism (split selection), pure ε-DP",
+    "RF": "Random splits + PermuteAndFlip at leaf labels, pure ε-DP",
     "LR": "Objective perturbation (diffprivlib), pure ε-DP",
     "GNB": "Laplace perturbation of sufficient statistics, pure ε-DP",
     "SVM": "Objective perturbation, Chaudhuri et al. Alg. 2, pure ε-DP",
@@ -102,6 +102,12 @@ ATTACK_CSV = {
     "shokri": ("Attack/MIA_Shokri/results/{ds}/{ds}_results.csv"),
     "yeom": ("Attack/MIA_YEOM/results/{ds}/{ds}_mia_results.csv"),
 }
+
+# Shokri rows of LR and SVM come from the run in which every record passes the
+# unit-L2-ball projection those two families are trained with. The rows they
+# replace stay in ATTACK_CSV["shokri"].
+SHOKRI_PROJECTED_CSV = "Attack/MIA_Shokri/results_unit_ball/{ds}/{ds}_results.csv"
+SHOKRI_PROJECTED_MODELS = ("LR", "SVM")
 
 LIRA_ROC_CSV = "Attack/LiRA/results/{ds}/{ds}_lira_roc.csv.gz"
 LIRA_RUN_CSV = "Attack/LiRA/results/{ds}/{ds}_lira_runs.csv"
@@ -149,10 +155,45 @@ def load_mia() -> pd.DataFrame:
     return pd.read_csv(C.MIA_CSV)
 
 
+def use_projected_shokri(df: pd.DataFrame, projected: pd.DataFrame) -> pd.DataFrame:
+    """Replace the LR and SVM rows by those of the run with projected inputs.
+
+    Raises when the two runs do not cover the same configurations exactly once.
+    """
+    old = df["model"].isin(SHOKRI_PROJECTED_MODELS)
+
+    def keys(d):
+        return sorted(zip(d["model"], d["variant"], d["epsilon"].fillna(-1.0)))
+
+    if keys(projected) != keys(df[old]):
+        raise ValueError("projected Shokri run: configurations differ from the "
+                         "rows they replace")
+    if (projected["input_projection"] != "unit-ball").any():
+        raise ValueError("projected Shokri run: expected input_projection == "
+                         "'unit-ball' in every row")
+    return pd.concat([df[~old].assign(input_projection="not_applicable"), projected],
+                     ignore_index=True)
+
+
 def load_attack_csv(attack: str, ds_dir: str) -> pd.DataFrame:
-    """Per-dataset ground-truth attack CSV. Adds a ``dataset_dir`` column."""
-    path = C.REPO / ATTACK_CSV[attack].format(ds=ds_dir)
-    df = pd.read_csv(path)
+    """Per-dataset ground-truth attack results. Adds a ``dataset_dir`` column.
+
+    Shokri combines two files, see ``SHOKRI_PROJECTED_CSV``.
+    """
+    df = pd.read_csv(C.REPO / ATTACK_CSV[attack].format(ds=ds_dir))
+    if attack == "shokri":
+        df = use_projected_shokri(
+            df, pd.read_csv(C.REPO / SHOKRI_PROJECTED_CSV.format(ds=ds_dir)))
+    df["dataset_dir"] = ds_dir
+    return df
+
+
+def load_shokri_unprojected(ds_dir: str) -> pd.DataFrame:
+    """Shokri results of version 1.1.0, with unprojected inputs for LR and SVM.
+
+    Only for comparing the two runs; no manuscript table is built from it.
+    """
+    df = pd.read_csv(C.REPO / ATTACK_CSV["shokri"].format(ds=ds_dir))
     df["dataset_dir"] = ds_dir
     return df
 

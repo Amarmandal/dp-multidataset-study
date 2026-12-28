@@ -175,3 +175,56 @@ def test_auc_inside_groups_ignores_differences_between_groups():
     score = np.array([2.0, 2, 2, 2, 1, 1, 1, 1])      # follows the group, not the member
     assert dup.auc(member, score) == pytest.approx(0.75)
     assert dup.within_group_auc(member, score, group) == pytest.approx(0.5)
+
+
+# --------------------------------------------------------------------------- #
+# Shokri rows of the combined leakage table
+# --------------------------------------------------------------------------- #
+def test_combined_table_takes_lr_and_svm_from_the_projected_shokri_run():
+    m = L.load_mia()
+    m = m[m.attack == "shokri"]
+    assert len(m) == 300
+    projected = m.model.isin(["LR", "SVM"])
+    assert projected.sum() == 120
+    assert (m.input_projection[projected] == "unit-ball").all()
+    assert (m.input_projection[~projected] == "not_applicable").all()
+    keys = ["dataset_dir", "model", "variant", "epsilon"]
+    for folder, rows in (("results_unit_ball", m[projected]), ("results", m[~projected])):
+        source = pd.concat([
+            pd.read_csv(REPO / "Attack/MIA_Shokri" / folder / d / f"{d}_results.csv")
+            .assign(dataset_dir=d) for d in L.DATASET_DIRS])
+        both = rows.merge(source, on=keys, suffixes=("", "_source"), validate="one_to_one")
+        assert len(both) == len(rows)
+        for column in ("attack_auc_mean", "attack_auc_std", "advantage_mean",
+                       "advantage_std", "tpr_mean", "fpr_mean"):
+            assert np.allclose(both[column], both[f"{column}_source"], atol=1e-12)
+
+
+@pytest.mark.parametrize("fault", ["missing row", "duplicate row", "wrong projection"])
+def test_faulty_projected_run_is_refused(tmp_path, fault):
+    sys.path.insert(0, str(REPO / "Results" / "attack_results"))
+    import prepare_mia_data as prepare
+
+    folder = REPO / "Attack/MIA_Shokri"
+    original = folder / "results/BCP/BCP_results.csv"
+    good = pd.read_csv(folder / "results_unit_ball/BCP/BCP_results.csv")
+    bad = {"missing row": good.iloc[:-1],
+           "duplicate row": pd.concat([good, good.iloc[-1:]]),
+           "wrong projection": good.assign(input_projection="none")}[fault]
+    assert len(L.use_projected_shokri(pd.read_csv(original), good)) == 50
+    with pytest.raises(ValueError):
+        L.use_projected_shokri(pd.read_csv(original), bad)
+    path = tmp_path / "projected.csv"
+    bad.to_csv(path, index=False)
+    with pytest.raises(ValueError):
+        prepare.use_projected_shokri(prepare.read_records(original), path)
+
+
+def test_old_shokri_run_stays_available_for_comparison():
+    t = key.configurations()
+    changed = t.shokri_auc != t.shokri_auc_unprojected
+    assert set(t.model_key[changed]) <= {"LR", "SVM"}
+    assert changed.sum() >= 6
+    assert key.correlate(t, "ACL_exported", "shokri_auc")["rho"] == pytest.approx(0.0162, abs=1e-4)
+    assert key.correlate(t, "ACL_exported", "shokri_auc_unprojected")["rho"] == pytest.approx(
+        0.0799, abs=1e-4)

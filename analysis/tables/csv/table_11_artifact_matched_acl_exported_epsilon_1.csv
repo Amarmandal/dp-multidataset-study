@@ -1,5 +1,5 @@
 leakage_metric,rho,n,n_datasets,p,ci_low,ci_high,ci_95,p_method,ci_method
 Yeom advantage,-0.1615,30,6,0.3556,-0.2788,0.0529,"[-0.2788, 0.0529]",exact dataset-block permutation,dataset-cluster percentile bootstrap (20000 resamples)
-Shokri AUC,0.0799,30,6,0.6264,-0.2428,0.5397,"[-0.2428, 0.5397]",exact dataset-block permutation,dataset-cluster percentile bootstrap (20000 resamples)
+Shokri AUC,0.0162,30,6,0.9069,-0.2807,0.4682,"[-0.2807, 0.4682]",exact dataset-block permutation,dataset-cluster percentile bootstrap (20000 resamples)
 LiRA AUC,-0.2436,30,6,0.1403,-0.5651,0.2783,"[-0.5651, 0.2783]",exact dataset-block permutation,dataset-cluster percentile bootstrap (20000 resamples)
 LiRA TPR@1%,0.218,30,6,0.3389,-0.277,0.4929,"[-0.2770, 0.4929]",exact dataset-block permutation,dataset-cluster percentile bootstrap (20000 resamples)

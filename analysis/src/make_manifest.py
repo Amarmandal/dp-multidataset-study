@@ -17,7 +17,8 @@ COLUMNS = ["artifact_path", "type", "requirement_ids", "manuscript_location",
 UTIL = "Results/dataset_results/consolidated_data.csv"
 MIA = "Results/attack_results/consolidated_mia_data.csv"
 ATTACKS = ("Attack/LiRA/results/<DS>/<DS>_lira_results.csv; "
-           "Attack/MIA_Shokri/results/<DS>/<DS>_results.csv; "
+           "Attack/MIA_Shokri/results/<DS>/<DS>_results.csv (RF, GNB, DNN); "
+           "Attack/MIA_Shokri/results_unit_ball/<DS>/<DS>_results.csv (LR, SVM); "
            "Attack/MIA_YEOM/results/<DS>/<DS>_mia_results.csv")
 
 # (stem, requirement ids, manuscript location, sources, notes)
@@ -29,7 +30,7 @@ TABLES = [
      "source URLs. Kidney Stone remains author-reported as Unknown. URLs are "
      "reproduced verbatim."),
     ("baseline_accuracy_matrix", "[11][51]", "Section 4.1 (Non-private baselines)",
-     f"{UTIL}; <DS>/<FAMILY>/**/std_*_report.json; Attack/MIA_Shokri/results/<DS>/<DS>_results.csv",
+     f"{UTIL}; <DS>/<FAMILY>/**/std_*_report.json; Attack/MIA_Shokri/{{results,results_unit_ball}}/<DS>/<DS>_results.csv",
      "Carries both the 30-run mean accuracy and the exported run-0 artefact "
      "accuracy the attacks target; they differ by at most 0.0099. Neither is "
      "chosen for the reader."),
@@ -54,7 +55,7 @@ TABLES = [
     ("within_pair_correlations", "[18]", "Section 4.5 (Utility-leakage association)",
      "analysis/stats/within_pair/summary.csv; analysis/stats/within_pair/pair_correlations.csv",
      "Uses artifact-matched ACL_exported across nine budgets inside each pair. "
-     "One Shokri pair is undefined. Significance counts are uncorrected."),
+     "Significance counts are uncorrected."),
     ("bound_violations", "[3][33]", "Section 5 (Discussion) / [TBD]",
      f"{MIA}; Attack/LiRA/results/<DS>/<DS>_lira_results.csv",
      "Descriptive screening only; no confidence or guarantee-exceedance claim "
@@ -258,11 +259,6 @@ def rows() -> list[dict]:
         "notes": ("One line per checked value: table | row | column | value | "
                   "source file | source row/filter. Failures listed at the top.")})
     out.append({
-        "artifact_path": "analysis/README.md", "type": "documentation",
-        "requirement_ids": "n/a", "manuscript_location": "n/a",
-        "source_files": "n/a", "generated_by": "hand-written",
-        "notes": "What the pipeline does and does not do; how to re-run it."})
-    out.append({
         "artifact_path": "analysis/MANIFEST.csv", "type": "documentation",
         "requirement_ids": "n/a", "manuscript_location": "n/a",
         "source_files": "n/a", "generated_by": "analysis/src/make_manifest.py",
@@ -274,8 +270,7 @@ def main() -> int:
     data = rows()
     missing = [r["artifact_path"] for r in data
                if not (C.REPO / r["artifact_path"]).exists()
-               and r["artifact_path"] != "analysis/MANIFEST.csv"
-               and r["artifact_path"] != "analysis/README.md"]
+               and r["artifact_path"] != "analysis/MANIFEST.csv"]
     with open(C.ANALYSIS / "MANIFEST.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=COLUMNS, lineterminator="\n")
         w.writeheader()

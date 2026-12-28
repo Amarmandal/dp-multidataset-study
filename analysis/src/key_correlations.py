@@ -11,9 +11,10 @@ Three versions of the accuracy loss are used:
   ACL_mean      loss averaged over the training runs
   ACL_balanced  loss in balanced accuracy, averaged over the training runs
 
-Shokri AUC appears twice. ``shokri_auc`` is the benchmark run;
-``shokri_auc_unit_ball`` replaces its LR and SVM rows by the run in which every
-record passes the unit-L2-ball projection of those two families.
+Shokri AUC appears twice. ``shokri_auc`` is the value used in every table: its LR
+and SVM rows come from the run in which every record passes the unit-L2-ball
+projection of those two families. ``shokri_auc_unprojected`` is the run of version
+1.1.0, which left synthetic records unprojected; it is kept for comparison only.
 
 Bootstrap limits depend slightly on the order of the datasets, so they can differ
 in the third decimal from tables that list the datasets in another order.
@@ -48,7 +49,6 @@ OUT = C.CORRELATION_STATS / "key_correlations.csv"
 OUT_BUDGETS = C.CORRELATION_STATS / "key_correlations_all_budgets.csv"
 OUT_TABLE = C.TABLES_CSV / "leakage_raw_chance_excess_eps1.csv"
 MULTITARGET = C.REPO / "multitarget" / "results"
-UNIT_BALL = "Attack/MIA_Shokri/results_unit_ball/{ds}/{ds}_results.csv"
 KEYS = ["dataset_dir", "model_key"]
 RAW, EXCESS = "residual_tpr_at_1pct", "residual_tpr_at_1pct_excess"
 B_RAW, B_EXCESS = "baseline_tpr_at_1pct", "baseline_tpr_at_1pct_excess"
@@ -68,13 +68,13 @@ def utility_columns(eps):
     return out
 
 
-def shokri_unit_ball(variant, eps=None):
-    """Attack AUC of LR and SVM from the run with projected inputs."""
-    r = pd.concat([pd.read_csv(C.REPO / UNIT_BALL.format(ds=d)) for d in L.active_dataset_dirs()])
+def shokri_unprojected(variant, eps=None):
+    """Attack AUC of every family from the run with unprojected inputs."""
+    r = pd.concat([L.load_shokri_unprojected(d) for d in L.active_dataset_dirs()])
     r = r[r.variant == variant]
     if eps is not None:
         r = r[np.isclose(r.epsilon.astype(float), eps)]
-    return r.set_index(["dataset", "model"]).attack_auc_mean.rename_axis(KEYS)
+    return r.set_index(["dataset_dir", "model"]).attack_auc_mean.rename_axis(KEYS)
 
 
 def configurations(eps=EPS):
@@ -91,8 +91,7 @@ def configurations(eps=EPS):
                                      ("lira", "attack_auc_mean", "lira_auc")):
             t[prefix + name] = d[d.attack == attack].set_index(KEYS)[column]
     for prefix, variant, e in (("", "dp", eps), ("baseline_", "standard", None)):
-        new = shokri_unit_ball(variant, e)
-        t[prefix + "shokri_auc_unit_ball"] = new.reindex(t.index).fillna(t[prefix + "shokri_auc"])
+        t[prefix + "shokri_auc_unprojected"] = shokri_unprojected(variant, e)
     return t.reset_index()
 
 
@@ -135,7 +134,7 @@ COMPARISONS = [
     ("RQ1", "ACL_exported", "lira_auc", MAIN_SUBSETS),
     ("RQ1", "ACL_exported", "yeom_advantage", MAIN_SUBSETS),
     ("RQ1", "ACL_exported", "shokri_auc", MAIN_SUBSETS),
-    ("RQ1", "ACL_exported", "shokri_auc_unit_ball", MAIN_SUBSETS),
+    ("RQ1", "ACL_exported", "shokri_auc_unprojected", MAIN_SUBSETS),
     ("RQ2", B_RAW, RAW, MAIN_SUBSETS),
     ("RQ2", B_EXCESS, EXCESS, MAIN_SUBSETS),
     ("RQ2", B_RAW, "reduction_tpr_at_1pct", MAIN_SUBSETS),
